@@ -43,7 +43,6 @@ struct TodayView: View {
                     }
                 }
                 readinessSection
-                actionSection
                 detailsSection
             }
             .padding(HomewardSpacing.xLarge)
@@ -132,17 +131,16 @@ struct TodayView: View {
     }
 
     private var stateHero: some View {
-        HomewardCard(padding: HomewardSpacing.xLarge) {
+        HomewardCard(padding: HomewardSpacing.large) {
             VStack(alignment: .leading, spacing: HomewardSpacing.large) {
+                stateIdentity
+
                 ViewThatFits(in: .horizontal) {
-                    HStack(alignment: .top, spacing: HomewardSpacing.large) {
-                        stateIdentity
-                        Spacer(minLength: HomewardSpacing.medium)
-                        stateBadge
+                    HStack(spacing: HomewardSpacing.small) {
+                        actionControls
                     }
-                    VStack(alignment: .leading, spacing: HomewardSpacing.medium) {
-                        stateIdentity
-                        stateBadge
+                    VStack(alignment: .leading, spacing: HomewardSpacing.small) {
+                        actionControls
                     }
                 }
 
@@ -165,37 +163,29 @@ struct TodayView: View {
             }
         }
         .overlay {
-            RoundedRectangle(
-                cornerRadius: HomewardMetrics.cardCornerRadius,
-                style: .continuous
-            )
-            .strokeBorder(
-                stateTone.color.opacity(colorSchemeContrast == .increased ? 0.7 : 0.3),
-                lineWidth: colorSchemeContrast == .increased ? 2 : 1
-            )
+            if colorSchemeContrast == .increased {
+                RoundedRectangle(
+                    cornerRadius: HomewardMetrics.cardCornerRadius,
+                    style: .continuous
+                )
+                .strokeBorder(stateTone.color.opacity(0.7), lineWidth: 2)
+            }
         }
     }
 
     private var stateIdentity: some View {
-        HStack(alignment: .top, spacing: HomewardSpacing.large) {
-            ZStack {
-                Circle()
-                    .fill(stateTone.color.opacity(0.14))
-                Image(systemName: stateSymbol)
-                    .font(.system(size: 24, weight: .semibold))
-                    .foregroundStyle(stateTone.color)
-            }
-            .frame(width: 52, height: 52)
-            .accessibilityHidden(true)
+        HStack(alignment: .center, spacing: HomewardSpacing.large) {
+            HomewardIconTile(
+                systemImage: stateSymbol,
+                tone: stateTone,
+                size: 52
+            )
 
             VStack(alignment: .leading, spacing: HomewardSpacing.xSmall) {
-                Text("TODAY")
-                    .font(.caption.weight(.semibold))
-                    .tracking(0.8)
-                    .foregroundStyle(.secondary)
                 Text(stateTitle)
-                    .font(.system(.largeTitle, design: .rounded, weight: .semibold))
+                    .font(.largeTitle.weight(.semibold))
                     .foregroundStyle(.primary)
+                    .accessibilityAddTraits(.isHeader)
                 Text(stateDescription)
                     .font(.body)
                     .foregroundStyle(.secondary)
@@ -204,14 +194,6 @@ struct TodayView: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("today.state")
-    }
-
-    private var stateBadge: some View {
-        HomewardStatusLabel(
-            title: stateBadgeTitle,
-            symbol: stateSymbol,
-            tone: stateTone
-        )
     }
 
     private var applicationSummary: some View {
@@ -223,105 +205,135 @@ struct TodayView: View {
 
     private var transitionSummary: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text("NEXT TRANSITION")
-                .font(.caption2.weight(.semibold))
-                .tracking(0.6)
+            Text("Next change")
+                .font(.caption)
                 .foregroundStyle(.secondary)
             Text(transitionText)
                 .font(.callout.weight(.medium))
+                .monospacedDigit()
                 .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .combine)
     }
 
     private var readinessSection: some View {
-        VStack(alignment: .leading, spacing: HomewardSpacing.medium) {
-            Text("Readiness")
-                .font(.title3.weight(.semibold))
-
-            LazyVGrid(
-                columns: [
-                    GridItem(
-                        .adaptive(minimum: 190, maximum: 280),
-                        spacing: HomewardSpacing.medium
-                    ),
-                ],
-                alignment: .leading,
-                spacing: HomewardSpacing.medium
-            ) {
-                readinessCard(
-                    title: "Start at Login",
-                    leadingSymbol: "power",
-                    presentation: loginReadiness
-                )
-                readinessCard(
-                    title: "Notifications",
-                    leadingSymbol: "bell",
-                    presentation: notificationReadiness
-                )
-                readinessCard(
-                    title: "Work Apps",
-                    leadingSymbol: "square.grid.2x2",
-                    presentation: applicationReadiness
-                )
-            }
-            if model.presentationSnapshot.attentionCount > 0 {
-                Button(
-                    "Homeward Needs Attention (\(model.presentationSnapshot.attentionCount))…"
-                ) {
-                    openPrimaryAttention()
+        VStack(alignment: .leading, spacing: HomewardSpacing.small) {
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .firstTextBaseline) {
+                    HomewardSectionHeader(title: "Readiness")
+                    Spacer()
+                    attentionButton
                 }
-                .accessibilityHint(
-                    "Opens the highest-priority issue that needs action"
-                )
+                VStack(alignment: .leading, spacing: HomewardSpacing.small) {
+                    HomewardSectionHeader(title: "Readiness")
+                    attentionButton
+                }
+            }
+
+            HomewardCard(padding: 0) {
+                VStack(spacing: 0) {
+                    readinessRow(
+                        title: "Start at Login",
+                        leadingSymbol: "power",
+                        presentation: loginReadiness
+                    )
+                    rowDivider
+                    readinessRow(
+                        title: "Notifications",
+                        leadingSymbol: "bell",
+                        presentation: notificationReadiness
+                    )
+                    rowDivider
+                    readinessRow(
+                        title: "Work Apps",
+                        leadingSymbol: "square.grid.2x2",
+                        presentation: applicationReadiness
+                    )
+                }
             }
         }
     }
 
-    private func readinessCard(
+    /// Inset on both sides like native grouped-list separators: it starts at
+    /// the row title and stops at the row content's trailing edge.
+    private var rowDivider: some View {
+        Divider()
+            .padding(.leading, HomewardSpacing.large + 32 + HomewardSpacing.medium)
+            .padding(.trailing, HomewardSpacing.large)
+    }
+
+    @ViewBuilder
+    private var attentionButton: some View {
+        if model.presentationSnapshot.attentionCount > 0 {
+            Button(
+                "Homeward Needs Attention (\(model.presentationSnapshot.attentionCount))…"
+            ) {
+                openPrimaryAttention()
+            }
+            .controlSize(.small)
+            .accessibilityHint(
+                "Opens the highest-priority issue that needs action"
+            )
+        }
+    }
+
+    private func readinessRow(
         title: String,
         leadingSymbol: String,
         presentation: ReadinessPresentation
     ) -> some View {
-        HomewardCard(padding: HomewardSpacing.medium) {
-            VStack(alignment: .leading, spacing: HomewardSpacing.small) {
-                HStack {
-                    Image(systemName: leadingSymbol)
-                        .foregroundStyle(presentation.tone.color)
-                        .accessibilityHidden(true)
-                    Spacer()
-                    HomewardStatusLabel(
-                        title: presentation.status,
-                        symbol: presentation.symbol,
-                        tone: presentation.tone
-                    )
-                }
+        HStack(alignment: .center, spacing: HomewardSpacing.medium) {
+            readinessIdentity(
+                title: title,
+                leadingSymbol: leadingSymbol,
+                presentation: presentation
+            )
+            .layoutPriority(1)
+            Spacer(minLength: HomewardSpacing.small)
+            readinessStatus(presentation)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, HomewardSpacing.large)
+        .padding(.vertical, HomewardSpacing.medium)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func readinessIdentity(
+        title: String,
+        leadingSymbol: String,
+        presentation: ReadinessPresentation
+    ) -> some View {
+        HStack(spacing: HomewardSpacing.medium) {
+            HomewardIconTile(
+                systemImage: leadingSymbol,
+                tone: presentation.tone,
+                size: 32
+            )
+            VStack(alignment: .leading, spacing: 1) {
                 Text(title)
-                    .font(.headline)
+                    .font(.body.weight(.medium))
                 Text(presentation.detail)
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .frame(maxWidth: .infinity, minHeight: 112, alignment: .topLeading)
-        .accessibilityElement(children: .combine)
     }
 
-    private var actionSection: some View {
-        VStack(alignment: .leading, spacing: HomewardSpacing.medium) {
-            Text("Actions")
-                .font(.title3.weight(.semibold))
-
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: HomewardSpacing.small) {
-                    actionControls
-                }
-                VStack(alignment: .leading, spacing: HomewardSpacing.small) {
-                    actionControls
-                }
-            }
+    /// Plain trailing status, as in System Settings rows, so it never reads
+    /// as a button beside the row's actual controls.
+    private func readinessStatus(
+        _ presentation: ReadinessPresentation
+    ) -> some View {
+        Label {
+            Text(presentation.status)
+                .foregroundStyle(.secondary)
+        } icon: {
+            Image(systemName: presentation.symbol)
+                .foregroundStyle(presentation.tone.color)
         }
+        .font(.callout)
+        .fixedSize()
     }
 
     @ViewBuilder
@@ -352,7 +364,6 @@ struct TodayView: View {
                 model.requestPolicyConfirmation(.endWorkNow)
             }
             .buttonStyle(.borderedProminent)
-            .tint(stateTone.color)
             .controlSize(.large)
             .focused($primaryActionFocused)
             .accessibilityIdentifier("today.endWork")
@@ -361,7 +372,6 @@ struct TodayView: View {
                 activeSheet = .noteCapture
             }
             .buttonStyle(.borderedProminent)
-            .tint(stateTone.color)
             .controlSize(.large)
             .focused($primaryActionFocused)
             .accessibilityIdentifier("today.saveThought")
@@ -380,6 +390,7 @@ struct TodayView: View {
             }
         }
         .controlSize(.large)
+        .fixedSize()
         .accessibilityIdentifier("today.changeToday")
     }
 
@@ -421,8 +432,8 @@ struct TodayView: View {
                 }
                 .padding(.top, HomewardSpacing.medium)
             } label: {
-                Label("Schedule details", systemImage: "list.bullet.rectangle")
-                    .font(.headline)
+                Text("Schedule details")
+                    .font(.body.weight(.medium))
             }
         }
         .accessibilityIdentifier("today.details")
@@ -458,10 +469,6 @@ struct TodayView: View {
         case .temporarilyExtended:
             "A today-only extension is currently active."
         }
-    }
-
-    private var stateBadgeTitle: String {
-        scheduleStatus.badgeTitle
     }
 
     private var stateTone: HomewardTone {

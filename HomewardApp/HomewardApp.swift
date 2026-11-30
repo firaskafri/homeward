@@ -117,7 +117,7 @@ struct HomewardApp: App {
                 navigation: navigation
             )
         }
-        .defaultSize(width: 760, height: 600)
+        .defaultSize(width: 820, height: 680)
         .defaultLaunchBehavior(
             presentsMainWindowOnLaunch ? .presented : .suppressed
         )

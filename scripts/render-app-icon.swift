@@ -158,37 +158,58 @@ private func renderIcon(size: Int) throws -> Data {
     context.setAllowsAntialiasing(true)
     context.setShouldAntialias(true)
 
+    // Apple's macOS icon grid: an 824-point continuous-corner tile centered
+    // on the 1024 canvas, leaving room for the system drop shadow.
+    let tileRect = CGRect(x: 100, y: 100, width: 824, height: 824)
     let tile = CGPath(
-        roundedRect: CGRect(x: 64, y: 64, width: 896, height: 896),
-        cornerWidth: 224,
-        cornerHeight: 224,
+        roundedRect: tileRect,
+        cornerWidth: 185,
+        cornerHeight: 185,
         transform: nil
     )
+
+    // Soft contact shadow beneath the tile.
+    context.saveGState()
+    context.setShadow(
+        offset: CGSize(width: 0, height: -12),
+        blur: 28,
+        color: try makeColor(0, 0, 0, 0.3)
+    )
+    context.addPath(tile)
+    context.setFillColor(try makeColor(0.2, 0.18, 0.4))
+    context.fillPath()
+    context.restoreGState()
+
+    context.saveGState()
     context.addPath(tile)
     context.clip()
 
-    guard let background = CGGradient(
+    // Dusk sky: deep indigo at the top easing into warm violet at the
+    // horizon, the moment work gives way to home.
+    guard let sky = CGGradient(
         colorsSpace: colorSpace,
         colors: [
-            try makeColor(43 / 255, 54 / 255, 82 / 255),
-            try makeColor(23 / 255, 30 / 255, 49 / 255),
+            try makeColor(38 / 255, 36 / 255, 104 / 255),
+            try makeColor(84 / 255, 64 / 255, 168 / 255),
+            try makeColor(196 / 255, 110 / 255, 150 / 255),
         ] as CFArray,
-        locations: [0, 1]
+        locations: [0, 0.62, 1]
     ) else {
         throw RendererError.gradientCreationFailed
     }
     context.drawLinearGradient(
-        background,
-        start: CGPoint(x: 64, y: 960),
-        end: CGPoint(x: 960, y: 64),
+        sky,
+        start: CGPoint(x: 512, y: 924),
+        end: CGPoint(x: 512, y: 100),
         options: [.drawsBeforeStartLocation, .drawsAfterEndLocation]
     )
 
+    // Warm light spilling from the doorway across the lower half.
     guard let glow = CGGradient(
         colorsSpace: colorSpace,
         colors: [
-            try makeColor(249 / 255, 161 / 255, 68 / 255, 0.46),
-            try makeColor(249 / 255, 161 / 255, 68 / 255, 0),
+            try makeColor(255 / 255, 196 / 255, 120 / 255, 0.55),
+            try makeColor(255 / 255, 160 / 255, 96 / 255, 0),
         ] as CFArray,
         locations: [0, 1]
     ) else {
@@ -196,65 +217,130 @@ private func renderIcon(size: Int) throws -> Data {
     }
     context.drawRadialGradient(
         glow,
-        startCenter: CGPoint(x: 512, y: 480),
-        startRadius: 10,
-        endCenter: CGPoint(x: 512, y: 480),
-        endRadius: 328,
+        startCenter: CGPoint(x: 512, y: 300),
+        startRadius: 8,
+        endCenter: CGPoint(x: 512, y: 300),
+        endRadius: 420,
         options: []
     )
 
-    context.resetClip()
-    let border = CGPath(
-        roundedRect: CGRect(x: 72, y: 72, width: 880, height: 880),
-        cornerWidth: 216,
-        cornerHeight: 216,
+    // Evening star.
+    let star = CGPath(
+        ellipseIn: CGRect(x: 690, y: 742, width: 34, height: 34),
         transform: nil
     )
-    context.addPath(border)
-    context.setStrokeColor(
-        try makeColor(238 / 255, 243 / 255, 255 / 255, 0.3)
-    )
-    context.setLineWidth(8)
-    context.strokePath()
-
-    let roof = CGMutablePath()
-    roof.move(to: CGPoint(x: 248, y: 568))
-    roof.addLine(to: CGPoint(x: 512, y: 792))
-    roof.addLine(to: CGPoint(x: 776, y: 568))
-    context.addPath(roof)
-    context.setStrokeColor(
-        try makeColor(247 / 255, 249 / 255, 255 / 255)
-    )
-    context.setLineWidth(64)
-    context.setLineCap(.round)
-    context.setLineJoin(.round)
-    context.strokePath()
-
-    let walls = CGMutablePath()
-    walls.move(to: CGPoint(x: 296, y: 584))
-    walls.addLine(to: CGPoint(x: 296, y: 400))
-    walls.addLine(to: CGPoint(x: 728, y: 400))
-    walls.addLine(to: CGPoint(x: 728, y: 584))
-    context.addPath(walls)
-    context.setStrokeColor(
-        try makeColor(247 / 255, 249 / 255, 255 / 255)
-    )
-    context.setLineWidth(64)
-    context.setLineCap(.round)
-    context.setLineJoin(.round)
-    context.strokePath()
-
-    let threshold = CGPath(
-        roundedRect: CGRect(x: 464, y: 328, width: 96, height: 176),
-        cornerWidth: 24,
-        cornerHeight: 24,
-        transform: nil
-    )
-    context.addPath(threshold)
-    context.setFillColor(
-        try makeColor(249 / 255, 161 / 255, 68 / 255)
-    )
+    context.addPath(star)
+    context.setFillColor(try makeColor(1, 0.95, 0.86, 0.95))
     context.fillPath()
+
+    // House silhouette: a single solid form reads cleanly at 16 px.
+    let house = CGMutablePath()
+    house.move(to: CGPoint(x: 512, y: 720))
+    house.addLine(to: CGPoint(x: 752, y: 520))
+    house.addLine(to: CGPoint(x: 712, y: 520))
+    house.addLine(to: CGPoint(x: 712, y: 236))
+    house.addLine(to: CGPoint(x: 312, y: 236))
+    house.addLine(to: CGPoint(x: 312, y: 520))
+    house.addLine(to: CGPoint(x: 272, y: 520))
+    house.closeSubpath()
+
+    context.saveGState()
+    context.setShadow(
+        offset: CGSize(width: 0, height: -10),
+        blur: 24,
+        color: try makeColor(20 / 255, 12 / 255, 60 / 255, 0.45)
+    )
+    context.addPath(house)
+    context.setFillColor(try makeColor(250 / 255, 248 / 255, 255 / 255))
+    context.fillPath()
+    context.restoreGState()
+
+    // Subtle top-to-bottom shading on the house body for depth.
+    context.saveGState()
+    context.addPath(house)
+    context.clip()
+    guard let houseShade = CGGradient(
+        colorsSpace: colorSpace,
+        colors: [
+            try makeColor(1, 1, 1, 0),
+            try makeColor(214 / 255, 206 / 255, 240 / 255, 0.55),
+        ] as CFArray,
+        locations: [0, 1]
+    ) else {
+        throw RendererError.gradientCreationFailed
+    }
+    context.drawLinearGradient(
+        houseShade,
+        start: CGPoint(x: 512, y: 720),
+        end: CGPoint(x: 512, y: 236),
+        options: []
+    )
+    context.restoreGState()
+
+    // Lit doorway: the threshold Homeward helps you cross.
+    let door = CGMutablePath()
+    door.move(to: CGPoint(x: 448, y: 236))
+    door.addLine(to: CGPoint(x: 448, y: 368))
+    door.addArc(
+        center: CGPoint(x: 512, y: 368),
+        radius: 64,
+        startAngle: .pi,
+        endAngle: 0,
+        clockwise: true
+    )
+    door.addLine(to: CGPoint(x: 576, y: 236))
+    door.closeSubpath()
+    context.saveGState()
+    context.addPath(door)
+    context.clip()
+    guard let doorLight = CGGradient(
+        colorsSpace: colorSpace,
+        colors: [
+            try makeColor(255 / 255, 214 / 255, 140 / 255),
+            try makeColor(255 / 255, 150 / 255, 72 / 255),
+        ] as CFArray,
+        locations: [0, 1]
+    ) else {
+        throw RendererError.gradientCreationFailed
+    }
+    context.drawLinearGradient(
+        doorLight,
+        start: CGPoint(x: 512, y: 432),
+        end: CGPoint(x: 512, y: 236),
+        options: []
+    )
+    context.restoreGState()
+
+    // Glass-like top highlight and hairline edge, matching current macOS
+    // icon lighting.
+    guard let highlight = CGGradient(
+        colorsSpace: colorSpace,
+        colors: [
+            try makeColor(1, 1, 1, 0.22),
+            try makeColor(1, 1, 1, 0),
+        ] as CFArray,
+        locations: [0, 1]
+    ) else {
+        throw RendererError.gradientCreationFailed
+    }
+    context.drawLinearGradient(
+        highlight,
+        start: CGPoint(x: 512, y: 924),
+        end: CGPoint(x: 512, y: 640),
+        options: []
+    )
+    context.restoreGState()
+
+    let edge = CGPath(
+        roundedRect: tileRect.insetBy(dx: 2, dy: 2),
+        cornerWidth: 183,
+        cornerHeight: 183,
+        transform: nil
+    )
+    context.addPath(edge)
+    context.setStrokeColor(try makeColor(1, 1, 1, 0.18))
+    context.setLineWidth(4)
+    context.strokePath()
 
     let output = NSMutableData()
     guard let image = context.makeImage(),

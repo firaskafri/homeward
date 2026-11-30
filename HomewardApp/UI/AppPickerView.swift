@@ -5,82 +5,24 @@ import UniformTypeIdentifiers
 
 struct AppPickerView: View {
     @ObservedObject var model: AppModel
+    /// Onboarding supplies its own step heading, so the page introduction
+    /// is shown only in the main window.
+    var showsIntroduction = true
     @State private var searchText = ""
     @State private var pendingSelection: SelectedApplication?
     @State private var pendingSelectionRevision: Int?
 
     var body: some View {
+        // The catalog List has an unbounded ideal height; pinning the page to
+        // the available space keeps the split view from growing past the
+        // window and displacing its content.
         GeometryReader { availableSpace in
-            VStack(alignment: .leading, spacing: 0) {
-                VStack(alignment: .leading, spacing: HomewardSpacing.small) {
-                    Label("Choose the apps that end with work", systemImage: "square.grid.2x2")
-                        .font(.title2.bold())
-                        .accessibilityAddTraits(.isHeader)
-                    Text(
-                        "Homeward only manages apps you select. You can change this list at any time."
-                    )
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                }
-                .padding([.horizontal, .top], HomewardSpacing.xLarge)
-                .padding(.bottom, 18)
-                .accessibilityElement(children: .combine)
-
-                if let error = model.lastError {
-                    InlineErrorView(message: error) {
-                        model.clearError()
-                    }
-                    .padding(.horizontal, HomewardSpacing.xLarge)
-                    .padding(.bottom, 12)
-                }
-
-                selectedApplications
-                    .padding(.horizontal, HomewardSpacing.xLarge)
-                    .padding(.bottom, 18)
-
-                Divider()
-
-                VStack(alignment: .leading, spacing: 12) {
-                    ViewThatFits(in: .horizontal) {
-                        HStack(alignment: .firstTextBaseline) {
-                            catalogHeading
-                            Spacer()
-                            Button("Choose Application…") {
-                                chooseApplication()
-                            }
-                            .accessibilityIdentifier("apps.choose")
-                        }
-                        VStack(alignment: .leading, spacing: HomewardSpacing.small) {
-                            catalogHeading
-                            Button("Choose Application…") {
-                                chooseApplication()
-                            }
-                            .accessibilityIdentifier("apps.choose")
-                        }
-                    }
-
-                    TextField("Search applications", text: $searchText)
-                        .textFieldStyle(.roundedBorder)
-                        .accessibilityLabel("Search available applications")
-                        .accessibilityIdentifier("apps.search")
-
-                    catalogContent
-
-                    Label(
-                        "You can also drop application files here.",
-                        systemImage: "arrow.down.app"
-                    )
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .accessibilityElement(children: .combine)
-                }
-                .padding(HomewardSpacing.xLarge)
-            }
-            .frame(
-                width: availableSpace.size.width,
-                height: availableSpace.size.height,
-                alignment: .topLeading
-            )
+            pageContent
+                .frame(
+                    width: availableSpace.size.width,
+                    height: availableSpace.size.height,
+                    alignment: .top
+                )
         }
         .navigationTitle("Work Apps")
         .dropDestination(for: URL.self) { urls, _ in
@@ -140,14 +82,103 @@ struct AppPickerView: View {
         }
     }
 
-    private var catalogHeading: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text("Available applications")
-                .font(.headline)
-            Text("Selected apps also remain visible here for quick changes.")
+    private var pageContent: some View {
+        VStack(alignment: .leading, spacing: HomewardSpacing.large) {
+            if showsIntroduction {
+                HomewardPageIntroduction(
+                    text: "Homeward manages only the apps you select. "
+                        + "Everything else stays untouched."
+                )
+            }
+
+            if let error = model.lastError {
+                InlineErrorView(message: error) {
+                    model.clearError()
+                }
+            }
+
+            selectedApplications
+
+            VStack(alignment: .leading, spacing: HomewardSpacing.small) {
+                catalogHeading
+
+                VStack(spacing: 0) {
+                    // Shares the row insets below so the search glyph lines
+                    // up with app icons and the button with the switches.
+                    HStack(spacing: HomewardSpacing.medium) {
+                        Image(systemName: "magnifyingglass")
+                            .foregroundStyle(.secondary)
+                            .frame(width: 32)
+                            .accessibilityHidden(true)
+                        TextField("Search applications", text: $searchText)
+                            .textFieldStyle(.plain)
+                            .accessibilityLabel("Search available applications")
+                            .accessibilityIdentifier("apps.search")
+                        chooseButton
+                            .controlSize(.small)
+                            .fixedSize()
+                    }
+                    .padding(.leading, HomewardSpacing.large)
+                    // Measured: list rows place the switches 25pt from the
+                    // card edge; the button uses the same inset so both share
+                    // one trailing edge.
+                    .padding(.trailing, 25)
+                    .padding(.vertical, HomewardSpacing.small)
+
+                    Divider()
+
+                    catalogContent
+                }
+                .background(
+                    HomewardSurface.cardFill,
+                    in: RoundedRectangle(
+                        cornerRadius: HomewardMetrics.cardCornerRadius,
+                        style: .continuous
+                    )
+                )
+                .overlay {
+                    RoundedRectangle(
+                        cornerRadius: HomewardMetrics.cardCornerRadius,
+                        style: .continuous
+                    )
+                    .strokeBorder(
+                        HomewardSurface.cardBorder(increasedContrast: false)
+                    )
+                }
+                .clipShape(
+                    RoundedRectangle(
+                        cornerRadius: HomewardMetrics.cardCornerRadius,
+                        style: .continuous
+                    )
+                )
+
+                Label(
+                    "You can also drop application files here.",
+                    systemImage: "arrow.down.app"
+                )
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                .accessibilityElement(children: .combine)
+            }
+            .frame(maxHeight: .infinity, alignment: .top)
         }
+        .padding(HomewardSpacing.xLarge)
+        .frame(maxWidth: HomewardMetrics.contentMaxWidth)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+    }
+
+    private var catalogHeading: some View {
+        HomewardSectionHeader(
+            title: "Available applications",
+            detail: "Turn an app on to manage it. Selected apps are listed first."
+        )
+    }
+
+    private var chooseButton: some View {
+        Button("Choose Application…") {
+            chooseApplication()
+        }
+        .accessibilityIdentifier("apps.choose")
     }
 
     @ViewBuilder
@@ -204,9 +235,27 @@ struct AppPickerView: View {
         } else {
             List(filteredCatalog) { application in
                 applicationRow(application)
+                    .listRowSeparator(.visible)
+                    .listRowInsets(
+                        EdgeInsets(
+                            top: HomewardSpacing.small,
+                            leading: HomewardSpacing.large,
+                            bottom: HomewardSpacing.small,
+                            trailing: HomewardSpacing.large
+                        )
+                    )
+                    .alignmentGuide(.listRowSeparatorTrailing) { dimensions in
+                        dimensions.width
+                    }
             }
-            .listStyle(.inset)
-            .frame(minHeight: 120)
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
+            // Shrinks to fit short catalogs and scrolls within the
+            // remaining space when the Mac has many applications.
+            .frame(
+                minHeight: 120,
+                maxHeight: CGFloat(max(filteredCatalog.count, 3)) * 49
+            )
         }
     }
 
@@ -244,15 +293,11 @@ struct AppPickerView: View {
     @ViewBuilder
     private func applicationRow(_ application: CatalogApplication) -> some View {
         let isSelected = isSelected(application.selection)
-        HStack(spacing: 12) {
-            Image(nsImage: application.icon)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 36, height: 36)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
+        HStack(spacing: HomewardSpacing.medium) {
+            HomewardApplicationIcon(icon: application.icon, size: 32)
+            VStack(alignment: .leading, spacing: 1) {
                 Text(application.selection.displayName)
-                    .fontWeight(isSelected ? .semibold : .regular)
+                    .font(.body.weight(isSelected ? .medium : .regular))
                 if let developer = application.selection.developerName,
                    !developer.isEmpty {
                     Text(developer)
@@ -268,12 +313,7 @@ struct AppPickerView: View {
                         .truncationMode(.middle)
                 }
             }
-            Spacer()
-            if isSelected {
-                Text("Selected")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
+            Spacer(minLength: HomewardSpacing.medium)
             Toggle(
                 application.selection.displayName,
                 isOn: Binding(
@@ -307,20 +347,24 @@ struct AppPickerView: View {
                 )
             )
             .labelsHidden()
+            .toggleStyle(.switch)
+            .controlSize(.small)
             .accessibilityLabel(application.selection.displayName)
             .accessibilityValue(isSelected ? "Selected" : "Not selected")
         }
+        .contentShape(Rectangle())
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("apps.row.\(application.id)")
     }
 
     private var selectedApplications: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: HomewardSpacing.small) {
             HStack(alignment: .firstTextBaseline) {
                 Text("Selected work apps")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                 Text("\(model.configuration.selectedApplications.count)")
-                    .font(.caption.monospacedDigit())
+                    .font(.callout.monospacedDigit())
                     .foregroundStyle(.secondary)
                 Spacer()
                 HomewardStatusLabel(
@@ -329,40 +373,47 @@ struct AppPickerView: View {
                         : "Required",
                     symbol: hasResolvableApplication
                         ? "checkmark.circle.fill"
-                        : "circle.dashed",
+                        : "exclamationmark.circle.fill",
                     tone: hasResolvableApplication
                         ? .ready
                         : .attention
                 )
             }
+
             if model.configuration.selectedApplications.isEmpty {
-                HomewardCard {
+                HomewardCard(padding: HomewardSpacing.medium) {
                     HStack(spacing: HomewardSpacing.medium) {
-                        Image(systemName: "app.dashed")
-                            .font(.title2)
-                            .foregroundStyle(.secondary)
-                            .frame(width: 40, height: 40)
-                            .accessibilityHidden(true)
-                        VStack(alignment: .leading, spacing: 3) {
+                        HomewardIconTile(
+                            systemImage: "plus.app",
+                            tone: .neutral,
+                            size: 32
+                        )
+                        VStack(alignment: .leading, spacing: 1) {
                             Text("Choose at least one work app")
-                                .font(.headline)
-                            Text("Your personal apps remain outside Homeward’s control.")
-                                .font(.callout)
+                                .font(.body.weight(.medium))
+                            Text("Turn on an app below or choose one from your Applications folder.")
+                                .font(.caption)
                                 .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
+                        Spacer(minLength: 0)
                     }
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
             } else {
-                ScrollView(.horizontal) {
-                    HStack(spacing: 10) {
-                        ForEach(model.configuration.selectedApplications) { application in
-                            selectedApplicationCard(application)
-                        }
+                LazyVGrid(
+                    columns: [
+                        GridItem(
+                            .adaptive(minimum: 210),
+                            spacing: HomewardSpacing.small
+                        ),
+                    ],
+                    alignment: .leading,
+                    spacing: HomewardSpacing.small
+                ) {
+                    ForEach(model.configuration.selectedApplications) { application in
+                        selectedApplicationCard(application)
                     }
-                    .padding(.vertical, 1)
                 }
-                .scrollIndicators(.automatic)
             }
 
             if browserIsSelected {
@@ -387,23 +438,22 @@ struct AppPickerView: View {
     private func selectedApplicationCard(
         _ application: SelectedApplication
     ) -> some View {
-        HomewardCard(padding: HomewardSpacing.medium) {
-            HStack(spacing: HomewardSpacing.medium) {
-                applicationIcon(for: application)
-                    .frame(width: 42, height: 42)
-                    .accessibilityHidden(true)
+        HomewardCard(padding: HomewardSpacing.small) {
+            HStack(spacing: HomewardSpacing.small) {
+                HomewardApplicationIcon(
+                    icon: catalogIcon(for: application),
+                    size: 28
+                )
 
-                VStack(alignment: .leading, spacing: 3) {
+                VStack(alignment: .leading, spacing: 0) {
                     Text(application.displayName)
-                        .font(.headline)
+                        .font(.callout.weight(.medium))
                         .lineLimit(2)
-                    Text(application.isResolvable ? "Ready" : "Needs reselection")
-                        .font(.caption)
-                        .foregroundStyle(
-                            application.isResolvable
-                                ? Color.secondary
-                                : HomewardTone.attention.color
-                        )
+                    if !application.isResolvable {
+                        Label("Needs reselection", systemImage: "exclamationmark.circle.fill")
+                            .font(.caption)
+                            .foregroundStyle(HomewardTone.attention.color)
+                    }
                 }
 
                 Spacer(minLength: HomewardSpacing.xSmall)
@@ -425,32 +475,24 @@ struct AppPickerView: View {
                     }
                     .accessibilityLabel("Remove \(application.displayName)")
                 } label: {
-                    Image(systemName: "ellipsis.circle")
+                    Image(systemName: "ellipsis")
                 }
                 .menuStyle(.borderlessButton)
+                .menuIndicator(.hidden)
+                .fixedSize()
                 .accessibilityLabel("Actions for \(application.displayName)")
             }
         }
-        .frame(width: 260, alignment: .leading)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
     }
 
-    @ViewBuilder
-    private func applicationIcon(
+    private func catalogIcon(
         for application: SelectedApplication
-    ) -> some View {
-        if let catalogApplication = model.catalog.first(where: {
+    ) -> NSImage? {
+        model.catalog.first(where: {
             selectionsMatch($0.selection, application)
-        }) {
-            Image(nsImage: catalogApplication.icon)
-                .resizable()
-                .scaledToFit()
-        } else {
-            Image(systemName: "app")
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(.secondary)
-        }
+        })?.icon
     }
 
     private func isSelected(_ application: SelectedApplication) -> Bool {

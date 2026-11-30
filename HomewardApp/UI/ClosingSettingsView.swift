@@ -7,22 +7,6 @@ struct ClosingSettingsView: View {
 
     var body: some View {
         Form {
-            Section {
-                VStack(alignment: .leading, spacing: HomewardSpacing.small) {
-                    Label("Choose how work apps close", systemImage: "power")
-                        .font(.title2.bold())
-                        .accessibilityAddTraits(.isHeader)
-                    Text(
-                        "Both modes ask apps to quit normally first. "
-                            + "Only Firm Close can force-quit after a visible safety countdown."
-                    )
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                }
-                .padding(.vertical, HomewardSpacing.xSmall)
-                .accessibilityElement(children: .combine)
-            }
-
             if let error = model.lastError {
                 Section {
                     InlineErrorView(message: error) {
@@ -31,7 +15,7 @@ struct ClosingSettingsView: View {
                 }
             }
 
-            Section("Closing behavior") {
+            Section {
                 Picker("Mode", selection: modeBinding) {
                     Text("Gentle Close").tag(CloseMode.gentle)
                     Text("Firm Close").tag(CloseMode.firm)
@@ -40,15 +24,17 @@ struct ClosingSettingsView: View {
                 .accessibilityIdentifier("closing.mode")
 
                 ViewThatFits(in: .horizontal) {
-                    HStack(alignment: .top, spacing: 12) {
+                    HStack(alignment: .top, spacing: HomewardSpacing.medium) {
                         gentleComparison
                         firmComparison
                     }
-                    VStack(spacing: 12) {
+                    .fixedSize(horizontal: false, vertical: true)
+                    VStack(spacing: HomewardSpacing.medium) {
                         gentleComparison
                         firmComparison
                     }
                 }
+                .padding(.vertical, HomewardSpacing.xSmall)
 
                 if model.configuration.closeMode == .firm {
                     Label(
@@ -59,6 +45,25 @@ struct ClosingSettingsView: View {
                     .foregroundStyle(.orange)
                     .fixedSize(horizontal: false, vertical: true)
                 }
+            } header: {
+                // The page introduction lives inside the form rather than in
+                // a safe-area inset: an inset gives the grouped form an
+                // unbounded ideal height, which stretches the split view
+                // and pushes the sidebar out of the window.
+                VStack(alignment: .leading, spacing: HomewardSpacing.large) {
+                    Text("Choose how work apps close and how much notice you get.")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.leading, sectionHeaderOffset)
+                        .padding(.top, HomewardSpacing.xSmall)
+                    sectionHeader("Closing behavior")
+                }
+            } footer: {
+                Text(
+                    "Both modes ask apps to quit normally first. "
+                        + "Only Firm Close can force-quit, and only after a visible safety countdown."
+                )
             }
 
             Section {
@@ -95,12 +100,12 @@ struct ClosingSettingsView: View {
                         .foregroundStyle(.secondary)
                 }
             } header: {
-                Text("Wind-down")
+                sectionHeader("Wind-down")
             } footer: {
                 Text("Warnings require notification permission. Closing still works without it.")
             }
 
-            Section("Firm safety controls") {
+            Section {
                 Label(
                     "A full \(Int(HomewardPolicy.firmGracePeriod))-second countdown always appears before force quit.",
                     systemImage: "timer"
@@ -114,10 +119,18 @@ struct ClosingSettingsView: View {
                 Text("These safeguards cannot be shortened or bypassed.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
+            } header: {
+                sectionHeader("Firm safety controls")
             }
         }
         .formStyle(.grouped)
-        .navigationTitle("Closing")
+        // Grouped forms inset their section boxes from the scroll edge;
+        // these margins place the boxes on the same content column as the
+        // other destinations.
+        .contentMargins(.horizontal, HomewardSpacing.xLarge - 20, for: .scrollContent)
+        .frame(maxWidth: HomewardMetrics.contentMaxWidth + 2 * HomewardSpacing.xLarge)
+        .frame(maxWidth: .infinity)
+        .navigationTitle("Closing & Warnings")
         .confirmationDialog(
             "Enable Firm Close?",
             isPresented: $pendingFirmConfirmation
@@ -136,78 +149,117 @@ struct ClosingSettingsView: View {
         .accessibilityIdentifier("closing.settings")
     }
 
+    /// Grouped-form headers sit inside the section's own inset; pulling them
+    /// to the box edge matches the headers on the other destinations.
+    private func sectionHeader(_ title: String) -> some View {
+        Text(title)
+            .font(.headline)
+            .foregroundStyle(.primary)
+            .padding(.leading, sectionHeaderOffset)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    /// Measured offset that lands grouped-form header text on the card edge
+    /// used by the other destinations (the form's own header inset is 10pt).
+    private let sectionHeaderOffset: CGFloat = -10
+
     private var gentleComparison: some View {
         closingModeCard(
+            mode: .gentle,
             title: "Gentle Close",
             symbol: "leaf",
             badge: "Recommended",
             details: [
-                "Requests a normal quit",
-                "Never force-quits",
-                "Leaves blocked apps open if they need attention",
+                ("checkmark", "Requests a normal quit"),
+                ("checkmark", "Never force-quits"),
+                ("checkmark", "Leaves blocked apps open if they need attention"),
             ],
-            isSelected: model.configuration.closeMode == .gentle,
             isCaution: false
         )
     }
 
     private var firmComparison: some View {
         closingModeCard(
+            mode: .firm,
             title: "Firm Close",
             symbol: "shield.lefthalf.filled",
             badge: "Higher enforcement",
             details: [
-                "Requests a normal quit first",
-                "Shows a \(Int(HomewardPolicy.firmGracePeriod))-second countdown",
-                "May force-quit apps still running",
+                ("checkmark", "Requests a normal quit first"),
+                (
+                    "timer",
+                    "Shows a \(Int(HomewardPolicy.firmGracePeriod))-second countdown"
+                ),
+                ("exclamationmark.triangle", "May force-quit apps still running"),
             ],
-            isSelected: model.configuration.closeMode == .firm,
             isCaution: true
         )
     }
 
+    /// Read-only comparison of the two modes. The native radio group above
+    /// remains the single control; the selected mode is highlighted here.
     private func closingModeCard(
+        mode: CloseMode,
         title: String,
         symbol: String,
         badge: String,
-        details: [String],
-        isSelected: Bool,
+        details: [(symbol: String, text: String)],
         isCaution: Bool
     ) -> some View {
-        HomewardCard(padding: HomewardSpacing.medium) {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack {
-                    Label(title, systemImage: symbol)
-                        .font(.headline)
-                    Spacer(minLength: HomewardSpacing.small)
-                    HomewardStatusLabel(
-                        title: isSelected ? "Selected" : badge,
-                        symbol: isSelected ? "checkmark.circle.fill" : "info.circle",
-                        tone: isSelected ? .ready : (isCaution ? .attention : .neutral)
-                    )
-                }
-                ForEach(details, id: \.self) { detail in
-                    Label(detail, systemImage: "checkmark")
+        let isSelected = model.configuration.closeMode == mode
+        return VStack(alignment: .leading, spacing: HomewardSpacing.small) {
+            HStack(spacing: HomewardSpacing.small) {
+                HomewardIconTile(
+                    systemImage: symbol,
+                    tone: isSelected ? .rest : .neutral,
+                    size: 28
+                )
+                Text(title)
+                    .font(.headline)
+                    .foregroundStyle(.primary)
+                Spacer(minLength: HomewardSpacing.small)
+                HomewardStatusLabel(
+                    title: badge,
+                    symbol: isCaution ? "exclamationmark.circle" : "star",
+                    tone: isCaution ? .attention : .neutral
+                )
+                .fixedSize()
+            }
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach(details, id: \.text) { detail in
+                    Label(detail.text, systemImage: detail.symbol)
                         .font(.callout)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
+            .padding(.leading, 36)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(HomewardSpacing.medium)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(
+            isSelected
+                ? HomewardTone.rest.color.opacity(0.08)
+                : Color.clear,
+            in: RoundedRectangle(
+                cornerRadius: HomewardMetrics.cardCornerRadius,
+                style: .continuous
+            )
+        )
         .overlay {
             RoundedRectangle(
                 cornerRadius: HomewardMetrics.cardCornerRadius,
                 style: .continuous
             )
-                .stroke(
-                    isSelected
-                        ? Color.accentColor
-                        : Color.clear,
-                    lineWidth: isSelected ? 1.5 : 0
-                )
+            .strokeBorder(
+                isSelected
+                    ? HomewardTone.rest.color
+                    : Color.primary.opacity(0.1),
+                lineWidth: isSelected ? 1.5 : 1
+            )
         }
         .accessibilityElement(children: .combine)
+        .accessibilityValue(isSelected ? "Selected" : "Not selected")
     }
 
     private var modeBinding: Binding<CloseMode> {

@@ -12,22 +12,6 @@ struct GeneralSettingsView: View {
 
     var body: some View {
         Form {
-            Section {
-                VStack(alignment: .leading, spacing: HomewardSpacing.small) {
-                    Label("Keep Homeward ready", systemImage: "checklist")
-                        .font(.title2.bold())
-                        .accessibilityAddTraits(.isHeader)
-                    Text(
-                        "Homeward needs to be running to enforce your schedule. "
-                            + "Notifications are helpful, but optional."
-                    )
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                }
-                .padding(.vertical, HomewardSpacing.xSmall)
-                .accessibilityElement(children: .combine)
-            }
-
             if let error = model.lastError {
                 Section {
                     InlineErrorView(message: error) {
@@ -81,6 +65,11 @@ struct GeneralSettingsView: View {
                 }
             } header: {
                 Text("Recommended readiness")
+            } footer: {
+                Text(
+                    "Homeward needs to be running to follow your schedule. "
+                        + "Notifications are helpful, but optional."
+                )
             }
 
             Section {

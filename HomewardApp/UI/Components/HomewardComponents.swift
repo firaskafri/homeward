@@ -1,14 +1,13 @@
 import AppKit
 import HomewardCore
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct HomewardCard<Content: View>: View {
     private let padding: CGFloat
     private let content: Content
 
     @Environment(\.colorSchemeContrast) private var colorSchemeContrast
-    @Environment(\.accessibilityReduceTransparency)
-    private var reduceTransparency
 
     init(
         padding: CGFloat = HomewardSpacing.large,
@@ -26,11 +25,7 @@ struct HomewardCard<Content: View>: View {
                     cornerRadius: HomewardMetrics.cardCornerRadius,
                     style: .continuous
                 )
-                .fill(
-                    reduceTransparency
-                        ? AnyShapeStyle(Color(nsColor: .windowBackgroundColor))
-                        : AnyShapeStyle(.regularMaterial)
-                )
+                .fill(HomewardSurface.cardFill)
             }
             .overlay {
                 RoundedRectangle(
@@ -38,11 +33,189 @@ struct HomewardCard<Content: View>: View {
                     style: .continuous
                 )
                 .strokeBorder(
-                    Color.primary.opacity(
-                        colorSchemeContrast == .increased ? 0.28 : 0.09
+                    HomewardSurface.cardBorder(
+                        increasedContrast: colorSchemeContrast == .increased
                     )
                 )
             }
+    }
+}
+
+/// Applies the prominent style only while a primary action is enabled, so a
+/// disabled default button never reads as available in dark appearance.
+struct HomewardPrimaryButtonStyle: ViewModifier {
+    let isEnabled: Bool
+
+    func body(content: Content) -> some View {
+        // Enabled: the accent-filled default button. Disabled: the standard
+        // bordered button, whose system disabled rendering keeps the label
+        // legible in both appearances (a dimmed prominent fill does not).
+        if isEnabled {
+            content.buttonStyle(.borderedProminent)
+        } else {
+            content.buttonStyle(.bordered)
+        }
+    }
+}
+
+extension View {
+    func homewardPrimaryButton(isEnabled: Bool) -> some View {
+        modifier(HomewardPrimaryButtonStyle(isEnabled: isEnabled))
+    }
+
+    /// Fades the last few points of a scroll view so content continuing
+    /// beneath a fixed action bar reads as scrollable rather than clipped.
+    func homewardBottomScrollFade(height: CGFloat = HomewardSpacing.xLarge) -> some View {
+        mask {
+            VStack(spacing: 0) {
+                Rectangle()
+                LinearGradient(
+                    colors: [.black, .black.opacity(0)],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .frame(height: height)
+            }
+        }
+    }
+}
+
+/// Section header used above cards in scrolling destinations so every page
+/// shares one typographic rhythm with native grouped forms.
+struct HomewardSectionHeader: View {
+    let title: String
+    var detail: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title)
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            if let detail {
+                Text(detail)
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Page introduction shown at the top of each destination: one short,
+/// secondary sentence beneath the native window title.
+struct HomewardPageIntroduction: View {
+    let text: String
+
+    var body: some View {
+        Text(text)
+            .font(.callout)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// Centered empty or unavailable state with a primary-color title, matching
+/// the proportions of empty states in Apple's own apps.
+struct HomewardEmptyState<Actions: View>: View {
+    let title: String
+    let systemImage: String
+    let message: String
+    let actions: Actions
+
+    init(
+        _ title: String,
+        systemImage: String,
+        message: String,
+        @ViewBuilder actions: () -> Actions = { EmptyView() }
+    ) {
+        self.title = title
+        self.systemImage = systemImage
+        self.message = message
+        self.actions = actions()
+    }
+
+    var body: some View {
+        VStack(spacing: HomewardSpacing.medium) {
+            Image(systemName: systemImage)
+                .font(.system(size: 36, weight: .light))
+                .foregroundStyle(.tertiary)
+                .accessibilityHidden(true)
+            VStack(spacing: HomewardSpacing.xSmall) {
+                Text(title)
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(.primary)
+                    .accessibilityAddTraits(.isHeader)
+                Text(message)
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: 360)
+            actions
+                .padding(.top, HomewardSpacing.xSmall)
+        }
+        .padding(HomewardSpacing.xLarge)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .accessibilityElement(children: .contain)
+    }
+}
+
+/// Rounded tinted tile behind an SF Symbol, used for page, panel, and row
+/// identity glyphs.
+struct HomewardIconTile: View {
+    let systemImage: String
+    let tone: HomewardTone
+    var size: CGFloat = HomewardMetrics.iconTileSize
+
+    @Environment(\.colorScheme) private var colorScheme
+
+    var body: some View {
+        Image(systemName: systemImage)
+            .font(.system(size: size * 0.46, weight: .semibold))
+            .foregroundStyle(tone.legibleColor(in: colorScheme))
+            .frame(width: size, height: size)
+            .background(
+                tone.color.opacity(0.14),
+                in: RoundedRectangle(
+                    cornerRadius: size * 0.26,
+                    style: .continuous
+                )
+            )
+            .accessibilityHidden(true)
+    }
+}
+
+/// Application icon with a neutral placeholder while the catalog loads or
+/// when the bundle cannot be resolved.
+struct HomewardApplicationIcon: View {
+    let icon: NSImage?
+    var size: CGFloat = 32
+
+    /// Blank `NSImage(size:)` placeholders have no representations; real
+    /// bundle icons from NSWorkspace always carry at least one.
+    private var drawableIcon: NSImage? {
+        guard let icon, !icon.representations.isEmpty else {
+            return nil
+        }
+        return icon
+    }
+
+    /// The system's generic application icon, matching what Finder shows
+    /// for an app whose own icon is unavailable.
+    private static let genericApplicationIcon = NSWorkspace.shared.icon(
+        for: .applicationBundle
+    )
+
+    var body: some View {
+        Image(nsImage: drawableIcon ?? Self.genericApplicationIcon)
+            .resizable()
+            .interpolation(.high)
+            .aspectRatio(contentMode: .fit)
+            .frame(width: size, height: size)
+            .accessibilityHidden(true)
     }
 }
 
@@ -162,26 +335,19 @@ struct HomewardApplicationSummary: View {
     var body: some View {
         HStack(spacing: HomewardSpacing.medium) {
             if applications.isEmpty {
-                Image(systemName: "app.dashed")
-                    .font(.title2)
-                    .foregroundStyle(.secondary)
-                    .frame(width: 36, height: 36)
-                    .accessibilityHidden(true)
+                HomewardApplicationIcon(icon: nil, size: 32)
             } else {
                 HStack(spacing: -HomewardSpacing.small) {
                     ForEach(Array(visibleApplications.enumerated()), id: \.element.id) {
                         item in
                         let (index, application) = item
-                        applicationIcon(for: application)
-                            .frame(width: 32, height: 32)
-                            .padding(2)
-                            .background(.background, in: RoundedRectangle(cornerRadius: 8))
-                            .overlay {
-                                RoundedRectangle(cornerRadius: 8)
-                                    .strokeBorder(Color.primary.opacity(0.12))
-                            }
-                            .zIndex(Double(visibleApplications.count - index))
-                            .accessibilityHidden(true)
+                        HomewardApplicationIcon(
+                            icon: iconsBySelectionKey[
+                                application.stableSelectionKey
+                            ],
+                            size: 32
+                        )
+                        .zIndex(Double(visibleApplications.count - index))
                     }
                 }
             }
@@ -196,21 +362,5 @@ struct HomewardApplicationSummary: View {
             }
         }
         .accessibilityElement(children: .combine)
-    }
-
-    @ViewBuilder
-    private func applicationIcon(
-        for application: SelectedApplication
-    ) -> some View {
-        if let icon = iconsBySelectionKey[application.stableSelectionKey] {
-            Image(nsImage: icon)
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-        } else {
-            Image(systemName: "app")
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .foregroundStyle(.secondary)
-        }
     }
 }

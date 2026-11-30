@@ -32,8 +32,7 @@ struct ScheduleEditorView: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            ScrollView {
+        ScrollView {
                 VStack(alignment: .leading, spacing: HomewardSpacing.large) {
                     if !requiresOnboardingConfirmation {
                         scheduleIntroduction
@@ -61,18 +60,23 @@ struct ScheduleEditorView: View {
                     alignment: .leading
                 )
                 .frame(maxWidth: .infinity)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .disabled(isSaving)
+        .homewardBottomScrollFade()
+        // The inset reserves layout space for the action bar so the last
+        // card always scrolls fully above it instead of being clipped.
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 0) {
+                Divider()
+                actionBar
+                    .padding(.horizontal, HomewardSpacing.xLarge)
+                    .frame(maxWidth: HomewardMetrics.scheduleFormMaxWidth)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, HomewardSpacing.medium)
             }
-            .disabled(isSaving)
-
-            Divider()
-
-            actionBar
-                .frame(maxWidth: HomewardMetrics.scheduleFormMaxWidth)
-                .frame(maxWidth: .infinity)
-                .padding(.horizontal, HomewardSpacing.large)
-                .padding(.vertical, HomewardSpacing.medium)
-                .background(.bar)
-                .accessibilityElement(children: .contain)
+            .background(.bar)
+            .accessibilityElement(children: .contain)
         }
         .navigationTitle("Schedule")
         .confirmationDialog(
@@ -112,36 +116,23 @@ struct ScheduleEditorView: View {
     }
 
     private var scheduleIntroduction: some View {
-        VStack(alignment: .leading, spacing: HomewardSpacing.small) {
-            Label("Set your work window", systemImage: "calendar.badge.clock")
-                .font(.title2.bold())
-                .accessibilityAddTraits(.isHeader)
-            Text(
-                "Selected work apps stay available during these hours and "
-                    + "close outside them. Times follow this Mac’s current time zone."
-            )
-            .foregroundStyle(.secondary)
-            .fixedSize(horizontal: false, vertical: true)
-        }
-        .accessibilityElement(children: .combine)
+        HomewardPageIntroduction(
+            text: "Selected work apps stay available during these hours and "
+                + "close outside them. Times follow this Mac’s current time zone."
+        )
     }
 
     private var weekCard: some View {
         HomewardCard {
             VStack(alignment: .leading, spacing: HomewardSpacing.medium) {
-                HStack(alignment: .firstTextBaseline) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Your week")
-                            .font(.headline)
-                            .accessibilityIdentifier("schedule.view")
-                        Text(weekSummary)
-                            .font(.callout)
-                            .foregroundStyle(.secondary)
-                    }
-                    Spacer()
-                    Image(systemName: "calendar")
-                        .foregroundStyle(HomewardTone.rest.color)
-                        .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Your week")
+                        .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("schedule.view")
+                    Text(weekSummary)
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
                 }
 
                 HStack(spacing: HomewardSpacing.small) {
@@ -181,33 +172,24 @@ struct ScheduleEditorView: View {
                     weekday: selectedWeekday,
                     rule: ruleBinding(for: selectedWeekday)
                 )
-
-                Divider()
-
-                Label(
-                    "Overnight hours belong to the day on which they begin.",
-                    systemImage: "moon.stars"
-                )
-                .font(.caption)
-                .foregroundStyle(.secondary)
             }
         }
     }
 
+    /// The day's full rule is carried by the accessibility label so the
+    /// visible heading stays short; the controls below show the values.
     private var selectedDayHeading: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(ScheduleEditorPresentation.weekdayName(selectedWeekday))
-                .font(.title3.bold())
-                .accessibilityAddTraits(.isHeader)
-            Text(
-                ScheduleEditorPresentation.ruleSummary(
-                    rules[selectedWeekday] ?? .blockedAllDay,
-                    for: selectedWeekday
-                )
+        Text(ScheduleEditorPresentation.weekdayName(selectedWeekday))
+            .font(.title3.bold())
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityLabel(
+                ScheduleEditorPresentation.weekdayName(selectedWeekday)
+                    + ", "
+                    + ScheduleEditorPresentation.ruleSummary(
+                        rules[selectedWeekday] ?? .blockedAllDay,
+                        for: selectedWeekday
+                    )
             )
-            .font(.callout)
-            .foregroundStyle(.secondary)
-        }
     }
 
     private func validationCard(
@@ -283,8 +265,8 @@ struct ScheduleEditorView: View {
         } else if onboardingNeedsConfirmation {
             HomewardStatusLabel(
                 title: "Ready to save",
-                symbol: "circle.dashed",
-                tone: .attention
+                symbol: "square.and.arrow.down",
+                tone: .rest
             )
         } else {
             HomewardStatusLabel(
@@ -297,9 +279,12 @@ struct ScheduleEditorView: View {
 
     private var scheduleActions: some View {
         HStack {
+            // Borderless so the secondary action stays quiet beside the
+            // primary button, especially while disabled before any edit.
             Button("Reset Draft") {
                 resetDraft()
             }
+            .buttonStyle(.borderless)
             .disabled(!hasDraftChanges || isSaving)
             .accessibilityIdentifier("schedule.reset")
 
@@ -323,6 +308,10 @@ struct ScheduleEditorView: View {
                 }
             }
             .keyboardShortcut("s", modifiers: .command)
+            .homewardPrimaryButton(
+                isEnabled: !isSaving
+                    && (requiresOnboardingConfirmation || canSave)
+            )
             .disabled(
                 isSaving
                     || (!requiresOnboardingConfirmation && !canSave)
@@ -481,34 +470,42 @@ private struct WeekdayScheduleButton: View {
     let action: () -> Void
 
     @Environment(\.colorSchemeContrast) private var colorSchemeContrast
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.locale) private var locale
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 7) {
+            VStack(spacing: 6) {
                 Text(shortWeekdayName)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(isSelected ? selectedForeground : .secondary)
 
-                Image(systemName: symbol)
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(isSelected ? selectedForeground : tone)
-                    .frame(height: 18)
-                    .accessibilityHidden(true)
-
-                Text(compactSummary)
-                    .font(.caption2.monospacedDigit())
-                    .foregroundStyle(isSelected ? selectedForeground : .primary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+                tileSummary
+                    .frame(maxHeight: .infinity)
             }
-            .frame(maxWidth: .infinity, minHeight: 66)
-            .padding(.horizontal, 4)
-            .background(background, in: RoundedRectangle(cornerRadius: 10))
+            .padding(.vertical, HomewardSpacing.small)
+            .padding(.horizontal, HomewardSpacing.xSmall)
+            .frame(maxWidth: .infinity, minHeight: 74)
+            .background(
+                background,
+                in: RoundedRectangle(
+                    cornerRadius: HomewardMetrics.compactCornerRadius,
+                    style: .continuous
+                )
+            )
             .overlay {
-                RoundedRectangle(cornerRadius: 10)
-                    .strokeBorder(borderColor, lineWidth: isSelected ? 2 : 1)
+                RoundedRectangle(
+                    cornerRadius: HomewardMetrics.compactCornerRadius,
+                    style: .continuous
+                )
+                .strokeBorder(borderColor, lineWidth: isSelected ? 2 : 1)
             }
-            .contentShape(RoundedRectangle(cornerRadius: 10))
+            .contentShape(
+                RoundedRectangle(
+                    cornerRadius: HomewardMetrics.compactCornerRadius,
+                    style: .continuous
+                )
+            )
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(weekdayName), \(ruleSummary)")
@@ -529,14 +526,43 @@ private struct WeekdayScheduleButton: View {
         ScheduleEditorPresentation.ruleSummary(rule, for: weekday)
     }
 
-    private var compactSummary: String {
-        ScheduleEditorPresentation.compactRuleSummary(rule)
+    /// Scheduled days show start and end on separate lines so complete times
+    /// fit narrow tiles without truncation; other modes pair a symbol with
+    /// a word so meaning never depends on color alone.
+    @ViewBuilder
+    private var tileSummary: some View {
+        switch rule {
+        case let .scheduled(start, end, endsNextDay):
+            VStack(spacing: 1) {
+                Text(ScheduleEditorPresentation.formattedTime(start, locale: locale))
+                Text(
+                    ScheduleEditorPresentation.formattedTime(end, locale: locale)
+                        + (endsNextDay ? " +1" : "")
+                )
+            }
+            .font(.caption.monospacedDigit().weight(.medium))
+            .foregroundStyle(isSelected ? selectedForeground : .primary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.75)
+        case .availableAllDay, .blockedAllDay:
+            VStack(spacing: 3) {
+                Image(systemName: symbol)
+                    .font(.callout.weight(.semibold))
+                    .foregroundStyle(isSelected ? selectedForeground : tone)
+                    .accessibilityHidden(true)
+                Text(ScheduleEditorPresentation.compactRuleSummary(rule))
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(isSelected ? selectedForeground : .secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+            }
+        }
     }
 
     private var symbol: String {
         switch rule {
         case .scheduled:
-            "clock.fill"
+            "clock"
         case .availableAllDay:
             "sun.max.fill"
         case .blockedAllDay:
@@ -558,23 +584,25 @@ private struct WeekdayScheduleButton: View {
     private var background: Color {
         if isSelected {
             return HomewardTone.rest.color.opacity(
-                colorSchemeContrast == .increased ? 0.28 : 0.16
+                colorSchemeContrast == .increased ? 0.24 : 0.12
             )
         }
-        return Color.primary.opacity(0.035)
+        return Color(nsColor: .quaternarySystemFill)
     }
 
     private var borderColor: Color {
         if isSelected {
-            return HomewardTone.rest.color.opacity(0.85)
+            return HomewardTone.rest.color
         }
         return Color.primary.opacity(
-            colorSchemeContrast == .increased ? 0.3 : 0.1
+            colorSchemeContrast == .increased ? 0.3 : 0.06
         )
     }
 
     private var selectedForeground: Color {
-        colorSchemeContrast == .increased ? .primary : HomewardTone.rest.color
+        colorSchemeContrast == .increased
+            ? .primary
+            : HomewardTone.rest.legibleColor(in: colorScheme)
     }
 
     private var identifierPrefix: String {
@@ -660,7 +688,8 @@ private struct DayRuleFields: View {
                     .font(.callout.weight(.medium))
                 Text(
                     "Use this when \(weekdayName)’s work window continues into "
-                        + ScheduleEditorPresentation.weekdayName(destinationWeekday) + "."
+                        + ScheduleEditorPresentation.weekdayName(destinationWeekday)
+                        + ". Overnight hours belong to the day on which they begin."
                 )
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -867,16 +896,18 @@ private struct TimePickerButton: View {
             .padding(.vertical, 10)
             .frame(minWidth: 168)
             .background(
-                Color.primary.opacity(0.045),
+                Color(nsColor: .quaternarySystemFill),
                 in: RoundedRectangle(
-                    cornerRadius: HomewardMetrics.compactCornerRadius
+                    cornerRadius: HomewardMetrics.compactCornerRadius,
+                    style: .continuous
                 )
             )
             .overlay {
                 RoundedRectangle(
-                    cornerRadius: HomewardMetrics.compactCornerRadius
+                    cornerRadius: HomewardMetrics.compactCornerRadius,
+                    style: .continuous
                 )
-                .strokeBorder(Color.primary.opacity(0.1))
+                .strokeBorder(Color.primary.opacity(0.06))
             }
             .contentShape(
                 RoundedRectangle(

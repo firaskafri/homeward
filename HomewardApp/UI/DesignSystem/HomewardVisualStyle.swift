@@ -24,18 +24,40 @@ enum HomewardTone: Equatable {
         case .attention:
             Color(nsColor: .systemOrange)
         case .rest:
-            Color(nsColor: .systemIndigo)
+            Color.accentColor
         case .critical:
             Color(nsColor: .systemRed)
         case .neutral:
             Color.secondary
         }
     }
+
+    /// Foreground for glyphs and text drawn on a tinted fill of the same
+    /// tone. Dark appearance lightens the tone so it keeps at least 3:1
+    /// non-text contrast against its own translucent background.
+    func legibleColor(in colorScheme: ColorScheme) -> Color {
+        guard colorScheme == .dark, self != .neutral else {
+            return color
+        }
+        return color.mix(with: .white, by: 0.4)
+    }
 }
 
 enum HomewardMetrics {
-    static let cardCornerRadius: CGFloat = 14
-    static let compactCornerRadius: CGFloat = 10
-    static let contentMaxWidth: CGFloat = 920
+    static let cardCornerRadius: CGFloat = 12
+    static let compactCornerRadius: CGFloat = 8
+    static let iconTileSize: CGFloat = 36
+    static let contentMaxWidth: CGFloat = 820
     static let scheduleFormMaxWidth: CGFloat = 760
+}
+
+enum HomewardSurface {
+    /// Card fill that matches native grouped-form sections in light and dark
+    /// appearance without translucency, so Reduce Transparency needs no
+    /// separate treatment.
+    static let cardFill = Color(nsColor: .quinarySystemFill)
+
+    static func cardBorder(increasedContrast: Bool) -> Color {
+        Color.primary.opacity(increasedContrast ? 0.28 : 0.07)
+    }
 }

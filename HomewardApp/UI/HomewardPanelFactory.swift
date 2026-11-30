@@ -82,18 +82,7 @@ struct HomewardPanelHeader: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: HomewardSpacing.medium) {
-            Image(systemName: systemImage)
-                .font(.system(size: 19, weight: .semibold))
-                .foregroundStyle(tone.color)
-                .frame(width: 40, height: 40)
-                .background(
-                    tone.color.opacity(0.12),
-                    in: RoundedRectangle(
-                        cornerRadius: HomewardMetrics.compactCornerRadius,
-                        style: .continuous
-                    )
-                )
-                .accessibilityHidden(true)
+            HomewardIconTile(systemImage: systemImage, tone: tone, size: 40)
 
             VStack(alignment: .leading, spacing: HomewardSpacing.xSmall) {
                 Text(title)

@@ -1,63 +1,26 @@
-import AppKit
 import SwiftUI
 
 struct ManagementView: View {
     @ObservedObject var model: AppModel
     @ObservedObject var navigation: HomewardNavigationState
-    @Environment(\.accessibilityReduceTransparency)
-    private var reduceTransparency
 
     var body: some View {
         NavigationSplitView {
-            VStack(spacing: 0) {
-                sidebarHeader
-
-                List(HomewardRoute.allCases) { destination in
-                    Button {
-                        navigation.select(destination)
-                    } label: {
-                        HStack {
-                            Label(
-                                destination.rawValue,
-                                systemImage: destination.symbol
-                            )
-                            if destination == .savedThoughts,
-                               model.availableNotesCount > 0 {
-                                Spacer()
-                                Text("\(model.availableNotesCount)")
-                                    .monospacedDigit()
-                                    .accessibilityLabel(
-                                        "\(model.availableNotesCount) saved thoughts"
-                                    )
-                            }
-                        }
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .font(.body.weight(.medium))
-                    .padding(.vertical, HomewardSpacing.xSmall)
-                    .listRowBackground(
-                        navigation.selection == destination
-                            ? HomewardTone.rest.color.opacity(0.12)
-                            : Color.clear
-                    )
-                    .accessibilityIdentifier(
-                        "navigation.\(destination.rawValue)"
-                    )
+            List(selection: $navigation.selection) {
+                ForEach(HomewardRoute.allCases) { destination in
+                    Label(destination.rawValue, systemImage: destination.symbol)
+                        .badge(badgeCount(for: destination))
+                        .tag(destination)
+                        .accessibilityIdentifier(
+                            "navigation.\(destination.rawValue)"
+                        )
                 }
-                .listStyle(.sidebar)
-                .scrollContentBackground(.hidden)
-
-                Divider()
-
+            }
+            .listStyle(.sidebar)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
                 sidebarStatus
             }
-            .background(
-                reduceTransparency
-                    ? AnyShapeStyle(Color(nsColor: .windowBackgroundColor))
-                    : AnyShapeStyle(.thinMaterial)
-            )
-            .navigationSplitViewColumnWidth(min: 184, ideal: 208, max: 240)
+            .navigationSplitViewColumnWidth(min: 190, ideal: 212, max: 260)
         } detail: {
             destinationView(navigation.selection ?? .today)
         }
@@ -65,54 +28,42 @@ struct ManagementView: View {
         .accessibilityIdentifier("management.window")
     }
 
-    private var sidebarHeader: some View {
-        HStack(spacing: HomewardSpacing.medium) {
-            ZStack {
-                RoundedRectangle(
-                    cornerRadius: HomewardMetrics.compactCornerRadius,
-                    style: .continuous
-                )
-                .fill(HomewardTone.rest.color.opacity(0.14))
-                Image(systemName: "house.and.flag.fill")
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(HomewardTone.rest.color)
-            }
-            .frame(width: 36, height: 36)
-            .accessibilityHidden(true)
-
-            VStack(alignment: .leading, spacing: 1) {
-                Text("Homeward")
-                    .font(.headline)
-                Text("Your workday boundary")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, HomewardSpacing.medium)
-        .padding(.top, HomewardSpacing.large)
-        .padding(.bottom, HomewardSpacing.medium)
-        .accessibilityElement(children: .combine)
+    private func badgeCount(for destination: HomewardRoute) -> Int {
+        destination == .savedThoughts ? model.availableNotesCount : 0
     }
 
     private var sidebarStatus: some View {
-        VStack(alignment: .leading, spacing: HomewardSpacing.small) {
-            HomewardStatusLabel(
-                title: model.presentationSnapshot.title,
-                symbol: scheduleStatus.symbol,
-                tone: scheduleStatus.tone
-            )
+        VStack(alignment: .leading, spacing: HomewardSpacing.xSmall) {
+            Label {
+                Text(model.presentationSnapshot.title)
+                    .font(.callout.weight(.semibold))
+                    .foregroundStyle(.primary)
+            } icon: {
+                Image(systemName: scheduleStatus.symbol)
+                    .foregroundStyle(scheduleStatus.tone.color)
+            }
             Text(
                 model.presentationSnapshot.transitionText
                     ?? "No transition is available"
             )
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .lineLimit(2)
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .lineLimit(2)
+            .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(HomewardSpacing.medium)
+        .background(
+            HomewardSurface.cardFill,
+            in: RoundedRectangle(
+                cornerRadius: HomewardMetrics.cardCornerRadius,
+                style: .continuous
+            )
+        )
+        .padding(.horizontal, HomewardSpacing.small)
+        .padding(.bottom, HomewardSpacing.small)
         .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("sidebar.status")
     }
 
     private var scheduleStatus: ScheduleStatusPresentation {
@@ -136,6 +87,7 @@ struct ManagementView: View {
         case .savedThoughts:
             NotesReviewView(
                 model: model,
+                isEmbedded: true,
                 onClose: { navigation.select(.today) }
             )
             .navigationTitle("Saved Thoughts")

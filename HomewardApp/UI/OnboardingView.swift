@@ -115,51 +115,39 @@ struct OnboardingView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            VStack(alignment: .leading, spacing: 14) {
-                HStack(alignment: .center, spacing: 14) {
-                    Image(systemName: currentStep.metadata.symbol)
-                        .font(.title2)
-                        .foregroundStyle(HomewardTone.rest.color)
-                        .frame(width: 38, height: 38)
-                        .background(
-                            HomewardTone.rest.color.opacity(0.12),
-                            in: RoundedRectangle(
-                                cornerRadius: HomewardMetrics.compactCornerRadius
-                            )
-                        )
-                        .accessibilityHidden(true)
+            HStack(alignment: .center, spacing: HomewardSpacing.large) {
+                HomewardIconTile(
+                    systemImage: currentStep.metadata.symbol,
+                    tone: .rest,
+                    size: 44
+                )
 
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(
-                            "STEP \(currentStep.rawValue + 1) OF \(Step.allCases.count)"
-                        )
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(.secondary)
-                            .accessibilityIdentifier(
-                                "onboarding.step.\(currentStep.rawValue + 1)"
-                            )
-                        Text(currentStep.metadata.title)
-                            .font(.largeTitle.bold())
-                            .accessibilityAddTraits(.isHeader)
-                    }
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(
+                        "Step \(currentStep.rawValue + 1) of \(Step.allCases.count)"
+                    )
+                    .font(.callout.weight(.medium))
+                    .foregroundStyle(HomewardTone.rest.color)
+                    .accessibilityIdentifier(
+                        "onboarding.step.\(currentStep.rawValue + 1)"
+                    )
+                    Text(currentStep.metadata.title)
+                        .font(.title.weight(.semibold))
+                        .accessibilityAddTraits(.isHeader)
+                    Text(currentStep.metadata.subtitle)
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
 
-                Text(currentStep.metadata.subtitle)
-                    .font(.title3)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: HomewardSpacing.large)
 
-                ProgressView(
-                    value: Double(currentStep.rawValue + 1),
-                    total: Double(Step.allCases.count)
-                )
-                .accessibilityLabel("Setup progress")
-                .accessibilityValue(
-                    "Step \(currentStep.rawValue + 1) of \(Step.allCases.count)"
-                )
+                stepIndicator
             }
             .frame(maxWidth: 860, alignment: .leading)
-            .padding(HomewardSpacing.xLarge)
+            .padding(.horizontal, HomewardSpacing.xLarge)
+            .padding(.vertical, HomewardSpacing.large)
+            .frame(maxWidth: .infinity)
 
             Divider()
 
@@ -184,7 +172,7 @@ struct OnboardingView: View {
                         }
                     )
                 case .applications:
-                    AppPickerView(model: model)
+                    AppPickerView(model: model, showsIntroduction: false)
                 case .closing:
                     ClosingSettingsView(model: model)
                 case .readiness:
@@ -194,6 +182,7 @@ struct OnboardingView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .clipped()
 
             if currentStep != .schedule {
                 Divider()
@@ -213,8 +202,11 @@ struct OnboardingView: View {
                             .frame(maxWidth: .infinity, alignment: .trailing)
                     }
                 }
+                .padding(.horizontal, HomewardSpacing.xLarge)
+                .padding(.vertical, HomewardSpacing.medium)
                 .frame(maxWidth: 860)
-                .padding(HomewardSpacing.large)
+                .frame(maxWidth: .infinity)
+                .background(.bar)
             }
         }
         .frame(minWidth: 680, minHeight: 560)
@@ -244,7 +236,7 @@ struct OnboardingView: View {
     private var footerStatus: some View {
         if let prompt = currentStep.metadata.advancementRequirement.prompt,
            !currentStep.metadata.advancementRequirement.isSatisfied(by: model) {
-            Label(prompt, systemImage: "circle.dashed")
+            Label(prompt, systemImage: "info.circle")
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .accessibilityIdentifier("onboarding.blocker")
@@ -283,7 +275,17 @@ struct OnboardingView: View {
                 Button(startButtonTitle) {
                     Task { await model.completeOnboarding() }
                 }
-                .keyboardShortcut(.defaultAction)
+                // The default-button shortcut makes AppKit draw an accent
+                // fill even while disabled, so it is attached only when the
+                // step can advance.
+                .keyboardShortcut(
+                    currentStep.metadata.advancementRequirement
+                        .isSatisfied(by: model) ? .defaultAction : nil
+                )
+                .homewardPrimaryButton(
+                    isEnabled: currentStep.metadata.advancementRequirement
+                        .isSatisfied(by: model)
+                )
                 .disabled(
                     !currentStep.metadata.advancementRequirement
                         .isSatisfied(by: model)
@@ -296,7 +298,17 @@ struct OnboardingView: View {
                         currentStep.rawValue + 1
                     )
                 }
-                .keyboardShortcut(.defaultAction)
+                // The default-button shortcut makes AppKit draw an accent
+                // fill even while disabled, so it is attached only when the
+                // step can advance.
+                .keyboardShortcut(
+                    currentStep.metadata.advancementRequirement
+                        .isSatisfied(by: model) ? .defaultAction : nil
+                )
+                .homewardPrimaryButton(
+                    isEnabled: currentStep.metadata.advancementRequirement
+                        .isSatisfied(by: model)
+                )
                 .disabled(
                     !currentStep.metadata.advancementRequirement
                         .isSatisfied(by: model)
@@ -310,12 +322,36 @@ struct OnboardingView: View {
         return Step(rawValue: index) ?? .schedule
     }
 
+    /// Compact step dots replace a full-width progress bar; the accessible
+    /// progress value is preserved for assistive technologies.
+    private var stepIndicator: some View {
+        HStack(spacing: 6) {
+            ForEach(Step.allCases, id: \.rawValue) { item in
+                Capsule(style: .continuous)
+                    .fill(
+                        item.rawValue <= currentStep.rawValue
+                            ? HomewardTone.rest.color
+                            : Color.primary.opacity(0.15)
+                    )
+                    .frame(
+                        width: item == currentStep ? 20 : 7,
+                        height: 7
+                    )
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Setup progress")
+        .accessibilityValue(
+            "Step \(currentStep.rawValue + 1) of \(Step.allCases.count)"
+        )
+    }
+
     private var permissionStep: some View {
         Form {
             Section {
                 VStack(alignment: .leading, spacing: HomewardSpacing.small) {
                     Label("The essentials are already in place", systemImage: "checkmark.shield")
-                        .font(.title2.bold())
+                        .font(.headline)
                     Text(
                         "These conveniences improve reliability and awareness. "
                             + "Neither one grants Homeward access to your content."
@@ -431,7 +467,7 @@ struct OnboardingView: View {
             Section {
                 VStack(alignment: .leading, spacing: HomewardSpacing.small) {
                     Label("Ready to cross the threshold", systemImage: "house")
-                        .font(.title2.bold())
+                        .font(.headline)
                         .accessibilityAddTraits(.isHeader)
                     Text(
                         "Homeward will begin following this setup only after you choose "

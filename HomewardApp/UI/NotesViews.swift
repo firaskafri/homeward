@@ -315,16 +315,40 @@ struct NotesReviewView: View {
     @State private var recentlyKept: [TomorrowNote] = []
     @State private var confirmReset = false
     @FocusState private var focusedNoteID: UUID?
+    /// When embedded in the main window the native window title already
+    /// names the destination, so the panel header and Done action are
+    /// replaced by a single introductory sentence.
+    let isEmbedded: Bool
     let onClose: () -> Void
+
+    init(
+        model: AppModel,
+        isEmbedded: Bool = false,
+        onClose: @escaping () -> Void
+    ) {
+        self.model = model
+        self.isEmbedded = isEmbedded
+        self.onClose = onClose
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            HomewardPanelHeader(
-                title: "Saved thoughts",
-                message: reviewSummary,
-                systemImage: "note.text",
-                tone: .rest
-            )
+            if isEmbedded {
+                // Hidden and empty states explain themselves; the summary
+                // appears only when there are thoughts to act on.
+                if model.canRevealNoteContent,
+                   model.notesHealth == .available,
+                   !model.visibleNotes.isEmpty {
+                    HomewardPageIntroduction(text: reviewSummary)
+                }
+            } else {
+                HomewardPanelHeader(
+                    title: "Saved thoughts",
+                    message: reviewSummary,
+                    systemImage: "note.text",
+                    tone: .rest
+                )
+            }
 
             if let error = model.lastError {
                 InlineErrorView(message: error) {
@@ -336,54 +360,60 @@ struct NotesReviewView: View {
                 ProgressView("Loading saved thoughts…")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if model.notesHealth == .unavailable {
-                ContentUnavailableView {
-                    Label(
-                        "Saved thoughts are unavailable",
-                        systemImage: "exclamationmark.triangle"
-                    )
-                } description: {
-                    Text("App closing still works.")
-                } actions: {
-                    Button("Retry") {
-                        Task { await model.retryNotesLoad() }
-                    }
-                    if model.notesRecoveryCandidateAvailable {
-                        Button("Restore Previous Thoughts…") {
-                            Task { await model.restorePreviousNotes() }
+                HomewardEmptyState(
+                    "Saved thoughts are unavailable",
+                    systemImage: "exclamationmark.triangle",
+                    message: "App closing still works."
+                ) {
+                    HStack {
+                        Button("Retry") {
+                            Task { await model.retryNotesLoad() }
+                        }
+                        if model.notesRecoveryCandidateAvailable {
+                            Button("Restore Previous Thoughts…") {
+                                Task { await model.restorePreviousNotes() }
+                            }
+                        }
+                        Button("Reset Saved Thoughts…", role: .destructive) {
+                            confirmReset = true
                         }
                     }
-                    Button("Reset Saved Thoughts…", role: .destructive) {
-                        confirmReset = true
-                    }
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if !model.canRevealNoteContent {
-                ContentUnavailableView(
+                HomewardEmptyState(
                     "Saved thoughts are hidden",
                     systemImage: "lock",
-                    description: Text(
-                        "Thought text is available only during a normal work window while your session is active."
-                    )
+                    message: "Thought text is available only during a normal work window while your session is active."
                 )
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if model.visibleNotes.isEmpty {
-                ContentUnavailableView(
+                HomewardEmptyState(
                     model.notes.notes.isEmpty
                         ? "No saved thoughts"
                         : "No thoughts to review in this work window",
                     systemImage: "note.text",
-                    description: Text(
-                        model.notes.notes.isEmpty
-                            ? "New thoughts saved while work is closed will appear here."
-                            : "Kept thoughts will return in a later work window."
-                    )
+                    message: model.notes.notes.isEmpty
+                        ? "New thoughts saved while work is closed will appear here."
+                        : "Kept thoughts will return in a later work window."
                 )
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 List(model.visibleNotes) { note in
                     noteRow(note)
                 }
-                .listStyle(.inset)
+                .listStyle(.inset(alternatesRowBackgrounds: false))
+                .scrollContentBackground(.hidden)
+                .background(
+                    HomewardSurface.cardFill,
+                    in: RoundedRectangle(
+                        cornerRadius: HomewardMetrics.cardCornerRadius,
+                        style: .continuous
+                    )
+                )
+                .clipShape(
+                    RoundedRectangle(
+                        cornerRadius: HomewardMetrics.cardCornerRadius,
+                        style: .continuous
+                    )
+                )
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
 
@@ -427,14 +457,16 @@ struct NotesReviewView: View {
                 .accessibilityIdentifier("notes.undo")
             }
 
-            Divider()
+            if !isEmbedded {
+                Divider()
 
-            HStack {
-                Spacer()
-                Button("Done") {
-                    onClose()
+                HStack {
+                    Spacer()
+                    Button("Done") {
+                        onClose()
+                    }
+                    .keyboardShortcut(.defaultAction)
                 }
-                .keyboardShortcut(.defaultAction)
             }
         }
         .padding(HomewardSpacing.xLarge)
