@@ -1,7 +1,7 @@
-# Homeward Threshold UX Specification
+# Till Tomorrow UX Specification
 
 This document is the normative product and interaction contract for the
-Homeward Threshold direction. It describes required behavior, including work
+Till Tomorrow direction. It describes required behavior, including work
 that is not implemented yet. `TRACEABILITY.md` is the sole source for current
 implementation status.
 
@@ -16,12 +16,17 @@ date and time formatting remains required for the English release.
 
 ## Product promise
 
-Homeward is a calm native macOS utility that closes selected work applications
+**Keep the thought. Close the workday.** A person using the same Mac for
+agent-assisted work and personal life can stop without losing the next idea.
+When work is closed, the useful next action is to save a thought, not to plan
+more tasks. Never turn this promise into a burnout or productivity claim.
+
+Till Tomorrow is a calm native macOS utility that closes selected work applications
 outside user-defined work windows. It helps a person honor a boundary; it is
 not a security boundary and does not promise to prevent an application from
 starting.
 
-Homeward must not add accounts, analytics, cloud sync, content inspection,
+Till Tomorrow must not add accounts, analytics, cloud sync, content inspection,
 scores, streaks, punitive language, or surveillance. It manages GUI
 application processes only. It must not imply that it can protect files,
 browser activity, terminal commands, AI conversations, or access to work.
@@ -30,10 +35,10 @@ browser activity, terminal commands, AI conversations, or access to work.
 
 These requirements override visual or convenience goals:
 
-1. Homeward must not close applications until onboarding is completed.
+1. Till Tomorrow must not close applications until onboarding is completed.
 2. If saved configuration cannot be verified, closing must pause and recovery
    must say so before presenting any schedule-derived status.
-3. An unresolved app selection must fail open: Homeward must not request a
+3. An unresolved app selection must fail open: Till Tomorrow must not request a
    normal or forced quit for that selection until the user repairs it.
 4. Firm Close must request a normal quit first, provide a complete 30-second
    grace period for each process session, and keep Stop Force Quit available.
@@ -41,7 +46,7 @@ These requirements override visual or convenience goals:
    user session is inactive. Resuming must start a new complete grace period.
 6. Hiding or closing an armed Firm panel and opening Change Today Only from
    that panel must stop force escalation before the panel disappears.
-7. Homeward must never launch a selected app. Preview may activate an
+7. Till Tomorrow must never launch a selected app. Preview may activate an
    already-running app only after the user chooses Show App.
 8. Notification text must be generic by default: no selected-app names, note
    text, or other content that reveals the user's work.
@@ -72,7 +77,7 @@ all schedule-derived copy because enforcement is paused.
 
 Every primary status presentation must answer:
 
-- What is Homeward doing now?
+- What is Till Tomorrow doing now?
 - What is the next meaningful transition, including a localized date and time
   when one exists?
 - Which weekly rule or today-only change governs the state?
@@ -86,7 +91,7 @@ in `UI-STATE-MATRIX.md`. Approved strings are defined in `COPY.md`.
 
 ### Menu bar
 
-The menu-bar item is the persistent entry point while Homeward runs. Its label
+The menu-bar item is the persistent entry point while Till Tomorrow runs. Its label
 must expose the semantic state to accessibility APIs. Showing the next
 transition time is an optional presentation preference.
 
@@ -97,14 +102,14 @@ The compact menu must contain, in order:
 - One contextual primary action
 - Saved Thoughts count when thoughts are available to review
 - Needs Attention when a repair or system setting is required
-- Open Homeward, Settings, and Quit
+- Open Till Tomorrow, Settings, and Quit
 
 Recovery and setup replace the normal menu with one route to the required task
 plus Quit.
 
 ### Main window
 
-The Threshold information architecture is:
+The main window has six destinations:
 
 - **Today:** state, next transition, primary action, active override, selected
   apps, closing progress, and readiness issues
@@ -115,7 +120,7 @@ The Threshold information architecture is:
 - **Settings:** startup, notifications, menu-bar presentation, privacy,
   reset, version, support, and update guidance
 
-Open Homeward, Settings, Needs Attention, Saved Thoughts, and notification
+Open Till Tomorrow, Settings, Needs Attention, Saved Thoughts, and notification
 actions must route to their named destination. Reopening from Finder or
 Spotlight must bring the existing window forward, including when the menu-bar
 item is hidden.
@@ -139,17 +144,17 @@ item is hidden.
 - Escape and the red close button dismiss without changing policy, except that
   dismissing an armed Firm panel must first stop force escalation.
 - Quit must explain that pending force quits are cancelled, apps already asked
-  to quit may still close, and monitoring stops until Homeward reopens.
+  to quit may still close, and monitoring stops until Till Tomorrow reopens.
 - Drag-and-drop must always have a visible Choose Application alternative.
 
 ### Focus and presentation
 
-- Passive informational UI must not activate Homeward or take focus from the
+- Passive informational UI must not activate Till Tomorrow or take focus from the
   current app, including a save dialog.
 - User-invoked windows and panels must become key, focus their heading or first
   meaningful control, and restore the previous app/control on dismissal where
   AppKit permits.
-- A Firm countdown may activate Homeward to expose safety controls. It must
+- A Firm countdown may activate Till Tomorrow to expose safety controls. It must
   initially focus Stop Force Quit, never move focus as the timer changes, and
   restore the prior app/control when dismissed.
 - Blocked-launch feedback and automatic thought availability are passive.
@@ -185,7 +190,10 @@ Onboarding is resumable and must not enable closing before the final confirmed
 action. Completion requires:
 
 - a valid, explicitly confirmed schedule; and
-- at least one resolvable selected app that Homeward is allowed to manage.
+- at least one resolvable selected app that Till Tomorrow is allowed to manage.
+
+Introduce the stopping time and the selected apps as choices the user makes,
+not a limit imposed by an employer. Do not add an account or a fatigue survey.
 
 Start at Login and notifications are recommended readiness steps, not blockers.
 The Ready step must summarize the saved schedule, selected apps, closing mode,
@@ -204,7 +212,7 @@ Preview is optional and non-destructive:
   instruction.
 - A normal quit already accepted by an app cannot be undone. Cancelling only
   prevents subsequent preview steps.
-- Preview completion is never required to start Homeward.
+- Preview completion is never required to start Till Tomorrow.
 
 ## Work Apps
 
@@ -224,7 +232,7 @@ Preview is optional and non-destructive:
 
 ### Gentle Close
 
-Homeward requests a normal quit and never force-quits. If the app remains
+Till Tomorrow requests a normal quit and never force-quits. If the app remains
 open, the user can Show App or Leave Open This Time. Leave Open applies only to
 that process session; a later launch remains eligible for closing. The
 optional one-time ten-minute extension applies to all selected apps for the
@@ -232,7 +240,7 @@ current blocked interval.
 
 ### Firm Close
 
-Homeward requests a normal quit, displays a per-process 30-second countdown,
+Till Tomorrow requests a normal quit, displays a per-process 30-second countdown,
 then may force-quit only the same still-running process session. Unsaved
 changes can be lost. Stop Force Quit pauses force for all selected apps in the
 current blocked interval without making work available. Resume Firm Closing

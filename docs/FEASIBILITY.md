@@ -1,4 +1,7 @@
-# Homeward Feasibility Evidence
+# Till Tomorrow Feasibility Evidence
+
+This is a historical engineering baseline for the underlying app, then named
+Homeward. It is not verification of the renamed release candidate.
 
 ## Environment
 
@@ -23,13 +26,13 @@
   persistence, recovery candidates, and note validation.
 - The app builds without App Sandbox, Accessibility, Screen Recording,
   Automation, system-extension, or privileged-helper entitlements.
-- UI automation verifies that the pre-activation Homeward menu-bar item is
+- UI automation verifies that the pre-activation Till Tomorrow menu-bar item is
   accessibility-visible.
 
 ## Evidence still requiring manual execution
 
 - Real notification permission and action behavior.
-- `SMAppService.mainApp` registration after installing Homeward in
+- `SMAppService.mainApp` registration after installing Till Tomorrow in
   `/Applications`.
 - Sleep/wake, logout/login, restart, screen lock, and Fast User Switching.
 - Countdown visibility across Spaces/full-screen apps and focus interaction

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and validate Homeward local-candidate provenance manifests.
+"""Build and validate Till Tomorrow local-candidate provenance manifests.
 
 The schema binds package identity to three nested UI verification layers:
 general UI tests, journey E2E, and release-configuration E2E. Local candidates
@@ -154,8 +154,15 @@ def validate_manifest(manifest: dict) -> None:
         raise ValueError("Invalid app version")
     if not re.fullmatch(r"[1-9][0-9]*", manifest["build"]):
         raise ValueError("Invalid app build")
-    if not manifest["architecture"]:
-        raise ValueError("Architecture is required")
+    if manifest["architecture"] != "arm64":
+        raise ValueError("Expected an arm64 candidate")
+    expected_artifact = (
+        f"TillTomorrow-{manifest['version']}-build.{manifest['build']}-local-arm64.dmg"
+    )
+    if manifest["artifact"] != expected_artifact:
+        raise ValueError(f"Unexpected candidate artifact; expected {expected_artifact}")
+    if manifest["bundleIdentifier"] != "com.firaskafri.tilltomorrow":
+        raise ValueError("Unexpected candidate bundle identifier")
     if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)+", manifest["minimumSystemVersion"]):
         raise ValueError("Invalid minimum macOS version")
     if not isinstance(manifest["size"], int) or manifest["size"] <= 0:
@@ -197,9 +204,9 @@ def validate_manifest(manifest: dict) -> None:
             raise ValueError(
                 "Release E2E configuration must be canonical Release"
             )
-        if manifest["releaseE2EScheme"] != "HomewardReleaseE2E":
+        if manifest["releaseE2EScheme"] != "TillTomorrowReleaseE2E":
             raise ValueError(
-                "Release E2E scheme must be canonical HomewardReleaseE2E"
+                "Release E2E scheme must be canonical TillTomorrowReleaseE2E"
             )
     elif (
         manifest["releaseE2EConfiguration"] is not None

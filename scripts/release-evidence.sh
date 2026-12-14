@@ -1,6 +1,27 @@
 #!/bin/bash
 
-homeward_tree_sha256() {
+# Xcode targets use TillTomorrow; the shipping name includes a space.
+readonly release_product_name='Till Tomorrow'
+# Used by the two packaging scripts that source this file.
+# shellcheck disable=SC2034
+readonly release_artifact_slug='TillTomorrow'
+readonly release_bundle_identifier='com.firaskafri.tilltomorrow'
+
+tilltomorrow_verify_product_identity() {
+  local plist="$1" key
+  for key in CFBundleName CFBundleDisplayName CFBundleExecutable; do
+    [[ "$(/usr/libexec/PlistBuddy -c "Print :$key" "$plist")" == "$release_product_name" ]] || {
+      printf 'Unexpected %s in Release app; expected %s.\n' "$key" "$release_product_name" >&2
+      return 1
+    }
+  done
+  [[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$plist")" == "$release_bundle_identifier" ]] || {
+    printf 'Unexpected Release app bundle identifier; expected %s.\n' "$release_bundle_identifier" >&2
+    return 1
+  }
+}
+
+tilltomorrow_tree_sha256() {
   local root="$1"
   (
     cd "$root" || exit 1
@@ -26,15 +47,15 @@ homeward_tree_sha256() {
   ) | shasum -a 256 | awk '{print $1}'
 }
 
-homeward_macho_uuid() {
+tilltomorrow_macho_uuid() {
   /usr/bin/dwarfdump --uuid "$1" |
     awk 'NR == 1 { print $2 }'
 }
 
-homeward_verify_dsym() {
+tilltomorrow_verify_dsym() {
   local binary="$1"
   local dsym="$2"
-  local dsym_binary="$dsym/Contents/Resources/DWARF/Homeward"
+  local dsym_binary="$dsym/Contents/Resources/DWARF/$release_product_name"
 
   [[ -f "$dsym_binary" ]] || {
     printf 'Release dSYM binary is missing: %s\n' "$dsym_binary" >&2
@@ -42,15 +63,15 @@ homeward_verify_dsym() {
   }
   local binary_uuid
   local dsym_uuid
-  binary_uuid="$(homeward_macho_uuid "$binary")"
-  dsym_uuid="$(homeward_macho_uuid "$dsym_binary")"
+  binary_uuid="$(tilltomorrow_macho_uuid "$binary")"
+  dsym_uuid="$(tilltomorrow_macho_uuid "$dsym_binary")"
   [[ -n "$binary_uuid" && "$binary_uuid" == "$dsym_uuid" ]] || {
     printf 'Release dSYM UUID does not match the app binary.\n' >&2
     return 1
   }
 }
 
-homeward_verify_tree_evidence() {
+tilltomorrow_verify_tree_evidence() {
   local path="$1"
   local expected_hash="$2"
   local label="$3"
@@ -58,13 +79,13 @@ homeward_verify_tree_evidence() {
     printf '%s is missing: %s\n' "$label" "$path" >&2
     return 1
   }
-  [[ "$(homeward_tree_sha256 "$path")" == "$expected_hash" ]] || {
+  [[ "$(tilltomorrow_tree_sha256 "$path")" == "$expected_hash" ]] || {
     printf '%s does not match verification evidence.\n' "$label" >&2
     return 1
   }
 }
 
-homeward_verify_file_evidence() {
+tilltomorrow_verify_file_evidence() {
   local path="$1"
   local expected_hash="$2"
   local label="$3"
@@ -78,7 +99,7 @@ homeward_verify_file_evidence() {
   }
 }
 
-homeward_read_release_evidence() {
+tilltomorrow_read_release_evidence() {
   local marker="$1"
   local require_public_ui_evidence="$2"
 
@@ -210,9 +231,9 @@ if evidence["releaseE2EEnabled"]:
         raise SystemExit(
             "Release E2E configuration must be canonical Release"
         )
-    if evidence["releaseE2EScheme"] != "HomewardReleaseE2E":
+    if evidence["releaseE2EScheme"] != "TillTomorrowReleaseE2E":
         raise SystemExit(
-            "Release E2E scheme must be canonical HomewardReleaseE2E"
+            "Release E2E scheme must be canonical TillTomorrowReleaseE2E"
         )
 elif (
     evidence["releaseE2EConfiguration"] is not None

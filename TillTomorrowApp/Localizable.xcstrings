@@ -1,0 +1,196 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@" : {
+
+    },
+    "%@ characters remaining" : {
+
+    },
+    "%@ work apps" : {
+
+    },
+    "A workday shutdown app for Mac." : {
+
+    },
+    "Actions" : {
+
+    },
+    "App closing still works when notifications are off." : {
+
+    },
+    "App closing still works." : {
+
+    },
+    "Available applications" : {
+
+    },
+    "Change today only" : {
+
+    },
+    "Check for Releases…" : {
+
+    },
+    "Choose an app" : {
+
+    },
+    "Choose another cutoff" : {
+
+    },
+    "Choose at least one work app" : {
+
+    },
+    "Clear your schedule, work apps, and closing preferences." : {
+
+    },
+    "Daily availability" : {
+
+    },
+    "Delete every thought saved for a future work window." : {
+
+    },
+    "Disable Start at Login and quit Till Tomorrow." : {
+
+    },
+    "Enter a thought to save." : {
+
+    },
+    "Firm Close" : {
+
+    },
+    "Gentle Close" : {
+
+    },
+    "Gentle extensions are unavailable while Firm Close is selected." : {
+
+    },
+    "Give yourself notice before the work window ends." : {
+
+    },
+    "In System Settings, choose Notifications, then Till Tomorrow." : {
+
+    },
+    "It stays on this Mac. Review it in Saved Thoughts during a scheduled work window." : {
+
+    },
+    "Keep the thought. Close the workday." : {
+
+    },
+    "Looking for applications on this Mac…" : {
+
+    },
+    "Move Till Tomorrow to the Applications folder yourself, then choose Check Again. Till Tomorrow will not move or delete itself." : {
+
+    },
+    "NEXT TRANSITION" : {
+
+    },
+    "Optional readiness" : {
+
+    },
+    "Overnight hours belong to the day on which they begin." : {
+
+    },
+    "Readiness" : {
+
+    },
+    "Recommended readiness" : {
+
+    },
+    "Save" : {
+
+    },
+    "Save a thought for your next work window" : {
+
+    },
+    "Saving…" : {
+
+    },
+    "Selected" : {
+
+    },
+    "Selected apps also remain visible here for quick changes." : {
+
+    },
+    "Selected work apps" : {
+
+    },
+    "Something went wrong" : {
+
+    },
+    "STEP %@ OF %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "STEP %1$@ OF %2$@"
+          }
+        }
+      }
+    },
+    "The closing flow is complete." : {
+
+    },
+    "These safeguards cannot be shortened or bypassed." : {
+
+    },
+    "This clears the schedule, selected apps, closing preferences, and today-only changes. Saved thoughts and Start at Login remain." : {
+
+    },
+    "This permanently deletes every saved thought. This cannot be undone." : {
+
+    },
+    "This permanently deletes the selected thought. This cannot be undone." : {
+
+    },
+    "This replaces unverified settings with a fresh setup. Saved thoughts remain." : {
+
+    },
+    "This thought will return in a later work window." : {
+
+    },
+    "Thought" : {
+
+    },
+    "Thought marked done" : {
+
+    },
+    "Thought text is available only during a normal work window while your session is active." : {
+
+    },
+    "Till Tomorrow" : {
+
+    },
+    "Till Tomorrow will cancel pending force quits, disable Start at Login, and quit. Apps already asked to quit may still close. Settings and saved thoughts remain." : {
+
+    },
+    "Use Reset Setup and Reset Saved Thoughts to clear this installation. If you upgraded from a development build, its original data is kept separately. See Privacy for removal details." : {
+
+    },
+    "To remove Till Tomorrow, turn it off, quit it, then move Till Tomorrow from Applications to the Trash." : {
+
+    },
+    "TODAY" : {
+
+    },
+    "Updates are manual. When a new version is available, quit Till Tomorrow before replacing the copy in Applications." : {
+
+    },
+    "Warnings require notification permission. Closing still works without it." : {
+
+    },
+    "When do you want to be done?" : {
+
+    },
+    "Where would you like to pick up?" : {
+
+    },
+    "Which apps pull you back into work?" : {
+
+    },
+    "Wind-down" : {
+
+    }
+  },
+  "version" : "1.0"
+}

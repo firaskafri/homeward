@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Homeward's Release E2E xctestrun routing before execution."""
+"""Validate Till Tomorrow's Release E2E xctestrun routing before execution."""
 
 import plistlib
 import sys
@@ -12,7 +12,7 @@ class XCTestRunValidationError(ValueError):
 
 
 def validate_document(document: dict[str, Any]) -> None:
-    """Require one Release E2E target hosted against the exact Homeward app."""
+    """Require one Release E2E target hosted against the exact shipping app."""
 
     targets = [
         value
@@ -25,12 +25,12 @@ def validate_document(document: dict[str, Any]) -> None:
         )
     target = targets[0]
     expected = {
-        "BlueprintName": "HomewardReleaseE2ETests",
-        "UITargetAppPath": "__TESTROOT__/Release/Homeward.app",
+        "BlueprintName": "TillTomorrowReleaseE2ETests",
+        "UITargetAppPath": "__TESTROOT__/Release/Till Tomorrow.app",
         "TestHostPath":
-            "__TESTROOT__/Release/HomewardReleaseE2ETests-Runner.app",
+            "__TESTROOT__/Release/TillTomorrowReleaseE2ETests-Runner.app",
         "TestBundlePath":
-            "__TESTHOST__/Contents/PlugIns/HomewardReleaseE2ETests.xctest",
+            "__TESTHOST__/Contents/PlugIns/TillTomorrowReleaseE2ETests.xctest",
     }
     for key, value in expected.items():
         if target.get(key) != value:

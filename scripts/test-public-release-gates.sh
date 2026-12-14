@@ -19,7 +19,7 @@ source "$repository_root/scripts/public-release-gates.sh"
 # shellcheck source=scripts/release-evidence.sh
 source "$repository_root/scripts/release-evidence.sh"
 
-temporary_root="$(mktemp -d "${TMPDIR:-/tmp}/homeward-release-gates.XXXXXX")"
+temporary_root="$(mktemp -d "${TMPDIR:-/tmp}/tilltomorrow-release-gates.XXXXXX")"
 trap 'rm -rf "$temporary_root"' EXIT
 test_output="$temporary_root/test-output"
 tests_run=0
@@ -65,7 +65,7 @@ remote="$temporary_root/remote.git"
 worktree="$temporary_root/worktree"
 git init -q --bare "$remote"
 git init -q -b main "$worktree"
-git -C "$worktree" config user.name "Homeward Release Tests"
+git -C "$worktree" config user.name "Till Tomorrow Release Tests"
 git -C "$worktree" config user.email "release-tests@example.invalid"
 printf 'fixture\n' >"$worktree/tracked.txt"
 git -C "$worktree" add tracked.txt
@@ -73,13 +73,34 @@ git -C "$worktree" -c commit.gpgSign=false commit -q -m "Initial fixture"
 git -C "$worktree" remote add origin "$remote"
 git -C "$worktree" push -q -u origin main
 
+# 1 - Name: Shipping identity matches the renamed product.
+# 2 - Description: Check expanded Release Info.plist values without opening an app.
+# 3 - Assumptions: Executable, bundle and display names match the release identity.
+# 4 - Expectations: Accept the new name and reject stale names or a changed bundle ID.
+identity_plist="$temporary_root/Info.plist"
+for key in CFBundleName CFBundleDisplayName CFBundleExecutable; do
+  /usr/libexec/PlistBuddy -c "Add :$key string Till Tomorrow" "$identity_plist" >/dev/null
+done
+/usr/libexec/PlistBuddy -c 'Add :CFBundleIdentifier string com.firaskafri.tilltomorrow' "$identity_plist"
+assert_passes "shipping product identity" tilltomorrow_verify_product_identity "$identity_plist"
+for key in CFBundleName CFBundleDisplayName CFBundleExecutable; do
+  /usr/libexec/PlistBuddy -c "Set :$key TillTomorrow" "$identity_plist"
+  assert_fails "reject stale $key" "Unexpected $key in Release app; expected Till Tomorrow." \
+    tilltomorrow_verify_product_identity "$identity_plist"
+  /usr/libexec/PlistBuddy -c "Set :$key Till Tomorrow" "$identity_plist"
+done
+/usr/libexec/PlistBuddy -c 'Set :CFBundleIdentifier com.firaskafri.homeward' "$identity_plist"
+assert_fails "reject bundle ID change" \
+  "Unexpected Release app bundle identifier; expected com.firaskafri.tilltomorrow." \
+  tilltomorrow_verify_product_identity "$identity_plist"
+
 # 1 - Clean pushed source succeeds
 # 2 - Confirms the source gates accept an unchanged remote-backed commit.
 # 3 - Assumes the temporary repository has a configured origin/main upstream.
 # 4 - Expects both clean-tree and pushed-HEAD checks to pass.
 test_clean_pushed_source_succeeds() {
-  homeward_require_clean_tree "$worktree" &&
-    homeward_require_pushed_head "$worktree"
+  tilltomorrow_require_clean_tree "$worktree" &&
+    tilltomorrow_require_pushed_head "$worktree"
 }
 assert_passes \
   "clean pushed source succeeds" \
@@ -91,7 +112,7 @@ assert_passes \
 # 4 - Expects the clean-tree gate to reject the worktree.
 test_dirty_source_fails_closed() {
   printf 'dirty\n' >>"$worktree/tracked.txt"
-  if homeward_require_clean_tree "$worktree"; then
+  if tilltomorrow_require_clean_tree "$worktree"; then
     return 0
   fi
   git -C "$worktree" restore tracked.txt
@@ -108,7 +129,7 @@ git -C "$worktree" restore tracked.txt
 # 3 - Assumes origin/main still points at the initial fixture commit.
 # 4 - Expects the pushed-HEAD gate to reject the newer local commit.
 test_unpushed_head_fails_closed() {
-  homeward_require_pushed_head "$worktree"
+  tilltomorrow_require_pushed_head "$worktree"
 }
 printf 'second\n' >>"$worktree/tracked.txt"
 git -C "$worktree" add tracked.txt
@@ -124,7 +145,7 @@ git -C "$worktree" push -q
 # 3 - Assumes v0.1.0 points directly to the current commit.
 # 4 - Expects the signed annotated tag gate to reject the lightweight tag.
 test_lightweight_tag_fails_closed() {
-  homeward_require_signed_release_tag "$worktree" "v0.1.0"
+  tilltomorrow_require_signed_release_tag "$worktree" "v0.1.0"
 }
 git -C "$worktree" tag v0.1.0
 assert_fails \
@@ -138,7 +159,7 @@ git -C "$worktree" tag -d v0.1.0 >/dev/null
 # 3 - Assumes the temporary tag is deliberately created without a signature.
 # 4 - Expects git verify-tag to reject v0.1.0.
 test_unsigned_annotated_tag_fails_closed() {
-  homeward_require_signed_release_tag "$worktree" "v0.1.0"
+  tilltomorrow_require_signed_release_tag "$worktree" "v0.1.0"
 }
 git -C "$worktree" -c tag.gpgSign=false tag -a v0.1.0 -m "Unsigned fixture"
 assert_fails \
@@ -154,7 +175,7 @@ valid_inventory="  1) 0123456789ABCDEF0123456789ABCDEF01234567 \"$expected_ident
 # 3 - Assumes security output uses its standard quoted identity format.
 # 4 - Expects identity inventory validation to pass exactly once.
 test_exact_identity_match_succeeds() {
-  homeward_require_identity_inventory \
+  tilltomorrow_require_identity_inventory \
     "$expected_identity" \
     "ABCDE12345" \
     "$valid_inventory"
@@ -170,7 +191,7 @@ assert_passes \
 test_development_identity_fails_closed() {
   local development_inventory
   development_inventory='  1) 0123456789ABCDEF0123456789ABCDEF01234567 "Apple Development: Example Developer (ABCDE12345)"'
-  homeward_require_identity_inventory \
+  tilltomorrow_require_identity_inventory \
     "$expected_identity" \
     "ABCDE12345" \
     "$development_inventory"
@@ -185,7 +206,7 @@ assert_fails \
 # 3 - Assumptions: The Team ID is valid so the identity gate is reached.
 # 4 - Expectations: The exact identity diagnostic names the requested Team ID.
 test_malformed_identity_fails_closed() {
-  homeward_require_release_identity \
+  tilltomorrow_require_release_identity \
     "Developer ID Application: Example Developer (BADTEAM)" \
     "ABCDE12345"
 }
@@ -199,7 +220,7 @@ assert_fails \
 # 3 - Assumptions: Team ID syntax is checked before identity matching.
 # 4 - Expectations: The exact ten-character Team ID diagnostic is emitted.
 test_malformed_team_id_fails_closed() {
-  homeward_require_release_identity "$expected_identity" "bad"
+  tilltomorrow_require_release_identity "$expected_identity" "bad"
 }
 assert_fails \
   "malformed Team ID fails closed" \
@@ -211,7 +232,7 @@ assert_fails \
 # 3 - Assumptions: An empty value represents an omitted Keychain profile name.
 # 4 - Expectations: The exact single-line profile diagnostic is emitted.
 test_missing_notary_profile_fails_closed() {
-  homeward_require_notary_profile ""
+  tilltomorrow_require_notary_profile ""
 }
 assert_fails \
   "missing notary profile fails closed" \
@@ -252,7 +273,7 @@ cat >"$ui_evidence" <<'JSON'
   "journeyResultSHA256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
   "releaseE2EConfiguration": "Release",
   "releaseE2EEnabled": true,
-  "releaseE2EScheme": "HomewardReleaseE2E",
+  "releaseE2EScheme": "TillTomorrowReleaseE2E",
   "releaseResultSHA256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
   "schemaVersion": 3,
   "sourceSHA": "cccccccccccccccccccccccccccccccccccccccc",
@@ -268,7 +289,7 @@ JSON
 # 3 - Assumptions: Every disabled field follows the strict schema-3 null contract.
 # 4 - Expectations: The public evidence parser requires all three UI layers.
 test_ui_disabled_evidence_fails_closed() {
-  homeward_read_release_evidence "$non_ui_evidence" 1
+  tilltomorrow_read_release_evidence "$non_ui_evidence" 1
 }
 assert_fails \
   "UI-disabled evidence fails closed" \
@@ -291,7 +312,7 @@ test_ui_disabled_local_evidence_succeeds() {
   local verified_ui_tests=""
   local verified_ui_result_sha256=""
   local verified_xctestrun_sha256=""
-  assignments="$(homeward_read_release_evidence "$non_ui_evidence" 0)"
+  assignments="$(tilltomorrow_read_release_evidence "$non_ui_evidence" 0)"
   eval "$assignments"
   [[ "$verified_ui_tests" == "false" &&
      "$verified_journey_e2e" == "false" &&
@@ -325,7 +346,7 @@ test_valid_ui_evidence_succeeds() {
   local verified_ui_tests=""
   local verified_ui_result_sha256=""
   local verified_xctestrun_sha256=""
-  assignments="$(homeward_read_release_evidence "$ui_evidence" 1)"
+  assignments="$(tilltomorrow_read_release_evidence "$ui_evidence" 1)"
   eval "$assignments"
   [[ "$verified_source_sha" == "cccccccccccccccccccccccccccccccccccccccc" &&
      "$verified_ui_tests" == "true" &&
@@ -333,7 +354,7 @@ test_valid_ui_evidence_succeeds() {
      "$verified_journey_e2e" == "true" &&
      "$verified_release_e2e" == "true" &&
      "$verified_release_e2e_configuration" == "Release" &&
-     "$verified_release_e2e_scheme" == "HomewardReleaseE2E" &&
+     "$verified_release_e2e_scheme" == "TillTomorrowReleaseE2E" &&
      "$verified_coverage_contract_sha256" == "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" &&
      "$verified_journey_result_sha256" == "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee" &&
      "$verified_release_result_sha256" == "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff" &&
@@ -351,9 +372,9 @@ test_matching_result_artifact_succeeds() {
   local result="$temporary_root/result.xcresult"
   mkdir -p "$result"
   printf 'result\n' >"$result/summary.json"
-  homeward_verify_tree_evidence \
+  tilltomorrow_verify_tree_evidence \
     "$result" \
-    "$(homeward_tree_sha256 "$result")" \
+    "$(tilltomorrow_tree_sha256 "$result")" \
     "Synthetic result"
 }
 assert_passes \
@@ -368,7 +389,7 @@ test_mutated_result_artifact_fails_closed() {
   local result="$temporary_root/mutated-result.xcresult"
   mkdir -p "$result"
   printf 'changed\n' >"$result/summary.json"
-  homeward_verify_tree_evidence \
+  tilltomorrow_verify_tree_evidence \
     "$result" \
     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" \
     "Synthetic result"
@@ -403,7 +424,7 @@ PY
 test_old_evidence_schema_fails_closed() {
   local marker="$temporary_root/old-evidence.json"
   modified_evidence "$marker" schemaVersion 2
-  homeward_read_release_evidence "$marker" 1
+  tilltomorrow_read_release_evidence "$marker" 1
 }
 assert_fails \
   "old evidence schema fails closed" \
@@ -417,7 +438,7 @@ assert_fails \
 test_malformed_ui_flag_fails_closed() {
   local marker="$temporary_root/malformed-flag-evidence.json"
   modified_evidence "$marker" journeyE2EEnabled '"true"'
-  homeward_read_release_evidence "$marker" 1
+  tilltomorrow_read_release_evidence "$marker" 1
 }
 assert_fails \
   "malformed UI flag fails closed" \
@@ -431,7 +452,7 @@ assert_fails \
 test_wrong_release_configuration_fails_closed() {
   local marker="$temporary_root/wrong-configuration-evidence.json"
   modified_evidence "$marker" releaseE2EConfiguration '"Debug"'
-  homeward_read_release_evidence "$marker" 1
+  tilltomorrow_read_release_evidence "$marker" 1
 }
 assert_fails \
   "wrong release E2E configuration fails closed" \
@@ -440,16 +461,16 @@ assert_fails \
 
 # 1 - Name: Wrong release E2E scheme fails closed
 # 2 - Description: Confirms results from an unrelated Xcode scheme cannot authorize publication.
-# 3 - Assumptions: HomewardReleaseE2E is the sole canonical release E2E scheme.
+# 3 - Assumptions: TillTomorrowReleaseE2E is the sole canonical release E2E scheme.
 # 4 - Expectations: The parser rejects any other valid string.
 test_wrong_release_scheme_fails_closed() {
   local marker="$temporary_root/wrong-scheme-evidence.json"
-  modified_evidence "$marker" releaseE2EScheme '"Homeward"'
-  homeward_read_release_evidence "$marker" 1
+  modified_evidence "$marker" releaseE2EScheme '"TillTomorrow"'
+  tilltomorrow_read_release_evidence "$marker" 1
 }
 assert_fails \
   "wrong release E2E scheme fails closed" \
-  "Release E2E scheme must be canonical HomewardReleaseE2E" \
+  "Release E2E scheme must be canonical TillTomorrowReleaseE2E" \
   test_wrong_release_scheme_fails_closed
 
 # 1 - Name: Malformed release artifact hash fails closed
@@ -459,7 +480,7 @@ assert_fails \
 test_malformed_release_hash_fails_closed() {
   local marker="$temporary_root/malformed-hash-evidence.json"
   modified_evidence "$marker" xctestrunSHA256 '"ABC123"'
-  homeward_read_release_evidence "$marker" 1
+  tilltomorrow_read_release_evidence "$marker" 1
 }
 assert_fails \
   "malformed release artifact hash fails closed" \

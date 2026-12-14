@@ -3,11 +3,8 @@
 set -euo pipefail
 
 repository_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-derived_data="${HOMEWARD_DERIVED_DATA_PATH:-$repository_root/.build/xcode}"
-source_app="$derived_data/Build/Products/Release/Homeward.app"
-source_dsym="$derived_data/Build/Products/Release/Homeward.app.dSYM"
-verification_marker="${HOMEWARD_VERIFICATION_MARKER:-$derived_data/verified-release.json}"
-expected_bundle_identifier="com.firaskafri.homeward"
+derived_data="${TILL_TOMORROW_DERIVED_DATA_PATH:-$repository_root/.build/xcode}"
+verification_marker="${TILL_TOMORROW_VERIFICATION_MARKER:-$derived_data/verified-release.json}"
 mode="release"
 identity=""
 team_id=""
@@ -73,6 +70,8 @@ cd "$repository_root"
 source "$repository_root/scripts/public-release-gates.sh"
 # shellcheck source=scripts/release-evidence.sh
 source "$repository_root/scripts/release-evidence.sh"
+source_app="$derived_data/Build/Products/Release/$release_product_name.app"
+source_dsym="$source_app.dSYM"
 
 required_commands=(
   awk
@@ -115,9 +114,9 @@ done
   exit 1
 }
 
-homeward_require_release_identity "$identity" "$team_id"
-homeward_require_notary_profile "$notary_profile"
-homeward_require_clean_tree "$repository_root"
+tilltomorrow_require_release_identity "$identity" "$team_id"
+tilltomorrow_require_notary_profile "$notary_profile"
+tilltomorrow_require_clean_tree "$repository_root"
 
 [[ -d "$source_app" ]] || {
   printf 'Verified arm64 Release app is missing: %s\n' "$source_app" >&2
@@ -132,7 +131,7 @@ homeward_require_clean_tree "$repository_root"
   exit 1
 }
 
-source_binary="$source_app/Contents/MacOS/Homeward"
+source_binary="$source_app/Contents/MacOS/$release_product_name"
 source_plist="$source_app/Contents/Info.plist"
 [[ -f "$source_binary" && -f "$source_plist" ]] || {
   printf 'Release app is incomplete.\n' >&2
@@ -152,10 +151,7 @@ release_tag="v$version"
   printf 'Release app version metadata is invalid.\n' >&2
   exit 1
 }
-[[ "$bundle_identifier" == "$expected_bundle_identifier" ]] || {
-  printf 'Unexpected bundle identifier: %s\n' "$bundle_identifier" >&2
-  exit 1
-}
+tilltomorrow_verify_product_identity "$source_plist"
 [[ "$architecture" == "arm64" ]] || {
   printf 'Public release binary must be arm64-only; found %s.\n' "$architecture" >&2
   exit 1
@@ -181,7 +177,7 @@ if /usr/bin/find "$source_app" \
   printf 'Test fixture or shell content was found in the Release app.\n' >&2
   exit 1
 fi
-homeward_verify_dsym "$source_binary" "$source_dsym"
+tilltomorrow_verify_dsym "$source_binary" "$source_dsym"
 
 verified_source_sha=""
 verified_app_tree_sha=""
@@ -200,17 +196,17 @@ verified_journey_result_sha256=""
 verified_release_result_sha256=""
 verified_xctestrun_sha256=""
 evidence_assignments="$(
-  homeward_read_release_evidence "$verification_marker" 1
+  tilltomorrow_read_release_evidence "$verification_marker" 1
 )"
 eval "$evidence_assignments"
 result_directory="$derived_data/TestResults"
-ui_result="$result_directory/HomewardUI.xcresult"
-journey_result="$result_directory/HomewardJourneyE2E.xcresult"
-release_result="$result_directory/HomewardReleaseE2E.xcresult"
+ui_result="$result_directory/TillTomorrowUI.xcresult"
+journey_result="$result_directory/TillTomorrowJourneyE2E.xcresult"
+release_result="$result_directory/TillTomorrowReleaseE2E.xcresult"
 [[ "$verified_source_sha" == "$source_sha" &&
-   "$verified_app_tree_sha" == "$(homeward_tree_sha256 "$source_app")" &&
-   "$verified_binary_uuid" == "$(homeward_macho_uuid "$source_binary")" &&
-   "$verified_dsym_tree_sha" == "$(homeward_tree_sha256 "$source_dsym")" &&
+   "$verified_app_tree_sha" == "$(tilltomorrow_tree_sha256 "$source_app")" &&
+   "$verified_binary_uuid" == "$(tilltomorrow_macho_uuid "$source_binary")" &&
+   "$verified_dsym_tree_sha" == "$(tilltomorrow_tree_sha256 "$source_dsym")" &&
    "$verified_version" == "$version" &&
    "$verified_build" == "$build" &&
    "$verified_ui_tests" == "true" &&
@@ -226,38 +222,38 @@ release_result="$result_directory/HomewardReleaseE2E.xcresult"
   printf 'Release coverage contract does not match verification evidence.\n' >&2
   exit 1
 }
-homeward_verify_tree_evidence \
+tilltomorrow_verify_tree_evidence \
   "$ui_result" \
   "$verified_ui_result_sha256" \
   "UI test result"
-homeward_verify_tree_evidence \
+tilltomorrow_verify_tree_evidence \
   "$journey_result" \
   "$verified_journey_result_sha256" \
   "Journey E2E result"
-homeward_verify_tree_evidence \
+tilltomorrow_verify_tree_evidence \
   "$release_result" \
   "$verified_release_result_sha256" \
   "Release E2E result"
 shopt -s nullglob
 release_xctestrun_candidates=(
-  "$derived_data"/Build/Products/HomewardReleaseE2E_*.xctestrun
+  "$derived_data"/Build/Products/TillTomorrowReleaseE2E_*.xctestrun
 )
 shopt -u nullglob
 [[ "${#release_xctestrun_candidates[@]}" == "1" ]] || {
-  printf 'Expected exactly one HomewardReleaseE2E xctestrun; found %s.\n' \
+  printf 'Expected exactly one TillTomorrowReleaseE2E xctestrun; found %s.\n' \
     "${#release_xctestrun_candidates[@]}" >&2
   exit 1
 }
-homeward_verify_file_evidence \
+tilltomorrow_verify_file_evidence \
   "${release_xctestrun_candidates[0]}" \
   "$verified_xctestrun_sha256" \
   "Release E2E xctestrun"
 
-homeward_require_pushed_head "$repository_root"
-homeward_require_signed_release_tag "$repository_root" "$release_tag"
+tilltomorrow_require_pushed_head "$repository_root"
+tilltomorrow_require_signed_release_tag "$repository_root" "$release_tag"
 
 identity_inventory="$(/usr/bin/security find-identity -v -p codesigning)"
-homeward_require_identity_inventory "$identity" "$team_id" "$identity_inventory"
+tilltomorrow_require_identity_inventory "$identity" "$team_id" "$identity_inventory"
 certificate_sha1="$(
   awk -v expected="\"$identity\"" '
     index($0, expected) { print $2 }
@@ -268,7 +264,7 @@ certificate_sha1="$(
   exit 1
 }
 
-notary_history="$(mktemp "${TMPDIR:-/tmp}/homeward-notary-history.XXXXXX")"
+notary_history="$(mktemp "${TMPDIR:-/tmp}/tilltomorrow-notary-history.XXXXXX")"
 trap 'rm -f "$notary_history"' EXIT
 if ! /usr/bin/xcrun notarytool history \
   --keychain-profile "$notary_profile" \
@@ -295,7 +291,7 @@ if [[ "$mode" == "check" ]]; then
   exit 0
 fi
 
-artifact_name="Homeward-${version}-arm64"
+artifact_name="${release_artifact_slug}-${version}-arm64"
 dist="$repository_root/dist"
 dmg_name="${artifact_name}.dmg"
 checksum_name="${dmg_name}.sha256"
@@ -314,17 +310,17 @@ for output in \
   }
 done
 
-staging="$(mktemp -d "${TMPDIR:-/tmp}/homeward-public-release.XXXXXX")"
+staging="$(mktemp -d "${TMPDIR:-/tmp}/tilltomorrow-public-release.XXXXXX")"
 image_root="$staging/image"
 output_root="$staging/output"
-staged_app="$image_root/Homeward.app"
-staged_binary="$staged_app/Contents/MacOS/Homeward"
+staged_app="$image_root/$release_product_name.app"
+staged_binary="$staged_app/Contents/MacOS/$release_product_name"
 temporary_dmg="$output_root/$dmg_name"
 entitlements_file="$staging/entitlements.plist"
 trap 'rm -rf "$staging"' EXIT
 mkdir -p "$image_root" "$output_root"
 /usr/bin/ditto "$source_app" "$staged_app"
-[[ "$(homeward_tree_sha256 "$staged_app")" == "$verified_app_tree_sha" ]] || {
+[[ "$(tilltomorrow_tree_sha256 "$staged_app")" == "$verified_app_tree_sha" ]] || {
   printf 'Staged app differs from the verified Release app.\n' >&2
   exit 1
 }
@@ -437,7 +433,7 @@ done
 for candidate in "${nested_bundles[@]}"; do
   verify_signed_code "$candidate"
 done
-verify_signed_code "$staged_app" "$expected_bundle_identifier"
+verify_signed_code "$staged_app" "$release_bundle_identifier"
 /usr/bin/codesign --verify --deep --strict --verbose=2 "$staged_app"
 
 signed_app_details="$(/usr/bin/codesign --display --verbose=4 "$staged_app" 2>&1)"
@@ -446,10 +442,10 @@ cdhash="$(awk -F= '/^CDHash=/{ print $2; exit }' <<<"$signed_app_details")"
   printf 'Could not read the signed app CDHash.\n' >&2
   exit 1
 }
-signed_app_tree_sha="$(homeward_tree_sha256 "$staged_app")"
-binary_uuid="$(homeward_macho_uuid "$staged_binary")"
-dsym_binary="$source_dsym/Contents/Resources/DWARF/Homeward"
-dsym_uuid="$(homeward_macho_uuid "$dsym_binary")"
+signed_app_tree_sha="$(tilltomorrow_tree_sha256 "$staged_app")"
+binary_uuid="$(tilltomorrow_macho_uuid "$staged_binary")"
+dsym_binary="$source_dsym/Contents/Resources/DWARF/$release_product_name"
+dsym_uuid="$(tilltomorrow_macho_uuid "$dsym_binary")"
 [[ "$binary_uuid" == "$verified_binary_uuid" &&
    "$dsym_uuid" == "$binary_uuid" ]] || {
   printf 'Signed binary and dSYM UUIDs do not match verified evidence.\n' >&2
@@ -460,7 +456,7 @@ dsym_uuid="$(homeward_macho_uuid "$dsym_binary")"
   -quiet \
   -fs HFS+ \
   -format UDZO \
-  -volname "Homeward $version" \
+  -volname "$release_product_name $version" \
   -srcfolder "$image_root" \
   "$temporary_dmg"
 /usr/bin/codesign \

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Homeward's release coverage contract against TRACEABILITY.md.
+"""Validate Till Tomorrow's release coverage contract against TRACEABILITY.md.
 
 The validator treats the traceability table as the requirement inventory and
 the JSON document as the evidence mapping. It rejects schema drift, incomplete
@@ -336,14 +336,14 @@ def validate_repository_contract(repository_root: Path) -> None:
     expected_requirements = parse_traceability(traceability_path)
     validate_contract(contract, expected_requirements)
     source_by_layer = {
-        "ui": repository_root / "HomewardUITests/HomewardUITests.swift",
+        "ui": repository_root / "TillTomorrowUITests/TillTomorrowUITests.swift",
         "journey": (
             repository_root
-            / "HomewardJourneyUITests/HomewardJourneyUITests.swift"
+            / "TillTomorrowJourneyUITests/TillTomorrowJourneyUITests.swift"
         ),
         "releaseLifecycle": (
             repository_root
-            / "HomewardReleaseE2ETests/ReleaseLifecycleE2ETests.swift"
+            / "TillTomorrowReleaseE2ETests/ReleaseLifecycleE2ETests.swift"
         ),
     }
     for layer, source_path in source_by_layer.items():

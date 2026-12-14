@@ -24,10 +24,10 @@ class LocalCandidateManifestTests(unittest.TestCase):
         self.environment = {
             "APP_TREE_SHA": "a" * 64,
             "ARCHITECTURE": "arm64",
-            "ARTIFACT": "Homeward-0.1.0-build.1-local-arm64.dmg",
+            "ARTIFACT": "TillTomorrow-0.1.0-build.1-local-arm64.dmg",
             "BINARY_UUID": "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE",
             "BUILD": "1",
-            "BUNDLE_IDENTIFIER": "com.firaskafri.homeward",
+            "BUNDLE_IDENTIFIER": "com.firaskafri.tilltomorrow",
             "CHECKSUM": "b" * 64,
             "COVERAGE_CONTRACT_SHA256": "e" * 64,
             "DSYM_TREE_SHA": "c" * 64,
@@ -37,7 +37,7 @@ class LocalCandidateManifestTests(unittest.TestCase):
             "MINIMUM_SYSTEM_VERSION": "15.0",
             "RELEASE_E2E_CONFIGURATION": "Release",
             "RELEASE_E2E_ENABLED": "true",
-            "RELEASE_E2E_SCHEME": "HomewardReleaseE2E",
+            "RELEASE_E2E_SCHEME": "TillTomorrowReleaseE2E",
             "RELEASE_RESULT_SHA256": "1" * 64,
             "SIGNATURE_MODE": "ad-hoc",
             "SIZE": "4096",
@@ -64,6 +64,8 @@ class LocalCandidateManifestTests(unittest.TestCase):
         self.assertEqual(manifest["version"], "0.1.0")
         self.assertEqual(manifest["build"], "1")
         self.assertEqual(manifest["architecture"], "arm64")
+        self.assertEqual(manifest["artifact"], self.environment["ARTIFACT"])
+        self.assertEqual(manifest["bundleIdentifier"], "com.firaskafri.tilltomorrow")
         self.assertEqual(manifest["minimumSystemVersion"], "15.0")
         self.assertEqual(manifest["signatureMode"], "ad-hoc")
         self.assertIs(manifest["notarized"], False)
@@ -80,8 +82,22 @@ class LocalCandidateManifestTests(unittest.TestCase):
         self.assertEqual(manifest["releaseE2EConfiguration"], "Release")
         self.assertEqual(
             manifest["releaseE2EScheme"],
-            "HomewardReleaseE2E",
+            "TillTomorrowReleaseE2E",
         )
+
+    def test_manifest_rejects_stale_or_mismatched_product(self):
+        """1 - Name: Unambiguous candidate product identity.
+        2 - Description: Substitutes a legacy filename, stale version or renamed bundle ID.
+        3 - Assumptions: Packaging requires the current artifact name and installed bundle identity.
+        4 - Expectations: Stale or inconsistent metadata cannot label this build.
+        """
+        for field, value, error in (
+            ("ARTIFACT", "Homeward-0.1.0-build.1-local-arm64.dmg", "artifact"),
+            ("VERSION", "0.2.0", "artifact"),
+            ("BUNDLE_IDENTIFIER", "com.firaskafri.homeward", "bundle identifier"),
+        ):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, error):
+                build_manifest({**self.environment, field: value})
 
     def test_manifest_rejects_mismatched_debug_identity(self):
         """1 - Name: Mismatched debug identity rejection.

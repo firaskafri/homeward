@@ -6,6 +6,8 @@ enum BuiltApplicationLocatorError: Error {
 }
 
 enum BuiltApplicationLocator {
+    static let shippingBundleName = "Till Tomorrow.app"
+
     static func productsDirectory(testBundle: Bundle) throws -> URL {
         var runnerURL = testBundle.bundleURL.standardizedFileURL
         while runnerURL.pathExtension != "app", runnerURL.path != "/" {

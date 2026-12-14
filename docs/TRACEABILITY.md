@@ -1,6 +1,6 @@
-# Homeward Threshold Requirement Traceability
+# Till Tomorrow Requirement Traceability
 
-This document maps the Threshold product contract to the current source and
+This document maps the product contract to the current source and
 evidence boundary. `UX-SPEC.md`, `UI-STATE-MATRIX.md`, `COPY.md`, and
 `ACCESSIBILITY.md` are normative requirements. `DECISIONS.md` records the MVP
 baseline.
@@ -26,25 +26,25 @@ release requirements.
 
 | ID | Requirement | Source or evidence | Status |
 | --- | --- | --- | --- |
-| PRD-001 | Calm native macOS utility; no accounts, analytics, cloud sync, inspection, gamification, or security-boundary claim | `README.md`, `DECISIONS.md`, native SwiftUI/AppKit views | Implemented product boundary; visual Threshold redesign pending |
-| STA-001 | Startup shows no schedule-derived state until configuration is verified | `RootView.swift`, `HomewardApp.swift`, `AppModel.start()` | Implemented in source: the window and menu-bar accessibility value gate schedule state on readiness |
-| STA-002 | Delayed startup has explicit non-enforcement copy and Retry | `HomewardApplicationDelegate`, `RootView.swift`, delayed-startup model and isolated UI tests | Implemented with deterministic Retry handoff and UI reachability evidence |
+| PRD-001 | Calm native macOS utility; no accounts, analytics, cloud sync, inspection, gamification, or security-boundary claim | `README.md`, `BRAND.md`, `DECISIONS.md`, onboarding and note capture, branded Release bundle and folded-page icon | Prelaunch identity and product boundary in source; manual visual and accessibility review pending |
+| STA-001 | Startup shows no schedule-derived state until configuration is verified | `RootView.swift`, `TillTomorrowApp.swift`, `AppModel.start()` | Implemented in source: the window and menu-bar accessibility value gate schedule state on readiness |
+| STA-002 | Delayed startup has explicit non-enforcement copy and Retry | `TillTomorrowApplicationDelegate`, `RootView.swift`, delayed-startup model and isolated UI tests | Implemented with deterministic Retry handoff and UI reachability evidence |
 | STA-003 | Configuration failure supersedes schedule state and pauses closing | `AppModel.start()`, `RootView.swift`, configuration-recovery model/UI tests, notification cleanup tests | Implemented in source and deterministic automation; platform Notification Center cleanup remains manual |
-| NAV-001 | Menu is the persistent compact status surface | `HomewardApp.swift` | Implemented baseline |
-| NAV-002 | Main destinations are Today, Schedule, Work Apps, Closing, Saved Thoughts, and Settings | `HomewardRoute`, `ManagementView.swift`, native Settings scene | Implemented |
-| NAV-003 | Open, Settings, Needs Attention, Saved Thoughts, and notification actions route truthfully | `HomewardApp.swift`, `ManagementView.swift`, `PresentationCoordinator.swift`, notification-action app-model tests | Implemented in source: stale and malformed warning actions make no mutation and route to Today with an explanation; current actions route to a shared confirmation intent |
-| NAV-004 | Finder/Spotlight reopen and hidden-status-item fallback bring the existing window forward | `HomewardApplicationDelegate.applicationShouldHandleReopen` | Implemented source; Finder/Spotlight and status-menu reopen remain manual gates |
-| STA-004 | One shared presentation model drives Today, menu, notifications, and accessibility output | `HomewardPresentationSnapshot`, `HomewardApp.swift`, `TodayView.swift`, `HomewardNotificationService.StatusEvent` | Partial: deterministic precedence and menu/Today/accessibility copy share one snapshot, while typed notification events remain event-specific |
+| NAV-001 | Menu is the persistent compact status surface | `TillTomorrowApp.swift` | Implemented baseline |
+| NAV-002 | Main destinations are Today, Schedule, Work Apps, Closing, Saved Thoughts, and Settings | `TillTomorrowRoute`, `ManagementView.swift`, native Settings scene | Implemented |
+| NAV-003 | Open, Settings, Needs Attention, Saved Thoughts, and notification actions route truthfully | `TillTomorrowApp.swift`, `ManagementView.swift`, `PresentationCoordinator.swift`, notification-action app-model tests | Implemented in source: stale and malformed warning actions make no mutation and route to Today with an explanation; current actions route to a shared confirmation intent |
+| NAV-004 | Finder/Spotlight reopen and hidden-status-item fallback bring the existing window forward | `TillTomorrowApplicationDelegate.applicationShouldHandleReopen` | Implemented source; Finder/Spotlight and status-menu reopen remain manual gates |
+| STA-004 | One shared presentation model drives Today, menu, notifications, and accessibility output | `TillTomorrowPresentationSnapshot`, `TillTomorrowApp.swift`, `TodayView.swift`, `TillTomorrowNotificationService.StatusEvent` | Partial: deterministic precedence and menu/Today/accessibility copy share one snapshot, while typed notification events remain event-specific |
 
 ## Onboarding and preview
 
 | ID | Requirement | Source or evidence | Status |
 | --- | --- | --- | --- |
 | ONB-001 | Setup is resumable and closing stays off until final completion | `OnboardingView.swift`, `AppModel.reconcile()` | Implemented |
-| ONB-002 | Completion requires a confirmed schedule and one resolvable app that Homeward is allowed to manage | `AppModel.completeOnboarding()`, `AppModelTests.onboardingRejectsOnlyUnresolvedApplications()` | Implemented |
+| ONB-002 | Completion requires a confirmed schedule and one resolvable app that Till Tomorrow is allowed to manage | `AppModel.completeOnboarding()`, `AppModelTests.onboardingRejectsOnlyUnresolvedApplications()` | Implemented |
 | ONB-003 | Notifications and Start at Login are recommended, nonblocking readiness steps | `OnboardingView.swift` | Implemented |
 | ONB-004 | Disabled progression explains its blocker visibly and programmatically | `OnboardingView.swift`, shell onboarding journey | Implemented |
-| PRE-001 | Preview is optional and offers explicit Run Preview and Skip Preview choices | `OnboardingView.swift`, shell onboarding-review journey | Implemented with separate Run Preview, Skip Preview, and Start Homeward actions |
+| PRE-001 | Preview is optional and offers explicit Run Preview and Skip Preview choices | `OnboardingView.swift`, shell onboarding-review journey | Implemented with separate Run Preview, Skip Preview, and Start Till Tomorrow actions |
 | PRE-002 | Preview operates on one chosen, already-running app and never launches or force-quits it | `AppModel.startPreview()`, `PreviewView` | Implemented |
 | PRE-003 | Preview cancellation states that an accepted normal quit is irreversible | `PreviewView` | Implemented with explicit confirmation before ending an active preview |
 | PRE-004 | Preview covers first exit, relaunch, second exit, completion, attention, timeout, and cancellation | `AppModel.PreviewState`, `PreviewView`, preview tests | Implemented with reason-specific missing, refusal, timeout, and exited-process guidance |
@@ -57,7 +57,7 @@ release requirements.
 | SCH-002 | Rules follow the Mac's current wall clock, locale, and time zone | `ScheduleResolver.swift`, `WorkspaceMonitor.swift` | Implemented source; manual clock/time-zone evidence required |
 | SCH-003 | Available, winding down, closed, extended, next transition, and no-future-window states are deterministic | `ScheduleResolver.swift`, `PresentationFormatting.swift`, schedule tests | Implemented baseline |
 | SCH-004 | Draft, validation, saving, success, failure, and stale-policy conflict states follow the matrix | `ScheduleEditorView.swift`, `AppModel.commit()` | Partial |
-| SCH-005 | A change that makes the current time unavailable confirms the exact Gentle/Firm consequence | `ScheduleEditorView.swift`, `TodayView.swift`, `HomewardApp.swift` | Implemented with close-mode-specific confirmation copy |
+| SCH-005 | A change that makes the current time unavailable confirms the exact Gentle/Firm consequence | `ScheduleEditorView.swift`, `TodayView.swift`, `TillTomorrowApp.swift` | Implemented with close-mode-specific confirmation copy |
 | SCH-006 | Today-only overrides are bounded and Return to Weekly Schedule explains immediate closing when applicable | `Models.swift`, `ScheduleResolver.swift`, `AppModel.swift`, shell return-to-weekly journey | Implemented with immediate-close detection and confirmation |
 
 ## Application selection and fail-open behavior
@@ -83,7 +83,7 @@ release requirements.
 | FRM-001 | Firm requests normal quit and gives each process a complete 30-second grace | `AppModel.beginEnforcement()`, `Enforcement.swift`, Release lifecycle tests | Implemented with deterministic and fixture-backed Release evidence |
 | FRM-002 | Stop Force Quit is always available and pauses all force for the current blocked interval without granting availability | `ClosingPanel.swift`, `AppModel.stopForceQuit()` | Implemented source; manual safety evidence required |
 | FRM-003 | Hidden/occluded or inactive-session safety UI prevents force | `ClosingPanel.swift`, `AppModel.attemptForceTermination()`, `WorkspaceMonitor.swift` | Implemented source; lock/Spaces/display evidence required |
-| FRM-004 | Resume requests normal quit and starts a new full grace period | `AppModel.resumeFirmClosing()`, `HomewardApp.swift` | Implemented source |
+| FRM-004 | Resume requests normal quit and starts a new full grace period | `AppModel.resumeFirmClosing()`, `TillTomorrowApp.swift` | Implemented source |
 | FRM-005 | Countdown announces 30, 15, and 5 once without moving focus | `CountdownAnnouncementPolicy`, `AppModel.announceCountdownIfNeeded()` | Partial: milestones exist; focus stability needs UI/manual evidence |
 | FRM-006 | Firm panel initially focuses Stop and restores previous app/control | `ClosingPanel.swift` | Partial: restoration exists for some paths; initial Stop focus and normal automatic activation are not guaranteed |
 | FRM-007 | Force failure stays visible, does not retry invisibly, and offers Show App | `AppModel.attemptForceTermination()`, `ClosingPanel.swift` | Implemented baseline |
@@ -95,35 +95,35 @@ release requirements.
 
 | ID | Requirement | Source or evidence | Status |
 | --- | --- | --- | --- |
-| NOT-001 | Notifications are optional and closing works without authorization | `HomewardNotificationService.swift`, `AppModel.scheduleWarningsIfPossible()` | Implemented |
-| NOT-002 | Version 0.1.0 warning, blocked-launch, and completion notifications are generic | `HomewardNotificationService.swift`, `AppModel.showBlockedLaunchFeedback()`, warning-copy tests | Implemented for current notification paths |
+| NOT-001 | Notifications are optional and closing works without authorization | `TillTomorrowNotificationService.swift`, `AppModel.scheduleWarningsIfPossible()` | Implemented |
+| NOT-002 | Version 0.1.0 warning, blocked-launch, and completion notifications are generic | `TillTomorrowNotificationService.swift`, `AppModel.showBlockedLaunchFeedback()`, warning-copy tests | Implemented for current notification paths |
 | NOT-003 | No notification contains saved-thought or draft text | Notification source and tests | Implemented in current notification paths; future thoughts notification must preserve this |
 | NOT-004 | Detailed notifications are outside the version 0.1.0 baseline | `DECISIONS.md`, `UX-SPEC.md` | Deferred after version 0.1.0; no detailed-content preference is implemented or implied |
-| NOT-005 | Actions are bound to the schedule/configuration generation that created them; stale actions do nothing safely | `HomewardConfiguration.policyGeneration`, `WarningActionContext`, `AppModel.applyNotificationAction()`, notification-action tests | Implemented in source with persisted generation and cutoff validation, no-mutation stale handling, Today routing, and shared confirmation intents |
-| NOT-006 | Pending/delivered actions are cleaned up after reset, schedule changes, authorization changes, recovery, and quit | `HomewardNotificationService.removeAllOwned()`, `AppModel`, notification lifecycle tests | Implemented in source for warning/status pending, delivered, and in-flight requests; platform Notification Center behavior remains manual |
+| NOT-005 | Actions are bound to the schedule/configuration generation that created them; stale actions do nothing safely | `TillTomorrowConfiguration.policyGeneration`, `WarningActionContext`, `AppModel.applyNotificationAction()`, notification-action tests | Implemented in source with persisted generation and cutoff validation, no-mutation stale handling, Today routing, and shared confirmation intents |
+| NOT-006 | Pending/delivered actions are cleaned up after reset, schedule changes, authorization changes, recovery, and quit | `TillTomorrowNotificationService.removeAllOwned()`, `AppModel`, notification lifecycle tests | Implemented in source for warning/status pending, delivered, and in-flight requests; platform Notification Center behavior remains manual |
 | NOT-007 | Saved Thoughts system notifications are outside the version 0.1.0 baseline | `DECISIONS.md`, `UX-SPEC.md` | Deferred after version 0.1.0 |
 
 ## Saved Thoughts and storage recovery
 
 | ID | Requirement | Source or evidence | Status |
 | --- | --- | --- | --- |
-| NTE-001 | Notes are local, separate from configuration, trimmed, non-empty, and limited to 500 characters | `Configuration.swift`, `AtomicFileStore.swift`, `HomewardRepository.swift`, model/store tests | Implemented |
-| NTE-002 | Capture focuses the editor, prevents duplicate saves, and preserves the draft after failure | `NotesViews.swift`, `AppModel.saveNote()`, shell persistence-failure journey | Implemented with Saving and success states |
+| NTE-001 | Notes are local, separate from configuration, trimmed, non-empty, and limited to 500 characters | `Configuration.swift`, `AtomicFileStore.swift`, `TillTomorrowRepository.swift`, model/store tests | Implemented |
+| NTE-002 | Capture focuses the editor, prevents duplicate saves, and preserves the draft after failure | `NotesViews.swift`, `AppModel.saveNote()`, end-work and save-a-thought shell journey | Implemented with Saving and success states |
 | NTE-003 | Automatic resurfacing is generic and conceals text until deliberate review | `AppModel.presentNotesIfNeeded()`, `NotesReadyPanelController`, note-concealment tests | Implemented in source with passive title/count-only readiness and explicit review |
 | NTE-004 | Thought content is suppressed while the session is locked or inactive | `WorkspaceMonitor.swift`, `AppModel.canRevealNoteContent`, note session-transition tests | Implemented in source; lock and fast-user-switch behavior remains a manual platform gate |
 | NTE-005 | Keep defers by interval and Mark Done offers Restore until review dismissal or explicit confirmation | `NotesDocument.restorePresentation(from:)`, `NotesReviewView`, identity/order and app-model completion/restore tests | Implemented in source with persistent review-session Restore and Undo Keep; no permanent archive |
 | NTE-006 | Delete is confirmed and irreversible copy is explicit | `NotesReviewView` | Implemented in source with approved irreversible copy |
-| NTE-007 | Notes load/mutation recovery is separate from configuration recovery | `HomewardRepository.swift`, `AppModel`, `NotesReviewView`, recovery-separation model/UI tests | Implemented in source with Retry, validated-backup Restore, notes-only Reset, and UI evidence that runtime remains ready |
+| NTE-007 | Notes load/mutation recovery is separate from configuration recovery | `TillTomorrowRepository.swift`, `AppModel`, `NotesReviewView`, recovery-separation model/UI tests | Implemented in source with Retry, validated-backup Restore, notes-only Reset, and UI evidence that runtime remains ready |
 | NTE-008 | A permanent notes archive is outside the version 0.1.0 baseline | `DECISIONS.md`, `UX-SPEC.md` | Deferred after version 0.1.0 |
-| REC-001 | Configuration recovery offers Retry, validated backup restore, and explicit reset while preserving notes | `RootView.swift`, `HomewardRepository.swift`, `AppModel` recovery methods, `configurationResetPreservesSavedThoughts()` | Implemented with deterministic preservation evidence |
-| REC-002 | Startup storage initialization failure is presented recoverably rather than terminating | `HomewardRepository`, `AppModel.start()`, `AppModelTests.unavailableStorageEntersRecovery()` | Implemented |
+| REC-001 | Configuration recovery offers Retry, validated backup restore, and explicit reset while preserving notes | `RootView.swift`, `TillTomorrowRepository.swift`, `AppModel` recovery methods, `configurationResetPreservesSavedThoughts()` | Implemented with deterministic preservation evidence |
+| REC-002 | Startup storage initialization failure is presented recoverably rather than terminating | `TillTomorrowRepository`, `AppModel.start()`, `AppModelTests.unavailableStorageEntersRecovery()` | Implemented |
 
 ## Focus, accessibility, visual, and localization
 
 | ID | Requirement | Source or evidence | Status |
 | --- | --- | --- | --- |
 | FCS-001 | Passive event surfaces do not activate or steal focus | `BlockedLaunchPanel.swift`, `NotesPanelController`, `PresentationCoordinator.swift` | Implemented baseline; save-dialog manual evidence required |
-| FCS-002 | User-invoked surfaces become key and restore invoking focus | `HomewardInvokedPanelController`, route/panel focus modifiers | Partial: native panel restoration and deterministic initial controls are implemented; save-dialog and assistive-technology behavior remain manual |
+| FCS-002 | User-invoked surfaces become key and restore invoking focus | `TillTomorrowInvokedPanelController`, route/panel focus modifiers | Partial: native panel restoration and deterministic initial controls are implemented; save-dialog and assistive-technology behavior remain manual |
 | FCS-003 | Event priority prevents lower-priority panels from covering recovery or Firm safety | `PresentationCoordinator.Priority`, presentation-priority tests | Implemented in source for recovery/Firm suppression and passive-event ordering; simultaneous platform-window behavior remains manual |
 | A11Y-001 | All functions are keyboard-operable with visible, unobscured focus and no traps | Focus-state controls, native cancel/default actions, existing UI tests, `ACCESSIBILITY.md` manual gate | Partial: deterministic entry/safety controls are implemented; assistive-technology evidence remains manual |
 | A11Y-002 | Labels, roles, values, errors, disabled reasons, and status announcements are programmatically available | Accessibility modifiers, `lastError` announcement, note disabled reason, UI tests | Partial |
@@ -137,25 +137,25 @@ release requirements.
 | ID | Requirement | Source or evidence | Status |
 | --- | --- | --- | --- |
 | REL-001 | Time-zone, clock, day, wake, and session changes trigger reconciliation | `WorkspaceMonitor.swift`, `AppModel.swift` | Implemented source; device evidence required |
-| REL-002 | Configuration and notes saves are validated and atomic | `AtomicFileStore.swift`, `HomewardRepository.swift`, store tests | Implemented source |
+| REL-002 | Configuration and notes saves are validated and atomic; an identity upgrade must preserve the original store and never overwrite an existing destination | `AtomicFileStore.swift`, `TillTomorrowRepository.swift`, `TillTomorrowRepositoryTests.swift` | Implemented source |
 | REL-003 | Failed policy saves retain the previous verified policy and explain that no new policy applied | `AppModel.commit()` | Implemented baseline |
 | REL-004 | Start at Login statuses and recovery are truthful | `LoginItemService.swift`, `InstallationLocationService`, general settings, outside-Applications model/UI tests | Implemented in source, including disabled outside-Applications guidance, Show in Finder, and Check Again; real system approval/login evidence remains manual |
-| REL-005 | Quit paths share one termination policy and do not block OS shutdown | `HomewardApplicationDelegate.applicationShouldTerminate`, `AppModel.prepareForTermination()`, `AppModel.quit()` | Implemented in source; logout/shutdown execution remains a manual platform check |
+| REL-005 | Quit paths share one termination policy and do not block OS shutdown | `TillTomorrowApplicationDelegate.applicationShouldTerminate`, `AppModel.prepareForTermination()`, `AppModel.quit()` | Implemented in source; logout/shutdown execution remains a manual platform check |
 | REL-006 | UI placement and lifecycle work across lock, sleep/wake, Spaces, full-screen, and multiple displays | Panel factory, workspace monitor, manual test plan | Manual evidence |
-| REL-007 | Version 0.1.0 updates use manual download and replacement | `GeneralSettingsView.swift`, `DECISIONS.md`, `DISTRIBUTION.md` | Implemented with version/build, download, release-note, support, privacy, manual update, removal, and data-deletion guidance; automatic updates and in-app uninstall remain deferred |
+| REL-007 | Version 0.1.0 updates use manual download and replacement | `GeneralSettingsView.swift`, `DECISIONS.md`, `DISTRIBUTION.md` | Settings links to the release listing for future downloads and notes, plus support, privacy, and manual update/removal guidance; no automatic updates or in-app uninstall |
 
 ## Evidence required before status promotion
 
 Run the repository verification layers separately and record their results:
 
 - `swift scripts/check-test-docs.swift`
-- `swift test`
+- `swift test --package-path TillTomorrowCore`
 - `./scripts/verify.sh`
 - UI automation with
   `RUN_UI_TESTS=1 RUN_JOURNEY_E2E=1 RUN_RELEASE_E2E=1`
   on an unlocked signed session
 
-Use `HomewardFixture`, never real selected work apps, for destructive lifecycle
+Use `TillTomorrowFixture`, never real selected work apps, for destructive lifecycle
 automation. Complete the manual accessibility gate in `ACCESSIBILITY.md` and
 the platform checks in `STATUS.md`.
 

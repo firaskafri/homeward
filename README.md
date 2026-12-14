@@ -1,12 +1,22 @@
-# Homeward
+# Till Tomorrow
 
-Homeward is a native macOS menu-bar app that closes selected work applications
-when a scheduled work window ends and closes them again if they are reopened
-while work is unavailable.
+**Keep the thought. Close the workday.**
 
-Homeward is a commitment aid, not a security boundary. It manages GUI
-applications only and does not inspect documents, windows, browser history,
-terminal commands, or AI conversations.
+A workday shutdown app for Mac. Choose your stopping time and the work apps
+you want to put away. Till Tomorrow asks those apps to quit at cutoff and
+again if you reopen them outside your work window. The rest of your Mac stays
+yours. Have one more idea? Save a thought locally without starting another
+work session, and review it when work is available again.
+
+Gentle Close never force-quits; Firm Close is opt-in and can discard unsaved
+work. This is a commitment aid, not a security boundary. It manages whole GUI
+apps, not browser tabs, AI sessions, or detached jobs. No account, work-content
+inspection, or remote analytics.
+
+**Prelaunch:** [preview the landing page](site/index.html) or [join the founder’s
+early-access discussion](https://www.linkedin.com/posts/alkafri_mckinsey-company-has-a-chart-showing-ai-share-7535982007076704256-cTpq/).
+There is no public download or signup service. For positioning, launch
+copy, and the founder pilot, see the [brand and launch kit](docs/BRAND.md).
 
 ## Status
 
@@ -17,7 +27,10 @@ accessibility/system validation, and dogfood gates remain pending.
 See [`docs/STATUS.md`](docs/STATUS.md) for the current evidence boundary,
 [`docs/DECISIONS.md`](docs/DECISIONS.md) for the implementation baseline, and
 [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md) for requirement coverage. The
-original planning PRD is owner-local and is not part of this repository.
+original planning baseline is retained under its working name, *Homeward*, in
+[`docs/PRD.md`](docs/PRD.md). For an existing development install, turn off
+Start at Login in the old app and quit it **before** opening this build. See
+[the identity and migration notes](docs/DECISIONS.md#development-install-migration).
 
 Public releases must also complete the
 [`docs/RELEASE-CHECKLIST.md`](docs/RELEASE-CHECKLIST.md) A-to-Z gate. The
@@ -37,14 +50,17 @@ one another.
 ```sh
 xcodegen generate
 xcodebuild \
-  -project Homeward.xcodeproj \
-  -scheme Homeward \
+  -project TillTomorrow.xcodeproj \
+  -scheme TillTomorrow \
   -destination 'platform=macOS,arch=arm64' \
   CODE_SIGNING_ALLOWED=NO \
   build
 ```
 
 ## Verify
+
+For the core library alone, run `swift test --package-path TillTomorrowCore`.
+For the app, use the full verification entry point from the repository root:
 
 ```sh
 ./scripts/verify.sh
@@ -82,22 +98,22 @@ SHA and verified Release app-tree hash, followed by a post-package sign-off
 bound to the final stapled DMG SHA-256 and accepted notarization submission
 ID. Product or UX changes must update the coverage contract and rerun affected
 evidence. Passing the gate supports the release decision; it is not a claim
-that Homeward is 100% bug-free.
+that Till Tomorrow is 100% bug-free.
 
 ## Architecture
 
-- `Sources/HomewardCore`: Foundation-only schedule, configuration, persistence,
+- `TillTomorrowCore/Sources/TillTomorrowCore`: Foundation-only schedule, configuration, persistence,
   note, and enforcement planning logic.
-- `HomewardApp`: SwiftUI/AppKit application, macOS adapters, and presentation.
-- `HomewardTestShell`: test-only host for production views and model behavior
+- `TillTomorrowApp`: SwiftUI/AppKit application, macOS adapters, and presentation.
+- `TillTomorrowTestShell`: test-only host for production views and model behavior
   with typed deterministic platform substitutes.
-- `HomewardAppTests`: app-layer and fixture-backed lifecycle tests.
-- `HomewardUITests`: accessibility-driven first-launch tests.
-- `HomewardJourneyUITests`: A-to-Z product and UX journeys hosted by the test
+- `TillTomorrowAppTests`: app-layer and fixture-backed lifecycle tests.
+- `TillTomorrowUITests`: accessibility-driven first-launch tests.
+- `TillTomorrowJourneyUITests`: A-to-Z product and UX journeys hosted by the test
   shell.
-- `HomewardReleaseE2ETests`: exact Release-app lifecycle checks against only
+- `TillTomorrowReleaseE2ETests`: exact Release-app lifecycle checks against only
   the adjacent fixture.
-- `TestFixtures/HomewardFixture`: disposable lifecycle target used only by
+- `TestFixtures/TillTomorrowFixture`: disposable lifecycle target used only by
   tests.
 
 The app is unsandboxed because App Sandbox does not permit the required

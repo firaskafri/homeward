@@ -1,4 +1,9 @@
-# Homeward Status
+# Till Tomorrow Status
+
+**Prelaunch.** The brand, app bundle name, and [landing page](../site/index.html)
+are present in source. There is no published release or hosted waitlist in
+this repository. Name clearance, release approval, and publication are separate
+decisions. Evidence from an older Homeward build does not certify this build.
 
 ## Implemented and automatable
 
@@ -39,7 +44,7 @@ packaging and clean-install validation, sign-off is bound to the final stapled
 DMG SHA-256 and accepted notarization submission ID.
 
 Passing all recorded checks supports a risk-based release decision. It does
-not establish that Homeward is 100% bug-free. Any product or UX change must
+not establish that Till Tomorrow is 100% bug-free. Any product or UX change must
 update the coverage contract and rerun affected evidence before either
 sign-off.
 

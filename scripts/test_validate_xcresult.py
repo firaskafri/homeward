@@ -1,4 +1,4 @@
-"""1 - Name: Homeward XCTest evidence validator tests.
+"""1 - Name: Till Tomorrow XCTest evidence validator tests.
 2 - Description: Exercises strict expected-test, pass, skip, failure, duplicate, and count validation without launching applications.
 3 - Assumptions: Synthetic documents use the stable fields consumed from xcresulttool test-results output.
 4 - Expectations: Only an exact, complete, all-passing required test inventory is accepted.

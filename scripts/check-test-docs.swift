@@ -5,11 +5,11 @@ import Foundation
 let fileManager = FileManager.default
 let root = URL(fileURLWithPath: fileManager.currentDirectoryPath)
 let testDirectories = [
-    "Tests",
-    "HomewardAppTests",
-    "HomewardUITests",
-    "HomewardJourneyUITests",
-    "HomewardReleaseE2ETests",
+    "TillTomorrowCore/Tests",
+    "TillTomorrowAppTests",
+    "TillTomorrowUITests",
+    "TillTomorrowJourneyUITests",
+    "TillTomorrowReleaseE2ETests",
 ]
 let headings = [
     "1 - Name",

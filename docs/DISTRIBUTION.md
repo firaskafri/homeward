@@ -1,4 +1,4 @@
-# Homeward Distribution
+# Till Tomorrow Distribution
 
 ## Artifact boundaries
 
@@ -8,6 +8,11 @@ artifact, even when UI tests ran. Its strict provenance schema binds the
 verified source SHA, app version/build, architecture, minimum macOS version,
 ad-hoc signature mode, `notarized: false`, matching binary/dSYM UUIDs, and the
 final DMG SHA-256 and byte size.
+
+The user-facing app and executable are named `Till Tomorrow` (with a space).
+The bundle is `Till Tomorrow.app`; downloadable artifacts use `TillTomorrow`
+without a space. The project and main scheme are `TillTomorrow`; release
+verification requires the bundle ID `com.firaskafri.tilltomorrow`.
 
 `scripts/package-public-release.sh` is the separate fail-closed Developer ID
 path. Its `--check` mode is read-only: it does not copy, sign, package, submit,
@@ -35,7 +40,7 @@ sufficient.
 
 The first sign-off authorizes packaging of the identified app candidate. The
 second authorizes publication of the identified DMG bytes. Neither is a claim
-that Homeward is 100% bug-free.
+that Till Tomorrow is 100% bug-free.
 
 ## One-time credential setup
 
@@ -76,7 +81,7 @@ for all secrets and never enables shell tracing.
 3. Create and push the exact signed annotated version tag. For 0.1.0:
 
    ```sh
-   git tag -s -a v0.1.0 -m "Homeward 0.1.0"
+   git tag -s -a v0.1.0 -m "Till Tomorrow 0.1.0"
    git push origin v0.1.0
    ```
 
@@ -111,7 +116,7 @@ for all secrets and never enables shell tracing.
      `spctl --type open --context context:primary-signature`;
    - computes size and SHA-256 only after stapling.
 6. Preserve all five outputs together: the canonical
-   `Homeward-<version>-arm64.dmg`, its `.dmg.sha256`, provenance manifest,
+   `TillTomorrow-<version>-arm64.dmg`, its `.dmg.sha256`, provenance manifest,
    matching dSYM zip, and notarization JSON. The filename omits build metadata;
    the manifest records the source/tag, version/build, architecture/minimum OS,
    toolchain, certificate, Team ID, CDHash, notarization ID/status, final
@@ -127,7 +132,7 @@ for all secrets and never enables shell tracing.
 ## Privacy manifest applicability
 
 Apple's mandatory privacy-manifest and required-reason enforcement is stated
-as an App Store Connect submission requirement. Homeward 0.1.0 is a direct
+as an App Store Connect submission requirement. Till Tomorrow 0.1.0 is a direct
 Developer ID download, and Apple's notarization procedure does not make a
 privacy manifest an upload gate. The app has no third-party SDK dependencies,
 and the 0.1.0 source audit found no direct use of Apple's listed required-reason
@@ -135,7 +140,7 @@ API families. An empty or speculative `PrivacyInfo.xcprivacy` would therefore
 be inaccurate and is not added.
 
 This does not waive privacy obligations. Public privacy claims must accurately
-describe Homeward's data handling, and any future use of a required-reason API,
+describe Till Tomorrow's data handling, and any future use of a required-reason API,
 third-party SDK, or App Store submission requires a fresh audit and a truthful
 manifest where applicable.
 

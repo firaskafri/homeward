@@ -1,4 +1,4 @@
-"""1 - Name: Homeward release coverage contract validator tests.
+"""1 - Name: Till Tomorrow release coverage contract validator tests.
 2 - Description: Verifies the checked-in contract and every fail-closed rule for its schema, requirement inventory, dispositions, and evidence references.
 3 - Assumptions: TRACEABILITY.md is the authoritative requirement inventory, deferred rows begin with Deferred, and tests only read repository files or mutate in-memory copies.
 4 - Expectations: The real contract validates while malformed, incomplete, duplicated, unsupported, or misleading coverage declarations are rejected deterministically.
@@ -21,7 +21,7 @@ from scripts.validate_release_coverage import (
 class ReleaseCoverageContractTests(unittest.TestCase):
     """1 - Name: Release coverage contract validation suite.
     2 - Description: Exercises the complete repository contract plus isolated mutations for strict schema, inventory, evidence, and deferred-release semantics.
-    3 - Assumptions: Test mutations start from the valid checked-in JSON so each failure isolates one contract invariant without running Homeward or any Swift test target.
+    3 - Assumptions: Test mutations start from the valid checked-in JSON so each failure isolates one contract invariant without running the app or any Swift test target.
     4 - Expectations: All 77 traceability rows are represented exactly once, active rows name known evidence, and deferred rows stay explicitly excluded without evidence claims.
     """
 

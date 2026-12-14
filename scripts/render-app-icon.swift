@@ -5,385 +5,104 @@ import Foundation
 import ImageIO
 import UniformTypeIdentifiers
 
-private struct AssetCatalog: Decodable {
-    let images: [IconSlot]
-}
-
-private struct IconSlot: Codable, Equatable {
+// Run on macOS: swift scripts/render-app-icon.swift [--check]
+// Render the geometry afresh for every size. The page, its turned corner and
+// the single ink rule all fit a 16-unit grid; none depends on fine outlines.
+private struct Catalog: Decodable { let images: [Slot] }
+private struct Slot: Equatable, Decodable {
     let filename: String
     let idiom: String
     let scale: String
     let size: String
 }
-
-private func renderedPixelSize(for slot: IconSlot) throws -> Int {
-    let prefix = "homeward-"
-    let suffix = ".png"
-    guard slot.filename.hasPrefix(prefix),
-          slot.filename.hasSuffix(suffix),
-          let size = Int(slot.filename.dropFirst(prefix.count).dropLast(
-              suffix.count
-          )) else {
-        throw RendererError.invalidSlotFilename(slot.filename)
-    }
-    return size
+private enum RenderError: Error {
+    case usage, invalidCatalog, graphicsContext, pngEncoding, stale(String)
 }
 
-private let repositoryRoot = URL(fileURLWithPath: #filePath)
-    .deletingLastPathComponent()
-    .deletingLastPathComponent()
-private let outputDirectory = repositoryRoot.appendingPathComponent(
-    "HomewardApp/Assets.xcassets/AppIcon.appiconset",
-    isDirectory: true
-)
+private let sizes = [16, 32, 128, 256, 512]
+private let pixelSizes = Set(sizes.flatMap { [$0, $0 * 2] }).sorted()
+private func filename(_ pixels: Int) -> String { "till-tomorrow-\(pixels).png" }
+private let directory = URL(fileURLWithPath: #filePath)
+    .deletingLastPathComponent().deletingLastPathComponent()
+    .appendingPathComponent("TillTomorrowApp/Assets.xcassets/AppIcon.appiconset", isDirectory: true)
+private let srgb = CGColorSpace(name: CGColorSpace.sRGB)!
 
-private let requiredSlots = [
-    IconSlot(
-        filename: "homeward-16.png",
-        idiom: "mac",
-        scale: "1x",
-        size: "16x16"
-    ),
-    IconSlot(
-        filename: "homeward-32.png",
-        idiom: "mac",
-        scale: "2x",
-        size: "16x16"
-    ),
-    IconSlot(
-        filename: "homeward-32.png",
-        idiom: "mac",
-        scale: "1x",
-        size: "32x32"
-    ),
-    IconSlot(
-        filename: "homeward-64.png",
-        idiom: "mac",
-        scale: "2x",
-        size: "32x32"
-    ),
-    IconSlot(
-        filename: "homeward-128.png",
-        idiom: "mac",
-        scale: "1x",
-        size: "128x128"
-    ),
-    IconSlot(
-        filename: "homeward-256.png",
-        idiom: "mac",
-        scale: "2x",
-        size: "128x128"
-    ),
-    IconSlot(
-        filename: "homeward-256.png",
-        idiom: "mac",
-        scale: "1x",
-        size: "256x256"
-    ),
-    IconSlot(
-        filename: "homeward-512.png",
-        idiom: "mac",
-        scale: "2x",
-        size: "256x256"
-    ),
-    IconSlot(
-        filename: "homeward-512.png",
-        idiom: "mac",
-        scale: "1x",
-        size: "512x512"
-    ),
-    IconSlot(
-        filename: "homeward-1024.png",
-        idiom: "mac",
-        scale: "2x",
-        size: "512x512"
-    ),
-]
-private let sizes = try Array(
-    Set(requiredSlots.map(renderedPixelSize))
-).sorted()
-private let arguments = Array(CommandLine.arguments.dropFirst())
-private let unsupportedArguments = arguments.filter { $0 != "--check" }
-guard unsupportedArguments.isEmpty else {
-    throw CocoaError(
-        .fileReadUnsupportedScheme,
-        userInfo: [
-            NSLocalizedDescriptionKey:
-                "Unsupported arguments: \(unsupportedArguments.joined(separator: ", "))"
-        ]
-    )
-}
-private let checkOnly = arguments.contains("--check")
-
-private let manifestURL = outputDirectory.appendingPathComponent("Contents.json")
-private let manifest = try JSONDecoder().decode(
-    AssetCatalog.self,
-    from: Data(contentsOf: manifestURL)
-)
-guard manifest.images == requiredSlots else {
-    throw RendererError.manifestMismatch(manifestURL.path)
+private func color(_ rgb: UInt32) -> CGColor {
+    let components = [16, 8, 0].map { CGFloat((rgb >> $0) & 255) / 255 } + [1]
+    return CGColor(colorSpace: srgb, components: components)!
 }
 
-private func makeColor(
-    _ red: CGFloat,
-    _ green: CGFloat,
-    _ blue: CGFloat,
-    _ alpha: CGFloat = 1
-) throws -> CGColor {
-    guard let color = CGColor(
-        colorSpace: CGColorSpaceCreateDeviceRGB(),
-        components: [red, green, blue, alpha]
-    ) else {
-        throw RendererError.colorCreationFailed
-    }
-    return color
+private func icon(_ pixels: Int) throws -> Data {
+    guard let ctx = CGContext(data: nil, width: pixels, height: pixels,
+                              bitsPerComponent: 8, bytesPerRow: 0, space: srgb,
+                              bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+    else { throw RenderError.graphicsContext }
+    // Draw in top-left coordinates like the companion SVG in site/assets/.
+    ctx.translateBy(x: 0, y: CGFloat(pixels))
+    let scale = CGFloat(pixels) / 16
+    ctx.scaleBy(x: scale, y: -scale)
+    ctx.setShouldAntialias(true)
+
+    let ink = color(0x21352F)
+    let tile = CGPath(roundedRect: CGRect(x: 1, y: 1, width: 14, height: 14),
+                      cornerWidth: 3.25, cornerHeight: 3.25, transform: nil)
+    ctx.setFillColor(ink)
+    ctx.addPath(tile)
+    ctx.fillPath()
+
+    let page = CGMutablePath()
+    page.move(to: CGPoint(x: 4, y: 3))
+    page.addLine(to: CGPoint(x: 8, y: 3))
+    page.addLine(to: CGPoint(x: 12, y: 7))
+    page.addLine(to: CGPoint(x: 12, y: 13))
+    page.addLine(to: CGPoint(x: 4, y: 13))
+    page.closeSubpath()
+    ctx.addPath(page)
+    ctx.setFillColor(color(0xF6F3E9))
+    ctx.fillPath()
+
+    ctx.move(to: CGPoint(x: 8, y: 3))
+    ctx.addLine(to: CGPoint(x: 12, y: 7))
+    ctx.addLine(to: CGPoint(x: 8, y: 7))
+    ctx.closePath()
+    ctx.setFillColor(color(0x9E442E))
+    ctx.fillPath()
+
+    ctx.setFillColor(ink)
+    ctx.fill(CGRect(x: 6, y: 10, width: 4, height: 1))
+
+    let data = NSMutableData()
+    guard let image = ctx.makeImage(), let png = CGImageDestinationCreateWithData(
+        data, UTType.png.identifier as CFString, 1, nil
+    ) else { throw RenderError.pngEncoding }
+    CGImageDestinationAddImage(png, image, nil)
+    guard CGImageDestinationFinalize(png) else { throw RenderError.pngEncoding }
+    return data as Data
 }
 
-private func renderIcon(size: Int) throws -> Data {
-    let colorSpace = CGColorSpaceCreateDeviceRGB()
-    guard let context = CGContext(
-        data: nil,
-        width: size,
-        height: size,
-        bitsPerComponent: 8,
-        bytesPerRow: 0,
-        space: colorSpace,
-        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
-    ) else {
-        throw CocoaError(.fileWriteUnknown)
+private func run() throws {
+    let args = Array(CommandLine.arguments.dropFirst())
+    guard args.isEmpty || args == ["--check"] else { throw RenderError.usage }
+    let expected = sizes.flatMap { size in
+        [1, 2].map { Slot(filename: filename(size * $0), idiom: "mac",
+                          scale: "\($0)x", size: "\(size)x\(size)") }
     }
-
-    let scale = CGFloat(size) / 1024
-    context.scaleBy(x: scale, y: scale)
-    context.setAllowsAntialiasing(true)
-    context.setShouldAntialias(true)
-
-    // Apple's macOS icon grid: an 824-point continuous-corner tile centered
-    // on the 1024 canvas, leaving room for the system drop shadow.
-    let tileRect = CGRect(x: 100, y: 100, width: 824, height: 824)
-    let tile = CGPath(
-        roundedRect: tileRect,
-        cornerWidth: 185,
-        cornerHeight: 185,
-        transform: nil
-    )
-
-    // Soft contact shadow beneath the tile.
-    context.saveGState()
-    context.setShadow(
-        offset: CGSize(width: 0, height: -12),
-        blur: 28,
-        color: try makeColor(0, 0, 0, 0.3)
-    )
-    context.addPath(tile)
-    context.setFillColor(try makeColor(0.2, 0.18, 0.4))
-    context.fillPath()
-    context.restoreGState()
-
-    context.saveGState()
-    context.addPath(tile)
-    context.clip()
-
-    // Dusk sky: deep indigo at the top easing into warm violet at the
-    // horizon, the moment work gives way to home.
-    guard let sky = CGGradient(
-        colorsSpace: colorSpace,
-        colors: [
-            try makeColor(38 / 255, 36 / 255, 104 / 255),
-            try makeColor(84 / 255, 64 / 255, 168 / 255),
-            try makeColor(196 / 255, 110 / 255, 150 / 255),
-        ] as CFArray,
-        locations: [0, 0.62, 1]
-    ) else {
-        throw RendererError.gradientCreationFailed
-    }
-    context.drawLinearGradient(
-        sky,
-        start: CGPoint(x: 512, y: 924),
-        end: CGPoint(x: 512, y: 100),
-        options: [.drawsBeforeStartLocation, .drawsAfterEndLocation]
-    )
-
-    // Warm light spilling from the doorway across the lower half.
-    guard let glow = CGGradient(
-        colorsSpace: colorSpace,
-        colors: [
-            try makeColor(255 / 255, 196 / 255, 120 / 255, 0.55),
-            try makeColor(255 / 255, 160 / 255, 96 / 255, 0),
-        ] as CFArray,
-        locations: [0, 1]
-    ) else {
-        throw RendererError.gradientCreationFailed
-    }
-    context.drawRadialGradient(
-        glow,
-        startCenter: CGPoint(x: 512, y: 300),
-        startRadius: 8,
-        endCenter: CGPoint(x: 512, y: 300),
-        endRadius: 420,
-        options: []
-    )
-
-    // Evening star.
-    let star = CGPath(
-        ellipseIn: CGRect(x: 690, y: 742, width: 34, height: 34),
-        transform: nil
-    )
-    context.addPath(star)
-    context.setFillColor(try makeColor(1, 0.95, 0.86, 0.95))
-    context.fillPath()
-
-    // House silhouette: a single solid form reads cleanly at 16 px.
-    let house = CGMutablePath()
-    house.move(to: CGPoint(x: 512, y: 720))
-    house.addLine(to: CGPoint(x: 752, y: 520))
-    house.addLine(to: CGPoint(x: 712, y: 520))
-    house.addLine(to: CGPoint(x: 712, y: 236))
-    house.addLine(to: CGPoint(x: 312, y: 236))
-    house.addLine(to: CGPoint(x: 312, y: 520))
-    house.addLine(to: CGPoint(x: 272, y: 520))
-    house.closeSubpath()
-
-    context.saveGState()
-    context.setShadow(
-        offset: CGSize(width: 0, height: -10),
-        blur: 24,
-        color: try makeColor(20 / 255, 12 / 255, 60 / 255, 0.45)
-    )
-    context.addPath(house)
-    context.setFillColor(try makeColor(250 / 255, 248 / 255, 255 / 255))
-    context.fillPath()
-    context.restoreGState()
-
-    // Subtle top-to-bottom shading on the house body for depth.
-    context.saveGState()
-    context.addPath(house)
-    context.clip()
-    guard let houseShade = CGGradient(
-        colorsSpace: colorSpace,
-        colors: [
-            try makeColor(1, 1, 1, 0),
-            try makeColor(214 / 255, 206 / 255, 240 / 255, 0.55),
-        ] as CFArray,
-        locations: [0, 1]
-    ) else {
-        throw RendererError.gradientCreationFailed
-    }
-    context.drawLinearGradient(
-        houseShade,
-        start: CGPoint(x: 512, y: 720),
-        end: CGPoint(x: 512, y: 236),
-        options: []
-    )
-    context.restoreGState()
-
-    // Lit doorway: the threshold Homeward helps you cross.
-    let door = CGMutablePath()
-    door.move(to: CGPoint(x: 448, y: 236))
-    door.addLine(to: CGPoint(x: 448, y: 368))
-    door.addArc(
-        center: CGPoint(x: 512, y: 368),
-        radius: 64,
-        startAngle: .pi,
-        endAngle: 0,
-        clockwise: true
-    )
-    door.addLine(to: CGPoint(x: 576, y: 236))
-    door.closeSubpath()
-    context.saveGState()
-    context.addPath(door)
-    context.clip()
-    guard let doorLight = CGGradient(
-        colorsSpace: colorSpace,
-        colors: [
-            try makeColor(255 / 255, 214 / 255, 140 / 255),
-            try makeColor(255 / 255, 150 / 255, 72 / 255),
-        ] as CFArray,
-        locations: [0, 1]
-    ) else {
-        throw RendererError.gradientCreationFailed
-    }
-    context.drawLinearGradient(
-        doorLight,
-        start: CGPoint(x: 512, y: 432),
-        end: CGPoint(x: 512, y: 236),
-        options: []
-    )
-    context.restoreGState()
-
-    // Glass-like top highlight and hairline edge, matching current macOS
-    // icon lighting.
-    guard let highlight = CGGradient(
-        colorsSpace: colorSpace,
-        colors: [
-            try makeColor(1, 1, 1, 0.22),
-            try makeColor(1, 1, 1, 0),
-        ] as CFArray,
-        locations: [0, 1]
-    ) else {
-        throw RendererError.gradientCreationFailed
-    }
-    context.drawLinearGradient(
-        highlight,
-        start: CGPoint(x: 512, y: 924),
-        end: CGPoint(x: 512, y: 640),
-        options: []
-    )
-    context.restoreGState()
-
-    let edge = CGPath(
-        roundedRect: tileRect.insetBy(dx: 2, dy: 2),
-        cornerWidth: 183,
-        cornerHeight: 183,
-        transform: nil
-    )
-    context.addPath(edge)
-    context.setStrokeColor(try makeColor(1, 1, 1, 0.18))
-    context.setLineWidth(4)
-    context.strokePath()
-
-    let output = NSMutableData()
-    guard let image = context.makeImage(),
-          let destination = CGImageDestinationCreateWithData(
-              output,
-              UTType.png.identifier as CFString,
-              1,
-              nil
-          ) else {
-        throw CocoaError(.fileWriteUnknown)
-    }
-    CGImageDestinationAddImage(destination, image, nil)
-    guard CGImageDestinationFinalize(destination) else {
-        throw CocoaError(.fileWriteUnknown)
-    }
-    return output as Data
-}
-
-for size in sizes {
-    let outputURL = outputDirectory.appendingPathComponent("homeward-\(size).png")
-    let renderedIcon = try renderIcon(size: size)
-    if checkOnly {
-        guard FileManager.default.fileExists(atPath: outputURL.path) else {
-            throw RendererError.missingIcon(outputURL.path)
+    let catalog = try JSONDecoder().decode(Catalog.self, from: Data(
+        contentsOf: directory.appendingPathComponent("Contents.json")
+    ))
+    guard catalog.images == expected else { throw RenderError.invalidCatalog }
+    for pixels in pixelSizes {
+        let url = directory.appendingPathComponent(filename(pixels))
+        let png = try icon(pixels)
+        if args.isEmpty {
+            try png.write(to: url, options: .atomic)
+        } else if try Data(contentsOf: url) != png {
+            throw RenderError.stale(url.path)
         }
-        let existingIcon = try Data(contentsOf: outputURL)
-        guard existingIcon == renderedIcon else {
-            throw RendererError.staleIcon(outputURL.path)
-        }
-    } else {
-        try FileManager.default.createDirectory(
-            at: outputDirectory,
-            withIntermediateDirectories: true
-        )
-        try renderedIcon.write(to: outputURL, options: .atomic)
     }
+    print("\(args.isEmpty ? "Rendered" : "Verified") \(pixelSizes.count) Till Tomorrow icons for \(expected.count) macOS slots.")
 }
-
-private enum RendererError: Error {
-    case colorCreationFailed
-    case gradientCreationFailed
-    case invalidSlotFilename(String)
-    case manifestMismatch(String)
-    case missingIcon(String)
-    case staleIcon(String)
+do { try run() } catch {
+    FileHandle.standardError.write(Data("Icon renderer: \(error)\n".utf8))
+    exit(1)
 }

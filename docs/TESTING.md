@@ -1,4 +1,4 @@
-# Homeward Testing
+# Till Tomorrow Testing
 
 Run all automated checks with:
 
@@ -18,7 +18,7 @@ The skipped UI, journey, and Release lifecycle suites remain release
 blockers; this option must not be used to certify a release.
 
 Concurrent local verification runs must use distinct DerivedData directories,
-for example `HOMEWARD_DERIVED_DATA_PATH=.build/xcode-agent-1
+for example `TILL_TOMORROW_DERIVED_DATA_PATH=.build/xcode-agent-1
 ./scripts/verify.sh`.
 
 ## Release-gate evidence model
@@ -26,14 +26,14 @@ for example `HOMEWARD_DERIVED_DATA_PATH=.build/xcode-agent-1
 The A-to-Z gate separates three kinds of evidence that must not be treated as
 interchangeable:
 
-- **Shell-hosted journeys** run production Homeward model and view sources in
-  `HomewardTestShell.app` with isolated storage and typed deterministic
+- **Shell-hosted journeys** run production Till Tomorrow model and view sources in
+  `TillTomorrowTestShell.app` with isolated storage and typed deterministic
   platform substitutes.
-- **Exact Release lifecycle** exercises the built Release `Homeward.app` with
+- **Exact Release lifecycle** exercises the built Release `Till Tomorrow.app` with
   normal multiple-instance protection and the real workspace monitor,
   enforcement planner, safety panel, and lifecycle controller. Catalog,
   notification, login-item, and installation services remain isolated, and
-  lifecycle control is restricted to the adjacent `HomewardFixture.app`.
+  lifecycle control is restricted to the adjacent `TillTomorrowFixture.app`.
 - **Real-platform manual evidence** covers Notification Center, Start at Login,
   power/session/display behavior, real save-dialog interaction, assistive
   technologies, signing, notarization, Gatekeeper, and clean installation.
@@ -43,22 +43,26 @@ All three lanes are required for every public release. See
 
 ## Automated layers
 
-- `swift test`: deterministic schedule, validation, notes, persistence, and
+- `swift test --package-path TillTomorrowCore`: deterministic schedule, validation, notes, persistence, and
   enforcement-planning tests.
-- `HomewardAppTests`: app composition and fixture-backed public macOS
-  lifecycle tests.
-- `HomewardUITests`: first-launch and completed-setup reopening, delayed
+- `TillTomorrowAppTests`: app composition and fixture-backed public macOS
+  lifecycle tests. Identity-upgrade tests use temporary directories and
+  synthetic preferences to cover repeat launches, interrupted imports,
+  recovery, and selection of the right defaults domain. They do not use a
+  person's development data or launch the old binary.
+- `TillTomorrowUITests`: first-launch and completed-setup reopening, delayed
   startup and Retry, configuration-versus-notes recovery, outside-Applications
   Start at Login gating, moved-app restart guidance, login approval and enabled
   states, compact schedule disclosure reachability, schedule editing,
   overnight labels, onboarding schedule progression, and representative
   long-English Work Apps reachability.
-- `HomewardJourneyUITests`: Release-built `HomewardTestShell.app` journeys
+- `TillTomorrowJourneyUITests`: Release-built `TillTomorrowTestShell.app` journeys
   through onboarding, preview choices, management navigation, recovery,
-  end-work, and return-to-weekly-schedule consequences using isolated
+  end-work, saving a thought without revealing it while closed, and
+  return-to-weekly-schedule consequences using isolated
   deterministic platform substitutes.
-- `HomewardReleaseE2ETests`: the exact Release `Homeward.app` and adjacent
-  `HomewardFixture.app` through Gentle, Firm, Stop, and blocked-relaunch
+- `TillTomorrowReleaseE2ETests`: the exact Release `Till Tomorrow.app` and adjacent
+  `TillTomorrowFixture.app` through Gentle, Firm, Stop, and blocked-relaunch
   lifecycle paths with production timing and multiple-instance protection.
 - `xcodebuild analyze`: static analysis under the production project settings.
 - Release build inspection: arm64 architecture, menu-bar accessory property,
@@ -81,11 +85,16 @@ identifiers before verification evidence is written.
 
 ## Fixture safety
 
-Destructive lifecycle tests target only `HomewardFixture.app`, built from
-`TestFixtures/HomewardFixture` with bundle identifier
-`com.firaskafri.homeward.fixture`. Tests verify both the exact build-products
+Destructive lifecycle tests target only `TillTomorrowFixture.app`, built from
+`TestFixtures/TillTomorrowFixture` with bundle identifier
+`com.firaskafri.tilltomorrow.fixture`. Tests verify both the exact build-products
 path and bundle identifier before force termination. Real user applications
 must never be force-terminated by automated tests.
+
+An explicit `TILL_TOMORROW_STORAGE_DIRECTORY` or an Xcode preview uses the
+isolated runtime, not the real login/notification services or unrestricted
+application control. Obsolete test variables and arguments from the old
+development identity refuse to launch rather than falling back to live data.
 
 Automated unit, integration, and UI tests must not select, launch, quit, or
 otherwise control an installed user application. If manual or agent-driven
@@ -93,30 +102,30 @@ validation requires a real application, use only Slack at
 `/Applications/Slack.app` with bundle identifier
 `com.tinyspeck.slackmacgap`. Confirm both values immediately before the test,
 and stop if they do not match. Never use Cursor
-(`com.todesktop.230313mzl4w4u92`) or another development tool as a Homeward
+(`com.todesktop.230313mzl4w4u92`) or another development tool as a Till Tomorrow
 test target, and do not substitute another application when Slack is
 unavailable.
 
 The lifecycle controller independently enforces the automated boundary
 immediately before activation or termination: hosted tests permit only the
-adjacent `HomewardFixture.app` identity. Normal app runs retain the product's
+adjacent `TillTomorrowFixture.app` identity. Normal app runs retain the product's
 user-selected app behavior except for the non-overridable protected-app
-denylist, which includes Homeward, critical macOS processes, and Cursor. The
+denylist, which includes Till Tomorrow, critical macOS processes, and Cursor. The
 Slack-only requirement applies to manual and agent-driven validation.
 
 The UI suite uses one named `IsolatedApplicationFixture.Scenario` mechanism.
 Each scenario creates unique temporary storage, copies only its declared
 configuration or notes resources, and supplies one
-`HOMEWARD_UI_TEST_SCENARIO` value. The completed and long-content resources use
+`TILL_TOMORROW_UI_TEST_SCENARIO` value. The completed and long-content resources use
 preview-only application identities that cannot match real running
-applications. UI launches also set `HOMEWARD_UI_TESTING=1`, which restricts
-lifecycle control to the adjacent `HomewardFixture.app` identity and replaces
+applications. UI launches also set `TILL_TOMORROW_UI_TESTING=1`, which restricts
+lifecycle control to the adjacent `TillTomorrowFixture.app` identity and replaces
 notification, login-item, catalog, installation-location, and delayed-startup
 dependencies with scenario-owned adapters. Reopen coverage resolves the
-adjacent build-products `Homeward.app`, verifies that exact standardized path
-and `com.firaskafri.homeward` identity against the running UI-test process,
+adjacent build-products `Till Tomorrow.app`, verifies that exact standardized path
+and `com.firaskafri.tilltomorrow` identity against the running UI-test process,
 then opens the verified path. It never performs bundle-identifier-only lookup.
-Hosted native tests set `HOMEWARD_TESTING=1` and use isolated temporary
+Hosted native tests set `TILL_TOMORROW_TESTING=1` and use isolated temporary
 storage, so the test host cannot load or enforce the user’s real policy.
 Test invocations disable the bundle’s multiple-instance lock to prevent stale
 LaunchServices registrations from another DerivedData directory blocking the

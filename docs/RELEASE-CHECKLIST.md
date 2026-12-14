@@ -1,4 +1,4 @@
-# Homeward A-to-Z Release Gate
+# Till Tomorrow A-to-Z Release Gate
 
 ## Status and use
 
@@ -9,17 +9,17 @@ This document defines the release gate. Automated coverage is listed in
 Complete this gate for every public release. Evidence from an earlier version,
 build, source revision, app-tree hash, or DMG cannot certify a later candidate.
 Passing the gate supports a documented release decision; it is not a claim
-that Homeward is 100% bug-free.
+that Till Tomorrow is 100% bug-free.
 
 ## Three non-substitutable evidence lanes
 
-1. **Shell-hosted journeys** run production Homeward feature and view sources
-   in `HomewardTestShell.app` with isolated storage and typed deterministic
+1. **Shell-hosted journeys** run production Till Tomorrow feature and view sources
+   in `TillTomorrowTestShell.app` with isolated storage and typed deterministic
    substitutes for macOS-owned services.
 2. **Exact Release lifecycle** exercises the candidate Release app with normal
    multiple-instance protection and the real workspace monitor, planner,
    safety panel, and lifecycle controller. System services remain isolated,
-   and destructive control is limited to the adjacent `HomewardFixture.app`.
+   and destructive control is limited to the adjacent `TillTomorrowFixture.app`.
    Its evidence identifies the source SHA and app-tree hash being exercised.
 3. **Real-platform manual evidence** covers behavior that hosted automation
    cannot certify: Notification Center, Start at Login, session and power
@@ -85,6 +85,12 @@ release requirement.
   hardware used.
 - Confirm release notes, privacy terms, license/EULA, support, update, removal,
   and data-deletion guidance are approved.
+- Before any public rollout, clear the product name in intended markets and
+  verify ownership of the publication channel. Check the final Finder name,
+  menu-bar accessibility name, onboarding headline, icon at 16 px, download
+  filename, and DMG layout against `BRAND.md`. Test the saved-thought path at
+  the end of the day and across a weekend; copy must not promise a calendar
+  “tomorrow” when work next opens on Monday.
 
 ### C — Check source integrity
 
@@ -103,7 +109,7 @@ release requirement.
 
 ### E — Review automated-journey limits
 
-- Confirm destructive automation used only `HomewardFixture.app`.
+- Confirm destructive automation used only `TillTomorrowFixture.app`.
 - Confirm preview/UI identities cannot match installed applications.
 - Treat real platform, assistive-technology, and exact Release behavior as
   still unproven until their separate evidence passes.
@@ -119,7 +125,7 @@ release requirement.
 
 - Launch only the app matching the recorded source SHA/app-tree hash.
 - Require the fixture-only automated environment, normal multiple-instance
-  protection, and the exact adjacent `HomewardFixture.app`.
+  protection, and the exact adjacent `TillTomorrowFixture.app`.
 - Cover Gentle needs-attention actions, Firm’s complete grace period, Stop
   Force Quit, and blocked relaunch process-session isolation. Hosted fixture
   tests separately prove successful normal-quit behavior.
@@ -139,6 +145,11 @@ release requirement.
   enabled, disabled, and recovery guidance states.
 - Verify real logout/login and restart launch behavior and confirm the shown
   status matches macOS.
+- For an upgrade from a development install, follow `DECISIONS.md` before
+  opening the new build. Confirm only one identity is running, neither the
+  old login item nor notification permission was silently adopted, and the
+  imported schedule/notes and old rollback copy are present. Use disposable
+  data; do not test this against a real personal store.
 
 ### J — Verify schedule and clock transitions
 

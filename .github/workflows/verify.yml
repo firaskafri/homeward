@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: homeward-${{ github.workflow }}-${{ github.ref }}
+  group: tilltomorrow-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -59,6 +59,6 @@ jobs:
       - name: Upload release-candidate evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: homeward-local-candidate-${{ github.sha }}
+          name: TillTomorrow-local-candidate-${{ github.sha }}
           path: dist/
           retention-days: 14

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate one Homeward XCTest result against the release coverage contract."""
+"""Validate one Till Tomorrow XCTest result against the release coverage contract."""
 
 from __future__ import annotations
 

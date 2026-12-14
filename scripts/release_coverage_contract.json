@@ -3,33 +3,33 @@
   "traceabilitySource": "docs/TRACEABILITY.md",
   "requiredTests": {
     "ui": [
-      "HomewardUITests/testCompletedSetupReopensToday()",
-      "HomewardUITests/testConfigurationRecoverySupersedesScheduleState()",
-      "HomewardUITests/testDelayedStartupExplainsSafetyAndRetries()",
-      "HomewardUITests/testFirstLaunchShowsOnboarding()",
-      "HomewardUITests/testLongApplicationNameKeepsWorkAppsActionsReachable()",
-      "HomewardUITests/testNotesRecoveryRemainsSeparateFromConfiguration()",
-      "HomewardUITests/testOnboardingScheduleSaveContinuesToWorkApps()",
-      "HomewardUITests/testOutsideApplicationsShowsStartAtLoginGate()",
-      "HomewardUITests/testScheduleCopiesSelectedDayToWeekend()",
-      "HomewardUITests/testScheduleModeSwitchingAndResetSaveStates()",
-      "HomewardUITests/testScheduleOvernightControlNamesDestinationDay()",
-      "HomewardUITests/testScheduleSelectorsRemainReachableAtMinimumWidth()",
-      "HomewardUITests/testScheduleTimePickerUsesFocusedPopover()",
-      "HomewardUITests/testStepFourConfirmsLoginIsEnabled()",
-      "HomewardUITests/testStepFourExplainsLoginApproval()",
-      "HomewardUITests/testStepFourExplainsRestartAfterMove()",
-      "HomewardUITests/testWorkAppsCatalogStartsBelowPickerControls()"
+      "TillTomorrowUITests/testCompletedSetupReopensToday()",
+      "TillTomorrowUITests/testConfigurationRecoverySupersedesScheduleState()",
+      "TillTomorrowUITests/testDelayedStartupExplainsSafetyAndRetries()",
+      "TillTomorrowUITests/testFirstLaunchShowsOnboarding()",
+      "TillTomorrowUITests/testLongApplicationNameKeepsWorkAppsActionsReachable()",
+      "TillTomorrowUITests/testNotesRecoveryRemainsSeparateFromConfiguration()",
+      "TillTomorrowUITests/testOnboardingScheduleSaveContinuesToWorkApps()",
+      "TillTomorrowUITests/testOutsideApplicationsShowsStartAtLoginGate()",
+      "TillTomorrowUITests/testScheduleCopiesSelectedDayToWeekend()",
+      "TillTomorrowUITests/testScheduleModeSwitchingAndResetSaveStates()",
+      "TillTomorrowUITests/testScheduleOvernightControlNamesDestinationDay()",
+      "TillTomorrowUITests/testScheduleSelectorsRemainReachableAtMinimumWidth()",
+      "TillTomorrowUITests/testScheduleTimePickerUsesFocusedPopover()",
+      "TillTomorrowUITests/testStepFourConfirmsLoginIsEnabled()",
+      "TillTomorrowUITests/testStepFourExplainsLoginApproval()",
+      "TillTomorrowUITests/testStepFourExplainsRestartAfterMove()",
+      "TillTomorrowUITests/testWorkAppsCatalogStartsBelowPickerControls()"
     ],
     "journey": [
-      "HomewardJourneyUITests/testCompletedSetupTraversesPrimaryDestinations()",
-      "HomewardJourneyUITests/testCorruptConfigurationFailsOpenIntoRecovery()",
-      "HomewardJourneyUITests/testEndWorkNowPresentsClosedGentleState()",
-      "HomewardJourneyUITests/testFirstLaunchBeginsCompleteOnboardingJourney()",
-      "HomewardJourneyUITests/testNotesRecoveryDoesNotPauseRuntime()",
-      "HomewardJourneyUITests/testOnboardingReviewOffersRunAndSkipPreview()",
-      "HomewardJourneyUITests/testPreviewExplainsMissingApplication()",
-      "HomewardJourneyUITests/testReturnToWeeklyScheduleConfirmsImmediateClose()"
+      "TillTomorrowJourneyUITests/testCompletedSetupTraversesPrimaryDestinations()",
+      "TillTomorrowJourneyUITests/testCorruptConfigurationFailsOpenIntoRecovery()",
+      "TillTomorrowJourneyUITests/testEndWorkNowPresentsClosedGentleState()",
+      "TillTomorrowJourneyUITests/testFirstLaunchBeginsCompleteOnboardingJourney()",
+      "TillTomorrowJourneyUITests/testNotesRecoveryDoesNotPauseRuntime()",
+      "TillTomorrowJourneyUITests/testOnboardingReviewOffersRunAndSkipPreview()",
+      "TillTomorrowJourneyUITests/testPreviewExplainsMissingApplication()",
+      "TillTomorrowJourneyUITests/testReturnToWeeklyScheduleConfirmsImmediateClose()"
     ],
     "releaseLifecycle": [
       "ReleaseLifecycleE2ETests/testBlockedRelaunchUsesNewProcessSession()",
@@ -44,199 +44,205 @@
       "id": "core.schedule-resolution",
       "layer": "core",
       "state": "available",
-      "source": "Tests/HomewardCoreTests/ScheduleResolverTests.swift::ScheduleResolverTests"
+      "source": "TillTomorrowCore/Tests/TillTomorrowCoreTests/ScheduleResolverTests.swift::ScheduleResolverTests"
     },
     {
       "id": "core.schedule-time-zone",
       "layer": "core",
       "state": "available",
-      "source": "Tests/HomewardCoreTests/ScheduleResolverTests.swift::weeklyScheduleFollowsCurrentTimeZone"
+      "source": "TillTomorrowCore/Tests/TillTomorrowCoreTests/ScheduleResolverTests.swift::weeklyScheduleFollowsCurrentTimeZone"
     },
     {
       "id": "core.domain-validation",
       "layer": "core",
       "state": "available",
-      "source": "Tests/HomewardCoreTests/ModelTests.swift::ModelTests"
+      "source": "TillTomorrowCore/Tests/TillTomorrowCoreTests/ModelTests.swift::ModelTests"
     },
     {
       "id": "core.enforcement-planning",
       "layer": "core",
       "state": "available",
-      "source": "Tests/HomewardCoreTests/EnforcementPlannerTests.swift::EnforcementPlannerTests"
+      "source": "TillTomorrowCore/Tests/TillTomorrowCoreTests/EnforcementPlannerTests.swift::EnforcementPlannerTests"
     },
     {
       "id": "core.firm-grace",
       "layer": "core",
       "state": "available",
-      "source": "Tests/HomewardCoreTests/EnforcementPlannerTests.swift::firmForceEligibility"
+      "source": "TillTomorrowCore/Tests/TillTomorrowCoreTests/EnforcementPlannerTests.swift::firmForceEligibility"
     },
     {
       "id": "core.process-identity",
       "layer": "core",
       "state": "available",
-      "source": "Tests/HomewardCoreTests/EnforcementPlannerTests.swift::enforcementIdentityInvalidation"
+      "source": "TillTomorrowCore/Tests/TillTomorrowCoreTests/EnforcementPlannerTests.swift::enforcementIdentityInvalidation"
     },
     {
       "id": "core.countdown-announcements",
       "layer": "core",
       "state": "available",
-      "source": "Tests/HomewardCoreTests/EnforcementPlannerTests.swift::countdownAnnouncementMilestones"
+      "source": "TillTomorrowCore/Tests/TillTomorrowCoreTests/EnforcementPlannerTests.swift::countdownAnnouncementMilestones"
     },
     {
       "id": "core.atomic-storage",
       "layer": "core",
       "state": "available",
-      "source": "Tests/HomewardCoreTests/AtomicFileStoreTests.swift::AtomicFileStoreTests"
+      "source": "TillTomorrowCore/Tests/TillTomorrowCoreTests/AtomicFileStoreTests.swift::AtomicFileStoreTests"
     },
     {
       "id": "core.notes-domain",
       "layer": "core",
       "state": "available",
-      "source": "Tests/HomewardCoreTests/ModelTests.swift::tomorrowNoteValidation; Tests/HomewardCoreTests/ModelTests.swift::undoKeepPreservesIdentityAndOrder"
+      "source": "TillTomorrowCore/Tests/TillTomorrowCoreTests/ModelTests.swift::tomorrowNoteValidation; TillTomorrowCore/Tests/TillTomorrowCoreTests/ModelTests.swift::undoKeepPreservesIdentityAndOrder"
+    },
+    {
+      "id": "hosted.identity-migration",
+      "layer": "hosted",
+      "state": "available",
+      "source": "TillTomorrowAppTests/TillTomorrowRepositoryTests.swift::importsDocumentsOnce; TillTomorrowAppTests/TillTomorrowRepositoryTests.swift::failureLeavesNoPartialDestination; TillTomorrowAppTests/RunningApplicationControlPolicyTests.swift::legacyConflictPrecedesImportAndLaunch; TillTomorrowAppTests/RunningApplicationControlPolicyTests.swift::importsOnlyMissingPresentationPreferences"
     },
     {
       "id": "hosted.startup-recovery",
       "layer": "hosted",
       "state": "available",
-      "source": "HomewardAppTests/AppModelTests.swift::unavailableStorageEntersRecovery; HomewardAppTests/AppModelTests.swift::startupRejectsPolicyMutation"
+      "source": "TillTomorrowAppTests/AppModelTests.swift::unavailableStorageEntersRecovery; TillTomorrowAppTests/AppModelTests.swift::startupRejectsPolicyMutation"
     },
     {
       "id": "hosted.onboarding-readiness",
       "layer": "hosted",
       "state": "available",
-      "source": "HomewardAppTests/AppModelTests.swift::onboardingRejectsOnlyUnresolvedApplications; HomewardAppTests/AppModelTests.swift::completedSetupWithoutApplicationsNeedsWorkAppsAttention"
+      "source": "TillTomorrowAppTests/AppModelTests.swift::onboardingRejectsOnlyUnresolvedApplications; TillTomorrowAppTests/AppModelTests.swift::completedSetupWithoutApplicationsNeedsWorkAppsAttention"
     },
     {
       "id": "hosted.schedule-commit",
       "layer": "hosted",
       "state": "available",
-      "source": "HomewardAppTests/AppModelTests.swift::staleScheduleDraftDoesNotOverwriteNewerPolicy; HomewardAppTests/AppModelTests.swift::scheduleCommitRecomputesImmediateCloseConsequence"
+      "source": "TillTomorrowAppTests/AppModelTests.swift::staleScheduleDraftDoesNotOverwriteNewerPolicy; TillTomorrowAppTests/AppModelTests.swift::scheduleCommitRecomputesImmediateCloseConsequence"
     },
     {
       "id": "hosted.force-safety",
       "layer": "hosted",
       "state": "available",
-      "source": "HomewardAppTests/AppModelTests.swift::stopForceQuitPrecedesPendingPersistence; HomewardAppTests/AppModelTests.swift::returnToWeeklySchedulePreservesForcePause"
+      "source": "TillTomorrowAppTests/AppModelTests.swift::stopForceQuitPrecedesPendingPersistence; TillTomorrowAppTests/AppModelTests.swift::returnToWeeklySchedulePreservesForcePause"
     },
     {
       "id": "hosted.application-resolution",
       "layer": "hosted",
       "state": "available",
-      "source": "HomewardAppTests/AppModelTests.swift::startupRevalidatesSelectionsBeforeReadiness; HomewardAppTests/AppModelTests.swift::duplicateBundleAmbiguityFailsOpen; HomewardAppTests/ApplicationListFormatterTests.swift"
+      "source": "TillTomorrowAppTests/AppModelTests.swift::startupRevalidatesSelectionsBeforeReadiness; TillTomorrowAppTests/AppModelTests.swift::duplicateBundleAmbiguityFailsOpen; TillTomorrowAppTests/ApplicationListFormatterTests.swift"
     },
     {
       "id": "hosted.preview-state",
       "layer": "hosted",
       "state": "available",
-      "source": "HomewardAppTests/AppModelTests.swift::previewShowAppRequiresRunningAttentionTarget"
+      "source": "TillTomorrowAppTests/AppModelTests.swift::previewShowAppRequiresRunningAttentionTarget"
     },
     {
       "id": "hosted.notifications",
       "layer": "hosted",
       "state": "available",
-      "source": "HomewardAppTests/AppModelNotificationTests.swift::AppModelNotificationTests"
+      "source": "TillTomorrowAppTests/AppModelNotificationTests.swift::AppModelNotificationTests"
     },
     {
       "id": "hosted.notes-lifecycle",
       "layer": "hosted",
       "state": "available",
-      "source": "HomewardAppTests/AppModelTests.swift::completedThoughtCanBeRestoredInSession; HomewardAppTests/AppModelTests.swift::notesRecoveryDoesNotChangeConfiguration"
+      "source": "TillTomorrowAppTests/AppModelTests.swift::completedThoughtCanBeRestoredInSession; TillTomorrowAppTests/AppModelTests.swift::notesRecoveryDoesNotChangeConfiguration"
     },
     {
       "id": "hosted.presentation-priority",
       "layer": "hosted",
       "state": "available",
-      "source": "HomewardAppTests/AppModelPresentationTests.swift::AppModelPresentationTests"
+      "source": "TillTomorrowAppTests/AppModelPresentationTests.swift::AppModelPresentationTests"
     },
     {
       "id": "hosted.login-readiness",
       "layer": "hosted",
       "state": "available",
-      "source": "HomewardAppTests/AppModelTests.swift::outsideApplicationsDisablesStartAtLogin; HomewardAppTests/AppModelTests.swift::refreshSystemStatusesConfirmsLoginApproval"
+      "source": "TillTomorrowAppTests/AppModelTests.swift::outsideApplicationsDisablesStartAtLogin; TillTomorrowAppTests/AppModelTests.swift::refreshSystemStatusesConfirmsLoginApproval"
     },
     {
       "id": "hosted.termination-policy",
       "layer": "hosted",
       "state": "available",
-      "source": "HomewardAppTests/AppModelTests.swift::terminationWaitForPendingSaveIsBounded"
+      "source": "TillTomorrowAppTests/AppModelTests.swift::terminationWaitForPendingSaveIsBounded"
     },
     {
       "id": "hosted.fixture-lifecycle",
       "layer": "hosted",
       "state": "available",
-      "source": "HomewardAppTests/PlatformIntegrationTests.swift::PlatformIntegrationTests"
+      "source": "TillTomorrowAppTests/PlatformIntegrationTests.swift::PlatformIntegrationTests"
     },
     {
       "id": "hosted.running-control-policy",
       "layer": "hosted",
       "state": "available",
-      "source": "HomewardAppTests/RunningApplicationControlPolicyTests.swift::RunningApplicationControlPolicyTests"
+      "source": "TillTomorrowAppTests/RunningApplicationControlPolicyTests.swift::RunningApplicationControlPolicyTests"
     },
     {
       "id": "ui.startup-recovery",
       "layer": "ui",
       "state": "available",
-      "source": "HomewardUITests/HomewardUITests.swift::testDelayedStartupExplainsSafetyAndRetries; HomewardUITests/HomewardUITests.swift::testConfigurationRecoverySupersedesScheduleState"
+      "source": "TillTomorrowUITests/TillTomorrowUITests.swift::testDelayedStartupExplainsSafetyAndRetries; TillTomorrowUITests/TillTomorrowUITests.swift::testConfigurationRecoverySupersedesScheduleState"
     },
     {
       "id": "ui.onboarding",
       "layer": "ui",
       "state": "available",
-      "source": "HomewardUITests/HomewardUITests.swift::testFirstLaunchShowsOnboarding; HomewardUITests/HomewardUITests.swift::testOnboardingScheduleSaveContinuesToWorkApps"
+      "source": "TillTomorrowUITests/TillTomorrowUITests.swift::testFirstLaunchShowsOnboarding; TillTomorrowUITests/TillTomorrowUITests.swift::testOnboardingScheduleSaveContinuesToWorkApps"
     },
     {
       "id": "ui.work-apps",
       "layer": "ui",
       "state": "available",
-      "source": "HomewardUITests/HomewardUITests.swift::testWorkAppsCatalogStartsBelowPickerControls; HomewardUITests/HomewardUITests.swift::testLongApplicationNameKeepsWorkAppsActionsReachable"
+      "source": "TillTomorrowUITests/TillTomorrowUITests.swift::testWorkAppsCatalogStartsBelowPickerControls; TillTomorrowUITests/TillTomorrowUITests.swift::testLongApplicationNameKeepsWorkAppsActionsReachable"
     },
     {
       "id": "ui.schedule",
       "layer": "ui",
       "state": "available",
-      "source": "HomewardUITests/HomewardUITests.swift::testScheduleSelectorsRemainReachableAtMinimumWidth; HomewardUITests/HomewardUITests.swift::testScheduleModeSwitchingAndResetSaveStates"
+      "source": "TillTomorrowUITests/TillTomorrowUITests.swift::testScheduleSelectorsRemainReachableAtMinimumWidth; TillTomorrowUITests/TillTomorrowUITests.swift::testScheduleModeSwitchingAndResetSaveStates"
     },
     {
       "id": "ui.login-readiness",
       "layer": "ui",
       "state": "available",
-      "source": "HomewardUITests/HomewardUITests.swift::testOutsideApplicationsShowsStartAtLoginGate; HomewardUITests/HomewardUITests.swift::testStepFourExplainsLoginApproval"
+      "source": "TillTomorrowUITests/TillTomorrowUITests.swift::testOutsideApplicationsShowsStartAtLoginGate; TillTomorrowUITests/TillTomorrowUITests.swift::testStepFourExplainsLoginApproval"
     },
     {
       "id": "journey.navigation",
       "layer": "journey",
       "state": "available",
-      "source": "HomewardJourneyUITests/HomewardJourneyUITests.swift::testCompletedSetupTraversesPrimaryDestinations"
+      "source": "TillTomorrowJourneyUITests/TillTomorrowJourneyUITests.swift::testCompletedSetupTraversesPrimaryDestinations"
     },
     {
       "id": "journey.preview-lifecycle",
       "layer": "journey",
       "state": "available",
-      "source": "HomewardJourneyUITests/HomewardJourneyUITests.swift::testOnboardingReviewOffersRunAndSkipPreview; HomewardAppTests/AppModelTests.swift::previewShowAppRequiresRunningAttentionTarget"
+      "source": "TillTomorrowJourneyUITests/TillTomorrowJourneyUITests.swift::testOnboardingReviewOffersRunAndSkipPreview; TillTomorrowAppTests/AppModelTests.swift::previewShowAppRequiresRunningAttentionTarget"
     },
     {
       "id": "journey.closing-flows",
       "layer": "journey",
       "state": "available",
-      "source": "HomewardJourneyUITests/HomewardJourneyUITests.swift::testEndWorkNowPresentsClosedGentleState; HomewardReleaseE2ETests/ReleaseLifecycleE2ETests.swift"
+      "source": "TillTomorrowJourneyUITests/TillTomorrowJourneyUITests.swift::testEndWorkNowPresentsClosedGentleState; TillTomorrowReleaseE2ETests/ReleaseLifecycleE2ETests.swift"
     },
     {
       "id": "journey.blocked-launch",
       "layer": "journey",
       "state": "available",
-      "source": "HomewardReleaseE2ETests/ReleaseLifecycleE2ETests.swift::testBlockedRelaunchUsesNewProcessSession"
+      "source": "TillTomorrowReleaseE2ETests/ReleaseLifecycleE2ETests.swift::testBlockedRelaunchUsesNewProcessSession"
     },
     {
       "id": "journey.saved-thoughts",
       "layer": "journey",
       "state": "available",
-      "source": "HomewardJourneyUITests/HomewardJourneyUITests.swift::testNotesRecoveryDoesNotPauseRuntime; HomewardAppTests/AppModelTests.swift::completedThoughtCanBeRestoredInSession"
+      "source": "TillTomorrowJourneyUITests/TillTomorrowJourneyUITests.swift::testEndWorkNowPresentsClosedGentleState; TillTomorrowJourneyUITests/TillTomorrowJourneyUITests.swift::testNotesRecoveryDoesNotPauseRuntime; TillTomorrowAppTests/AppModelTests.swift::completedThoughtCanBeRestoredInSession"
     },
     {
       "id": "journey.today-overrides",
       "layer": "journey",
       "state": "available",
-      "source": "HomewardJourneyUITests/HomewardJourneyUITests.swift::testReturnToWeeklyScheduleConfirmsImmediateClose"
+      "source": "TillTomorrowJourneyUITests/TillTomorrowJourneyUITests.swift::testReturnToWeeklyScheduleConfirmsImmediateClose"
     },
     {
       "id": "manual.reopen",
@@ -308,7 +314,7 @@
       "id": "releaseLifecycle.fixture-lifecycle",
       "layer": "releaseLifecycle",
       "state": "available",
-      "source": "HomewardReleaseE2ETests/ReleaseLifecycleE2ETests.swift::ReleaseLifecycleE2ETests"
+      "source": "TillTomorrowReleaseE2ETests/ReleaseLifecycleE2ETests.swift::ReleaseLifecycleE2ETests"
     },
     {
       "id": "releaseLifecycle.release-verification",
@@ -326,14 +332,17 @@
   "requirements": [
     {
       "id": "PRD-001",
-      "traceabilityStatus": "Implemented product boundary; visual Threshold redesign pending",
+      "traceabilityStatus": "Prelaunch identity and product boundary in source; manual visual and accessibility review pending",
       "releaseDisposition": "required",
       "evidence": [
         "journey.navigation",
+        "ui.onboarding",
+        "manual.accessibility",
+        "manual.visual-settings",
         "releaseLifecycle.release-verification"
       ],
       "gaps": [
-        "Visual Threshold redesign remains pending."
+        "Review the folded-page icon, new brand labels at compact widths, and saved-thought handoff in a signed-in macOS session before release."
       ]
     },
     {
@@ -463,7 +472,7 @@
     },
     {
       "id": "PRE-001",
-      "traceabilityStatus": "Implemented with separate Run Preview, Skip Preview, and Start Homeward actions",
+      "traceabilityStatus": "Implemented with separate Run Preview, Skip Preview, and Start Till Tomorrow actions",
       "releaseDisposition": "required",
       "evidence": [
         "journey.preview-lifecycle"
@@ -1072,7 +1081,8 @@
       "traceabilityStatus": "Implemented source",
       "releaseDisposition": "required",
       "evidence": [
-        "core.atomic-storage"
+        "core.atomic-storage",
+        "hosted.identity-migration"
       ],
       "gaps": []
     },
@@ -1123,7 +1133,7 @@
     },
     {
       "id": "REL-007",
-      "traceabilityStatus": "Implemented with version/build, download, release-note, support, privacy, manual update, removal, and data-deletion guidance; automatic updates and in-app uninstall remain deferred",
+      "traceabilityStatus": "Settings links to the release listing for future downloads and notes, plus support, privacy, and manual update/removal guidance; no automatic updates or in-app uninstall",
       "releaseDisposition": "required",
       "evidence": [
         "releaseLifecycle.public-package",

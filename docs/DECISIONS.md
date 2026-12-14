@@ -1,8 +1,10 @@
-# Homeward Decisions
+# Till Tomorrow Decisions
 
 ## Product
 
-- Working name: Homeward.
+- Public product name: **Till Tomorrow** (prelaunch; legal clearance pending).
+  The descriptor is “A workday shutdown app for Mac” and the promise is “Keep
+  the thought. Close the workday.” See [Brand and launch](BRAND.md).
 - Platform: macOS 15+ on Apple Silicon.
 - Process architecture: one menu-bar application process; no helper/XPC
   service in the MVP.
@@ -37,13 +39,50 @@
 
 ## Data and privacy
 
-- Bundle identifier: `com.firaskafri.homeward`.
+- The macOS product and executable are `Till Tomorrow`; its bundle ID is
+  `com.firaskafri.tilltomorrow`. The Xcode project, main target, module and
+  scheme are `TillTomorrow`, and the Swift package is `TillTomorrowCore`.
+- Automation variables use the `TILL_TOMORROW_` prefix. Test fixtures, result
+  bundles and release evidence name the new targets. Old verification markers
+  are not valid release evidence for this identity.
 - Configuration and notes use versioned Codable files in Application Support.
 - `UserDefaults` is reserved for presentation preferences.
 - Notes are plain text and limited to 500 characters. Mark Done offers Restore
   until the review is dismissed or completion is explicitly confirmed.
 - A permanent notes archive is deferred.
 - No app-managed diagnostic log; minimal redacted unified logging only.
+
+## Development install migration
+
+Before updating from `com.firaskafri.homeward` (including builds already
+displayed as *Till Tomorrow*), turn off Start at Login in the old app, then
+quit it. Replace the old app bundle rather than keeping both copies running.
+**Do not delete its Application Support folder.** The checkout and the real
+GitHub repository may still have the working name; neither is the bundle ID.
+On a normal launch the new app checks for the old bundle identity before it
+imports preferences or opens its store. If the old app is already running,
+the new one explains the conflict and does not start. If the old app opens
+later, the **new** app quits; it does not terminate the old app for you.
+
+The new build uses `~/Library/Application Support/TillTomorrow`. When that
+destination does not exist, it imports the old `Homeward` folder's schedule,
+selected apps, notes, and their previous-version files. It does not merge two
+stores or erase the original. An existing destination wins. Keep the original
+as a rollback copy until you have verified the import. Changes from then on
+are independent; deleting new notes does not delete the old backup. If you
+want to remove **all** old data after verification, remove that original
+folder separately. An interrupted import may leave a private
+`.TillTomorrow-import-…` staging folder in Application Support; the app never
+uses it as live data. Storage test overrides never import real user files.
+
+The app copies only two presentation preferences when they are missing from
+the new defaults domain: the onboarding step and whether the menu bar shows
+the next transition time. Existing choices in the new domain take precedence.
+
+macOS owns notification permissions and login-item registrations per app
+identity. They are **not** migrated. Check the new app's settings and grant
+only the permissions you still want. Do not assume removing an app bundle
+revokes its old system registration.
 
 ## Delivery
 

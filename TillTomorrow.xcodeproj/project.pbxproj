@@ -1,0 +1,1380 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01091DD35115378C7F5C0383 /* ScheduleEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CDC6FC82E7806F2DEA171E7 /* ScheduleEditorView.swift */; };
+		01379C5F28D1972ECC888D34 /* PreferenceKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 824895728B3EEAD8C3DE8EB8 /* PreferenceKeys.swift */; };
+		03A86C79D28AFE9C36029517 /* RunningApplicationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBCB5B28FAB8BADF20476A6A /* RunningApplicationController.swift */; };
+		056B17767FD965FCBC581E87 /* TillTomorrowCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25DF622D31D3C379D0257A6 /* TillTomorrowCommands.swift */; };
+		059F0000D20D3438E77C7A78 /* ScheduleEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CDC6FC82E7806F2DEA171E7 /* ScheduleEditorView.swift */; };
+		0D687F8DE70C5E0E8249858D /* TillTomorrowComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30DF8DD5D21A13261272F171 /* TillTomorrowComponents.swift */; };
+		10A6865802B13969D4D8FA09 /* TodayChangePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A99C4D01EAB539EDD9155DB6 /* TodayChangePanel.swift */; };
+		142765AD348EFFB9FC49F6AD /* BlockedLaunchPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C409DEEC0093B9C83F4B62C6 /* BlockedLaunchPanel.swift */; };
+		14831840B47E05D7FBDEEF1F /* TillTomorrowPanelFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D3CB0DA556A5A966F92AE6E /* TillTomorrowPanelFactory.swift */; };
+		14A1FF94E5E2F881E45D490B /* ClosingPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC4574CE98C918782A867E62 /* ClosingPanel.swift */; };
+		15ADF89DEEB999C07113F152 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BA00DB536DA6487D709F0C6C /* Assets.xcassets */; };
+		1A2988FBFCE8D645A49B744E /* TillTomorrowCore in Frameworks */ = {isa = PBXBuildFile; productRef = 95624519940E8C97514ECD91 /* TillTomorrowCore */; };
+		1C8BE372F7C046C96A64A459 /* AppModelPresentationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56B9F1349F69866C28D34ABF /* AppModelPresentationTests.swift */; };
+		1CD72F13722DF2F901906961 /* TillTomorrowFixtureApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 768A01390FBF408368E4DB79 /* TillTomorrowFixtureApp.swift */; };
+		222FB32A52DCF122AEB474E0 /* BlockedLaunchPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C409DEEC0093B9C83F4B62C6 /* BlockedLaunchPanel.swift */; };
+		2AB50505B7A8A79FFAD9F499 /* PreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60372304852E93B15B559DD3 /* PreviewView.swift */; };
+		2BC1D39C289AE039F8C71A4D /* AsyncMutationGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2891863AC5D8C0CF7257D8D /* AsyncMutationGate.swift */; };
+		2EE80DA63DCEF0CD091DF928 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0226B4F31EFE4F4742183FFE /* RootView.swift */; };
+		3017D2FDAE6FB9508CE391D2 /* TillTomorrowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A8EF7FEACCB3608B70B3A43 /* TillTomorrowApp.swift */; };
+		325DAB6BBFCA82F7215EC85C /* TillTomorrowCore in Frameworks */ = {isa = PBXBuildFile; productRef = 2A0F5AF6F35A6BA1E1C10A7E /* TillTomorrowCore */; };
+		32F0526558A1D5CF3EA3C60D /* AppModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6E58AEFA99FCA44B1A30998 /* AppModelTests.swift */; };
+		330841EF7F3CB1BAB1A51A2D /* TodayChangePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A99C4D01EAB539EDD9155DB6 /* TodayChangePanel.swift */; };
+		3AB6C2CD0D822986927E319D /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83FC4CB3F6E7ABCF5BC2DE68 /* OnboardingView.swift */; };
+		3FEEF5F71802F1BECA321BC9 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 86586DD2AC088234AE1EC615 /* Localizable.xcstrings */; };
+		4206BF3B149F265FAA466B05 /* TillTomorrowVisualStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4760722043A4FE6418FED62E /* TillTomorrowVisualStyle.swift */; };
+		435F324A9C6F990E7FBA87ED /* TillTomorrowCore in Frameworks */ = {isa = PBXBuildFile; productRef = DF1A49DEFC45E9CDA267AC38 /* TillTomorrowCore */; };
+		438711FC303A6EF3FEF68CCC /* BuiltApplicationLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BEAB2BA5A4BCC32548FFFC5 /* BuiltApplicationLocator.swift */; };
+		439E0121A6B29C341805A6FC /* TillTomorrowRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = C290C5BD5752771650BE879F /* TillTomorrowRepository.swift */; };
+		444A6AD195917136EAF37141 /* PreferenceKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 824895728B3EEAD8C3DE8EB8 /* PreferenceKeys.swift */; };
+		4574021374230C6095DCF7FA /* AppModelNotificationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A097EEDC659338878894208 /* AppModelNotificationTests.swift */; };
+		4EF5D5D92317741EC92197BB /* TillTomorrowVisualStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4760722043A4FE6418FED62E /* TillTomorrowVisualStyle.swift */; };
+		4F3566C91024CBB39B5A15DE /* AppPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74DE485B0CD27A0C4F547616 /* AppPickerView.swift */; };
+		4FDF6832DF6AE5353CD19317 /* ElapsedClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DDE9717C75A540012EDE2F3 /* ElapsedClock.swift */; };
+		51FF289AC083AFA7F219252D /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BCDE6FD2FEAC3FE13F0350E /* TodayView.swift */; };
+		5292E6A49D09BEED40F778B2 /* TillTomorrowNotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A361CED79927EAF6078AD12 /* TillTomorrowNotificationService.swift */; };
+		537447A1C6F96E54E821DFE9 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BCDE6FD2FEAC3FE13F0350E /* TodayView.swift */; };
+		56B37D04E53DC93BA1853EC9 /* AppPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74DE485B0CD27A0C4F547616 /* AppPickerView.swift */; };
+		5D306CF6F82F6C4076C3E7C5 /* PreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60372304852E93B15B559DD3 /* PreviewView.swift */; };
+		60703F954DD597C58BF27CD6 /* RunningApplicationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBCB5B28FAB8BADF20476A6A /* RunningApplicationController.swift */; };
+		65FB22112B5F438571096B52 /* TillTomorrowUITestScenario.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B23877C9952A0D5098EB6EF /* TillTomorrowUITestScenario.swift */; };
+		680FFD5708C5F71268A2555D /* ScheduleEditorPresentationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F519F09A05C92709B75CB77 /* ScheduleEditorPresentationTests.swift */; };
+		6A685822D1C65F010AA9A508 /* configuration-available.json in Resources */ = {isa = PBXBuildFile; fileRef = EEC5C7194150AB836489D722 /* configuration-available.json */; };
+		6A730CEC89BC3E29900DF08A /* TillTomorrowCore in Frameworks */ = {isa = PBXBuildFile; productRef = 6391E4A53129A3E7D4AC6C23 /* TillTomorrowCore */; };
+		7021D06FDC2AFACBB54D881A /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2ABC594D793F9CBCD5BE014 /* AppModel.swift */; };
+		760050DB2BF35812F6EDDAF1 /* ManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73C3539C96E7E1EA78E23D7D /* ManagementView.swift */; };
+		7C2B076981397E150BBBDBEB /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2ABC594D793F9CBCD5BE014 /* AppModel.swift */; };
+		7D8052E9569B6B233C59744B /* TillTomorrowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64A208D803CE9AA090DF918F /* TillTomorrowUITests.swift */; };
+		80929EFB46A137F673E15CB8 /* TillTomorrowRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = C290C5BD5752771650BE879F /* TillTomorrowRepository.swift */; };
+		82FF67D61020D073CED8022B /* ClosingSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 359381B23FDCD1C53FD642E1 /* ClosingSettingsView.swift */; };
+		84CACB173A3402AA10F80DAF /* PresentationCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD1607B33A0241C97B4147C6 /* PresentationCoordinator.swift */; };
+		876F6C35C436021DBFEB3FE1 /* TillTomorrowLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 049D84AC345A91C938E09383 /* TillTomorrowLog.swift */; };
+		8B7F79F54AFDFFE6645FF31F /* ClosingSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 359381B23FDCD1C53FD642E1 /* ClosingSettingsView.swift */; };
+		8EB54E32802BFC3F6F9821CC /* ApplicationCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5105B4404CFC73A8E3F1A2C9 /* ApplicationCatalog.swift */; };
+		8FBBF45450061DC9E54395A9 /* BuiltApplicationLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BEAB2BA5A4BCC32548FFFC5 /* BuiltApplicationLocator.swift */; };
+		8FEBAB765847D7F4FA7E5832 /* TillTomorrowJourneyUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF4DCD3A740F0E14E9738C1F /* TillTomorrowJourneyUITests.swift */; };
+		93C30F16C5101065074394F8 /* ReleaseE2ETestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87D11A67D39728F230166D0A /* ReleaseE2ETestSupport.swift */; };
+		9735B861DE799C96AA0ED702 /* ApplicationCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5105B4404CFC73A8E3F1A2C9 /* ApplicationCatalog.swift */; };
+		97F0DB503C6ED67C97354B22 /* PresentationFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B2CBA6874AABD8CB7174D50 /* PresentationFormatting.swift */; };
+		9903CC0A7BCB3856D0CEFCCF /* CustomCutoffPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E455CFB18CAEF748295AD93 /* CustomCutoffPanel.swift */; };
+		99D300C41AB4371B1175E753 /* NotesViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAE0802CCC9E65CCC3757490 /* NotesViews.swift */; };
+		A1D1BABEEDC050A29DEE72CA /* ApplicationListFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 448FFE116BBB4BD01EEADB47 /* ApplicationListFormatter.swift */; };
+		A2EACE00764F7ED32B20DDBE /* PlatformIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11575EC8DDCAD93DCCD03474 /* PlatformIntegrationTests.swift */; };
+		A3059D7649EA45EAEA687021 /* RunningApplicationControlPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FA29370CDC2295158813760 /* RunningApplicationControlPolicy.swift */; };
+		A48C858952D41435F2B73B5E /* ClosingPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC4574CE98C918782A867E62 /* ClosingPanel.swift */; };
+		A5EDB0CEDEEB0B3E15E139CD /* TillTomorrowCore in Frameworks */ = {isa = PBXBuildFile; productRef = B1FD73568FE350A18BD94AC1 /* TillTomorrowCore */; };
+		A656234DAC2F04BF5E28C1A6 /* TillTomorrowLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 049D84AC345A91C938E09383 /* TillTomorrowLog.swift */; };
+		A72818316E6A3B95D8BED651 /* GeneralSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DF960757E2ACAC6ACC3FE4C /* GeneralSettingsView.swift */; };
+		AAD001D8A39DB2CD54D2B11F /* ApplicationListFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 448FFE116BBB4BD01EEADB47 /* ApplicationListFormatter.swift */; };
+		B02CB1D3432A133377A0F0AC /* MenuBarViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43DD2BFA3B528E7EAF99C945 /* MenuBarViews.swift */; };
+		B0C2E0940177E059C4082D19 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BA00DB536DA6487D709F0C6C /* Assets.xcassets */; };
+		B18271C1E16EC19F5E4D20BC /* RunningApplicationControlPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FA29370CDC2295158813760 /* RunningApplicationControlPolicy.swift */; };
+		B61B3E87ACBFCA10384B0AE4 /* GeneralSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DF960757E2ACAC6ACC3FE4C /* GeneralSettingsView.swift */; };
+		B65ED6DAE322648628D1DF02 /* ReleaseLifecycleE2ETests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F3F8C61D3687BE28D445C79 /* ReleaseLifecycleE2ETests.swift */; };
+		B67BADEB9648206F5D3FA2B7 /* TillTomorrowApplicationDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8D1D05909560FB01BFC5108 /* TillTomorrowApplicationDelegate.swift */; };
+		B6F62C9D43CD2E707B96D266 /* MenuBarViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43DD2BFA3B528E7EAF99C945 /* MenuBarViews.swift */; };
+		B6F96B7C3AC2B1276C29834A /* AppModelTestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 138F1B9BFB332D2D931D7BF1 /* AppModelTestSupport.swift */; };
+		BF04320F679899075BC0EDCF /* ElapsedClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DDE9717C75A540012EDE2F3 /* ElapsedClock.swift */; };
+		C375C5406AFDEA38834CE660 /* TillTomorrowCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25DF622D31D3C379D0257A6 /* TillTomorrowCommands.swift */; };
+		C44B9ECECA641B836249AFA0 /* PresentationFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B2CBA6874AABD8CB7174D50 /* PresentationFormatting.swift */; };
+		C587E1F6200F208B3B216409 /* TillTomorrowRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DBA86D9E9F4E2162837566B /* TillTomorrowRepositoryTests.swift */; };
+		C5D16BAEEA36957A5C3FD780 /* NotesViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAE0802CCC9E65CCC3757490 /* NotesViews.swift */; };
+		C790744341530AF2E8368E96 /* RunningApplicationControlPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A533A6673992FA92CC5C28ED /* RunningApplicationControlPolicyTests.swift */; };
+		CE2115F43EED1405A065563D /* BuiltApplicationLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BEAB2BA5A4BCC32548FFFC5 /* BuiltApplicationLocator.swift */; };
+		CF3E6994D88F4911ACF994C2 /* PresentationCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD1607B33A0241C97B4147C6 /* PresentationCoordinator.swift */; };
+		D1734BBF7E74D92A312DF302 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 86586DD2AC088234AE1EC615 /* Localizable.xcstrings */; };
+		D1A091EFB85CA9A042B5E5A0 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83FC4CB3F6E7ABCF5BC2DE68 /* OnboardingView.swift */; };
+		D2EF7494D314ED39E93BA95B /* TillTomorrowComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30DF8DD5D21A13261272F171 /* TillTomorrowComponents.swift */; };
+		D7AD6C729127873F482864B1 /* corrupt.json in Resources */ = {isa = PBXBuildFile; fileRef = 8FF19F3EF1291B9A2D89D939 /* corrupt.json */; };
+		D7FAC65713271D00F94F0426 /* WorkspaceMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFD5D7490D082305E40FCA77 /* WorkspaceMonitor.swift */; };
+		D94E05B27826EF7DE3EF65E0 /* InlineErrorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0001FB6EC65B0B44AF1C06B /* InlineErrorView.swift */; };
+		D976F58F0443CAC32AFE7D6A /* WorkspaceMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFD5D7490D082305E40FCA77 /* WorkspaceMonitor.swift */; };
+		DB142BB762461B425D959E5F /* TillTomorrowPanelFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D3CB0DA556A5A966F92AE6E /* TillTomorrowPanelFactory.swift */; };
+		DC3FE0847E4AAF254A14E4A2 /* TillTomorrowUITestScenario.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B23877C9952A0D5098EB6EF /* TillTomorrowUITestScenario.swift */; };
+		DF9877AA893FF4F616FB24D3 /* AsyncMutationGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2891863AC5D8C0CF7257D8D /* AsyncMutationGate.swift */; };
+		E498A6DA620FAC4FD47EB5EB /* ApplicationListFormatterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD69F4EB8A782A023BBA903F /* ApplicationListFormatterTests.swift */; };
+		E5151D1DA3C40A7B76BC9ABF /* CustomCutoffPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E455CFB18CAEF748295AD93 /* CustomCutoffPanel.swift */; };
+		E761BFD8D81BE97A6FA7ED13 /* TillTomorrowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A8EF7FEACCB3608B70B3A43 /* TillTomorrowApp.swift */; };
+		E848B758DDAF95B7CB7CAD33 /* InlineErrorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0001FB6EC65B0B44AF1C06B /* InlineErrorView.swift */; };
+		EA692E2AC12818DCEB65DF50 /* TillTomorrowNotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A361CED79927EAF6078AD12 /* TillTomorrowNotificationService.swift */; };
+		EC144B666331D6B5BD042098 /* ManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73C3539C96E7E1EA78E23D7D /* ManagementView.swift */; };
+		F4079819FDEC1CCC3BB2ABA5 /* LoginItemService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E369C913921C11EF841E0ACE /* LoginItemService.swift */; };
+		F509CED3B504C5A75F9CE065 /* configuration.json in Resources */ = {isa = PBXBuildFile; fileRef = 283EF0B8AF6AFDE80623E637 /* configuration.json */; };
+		F64234956DFBFC3A6760B0B5 /* TillTomorrowApplicationDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8D1D05909560FB01BFC5108 /* TillTomorrowApplicationDelegate.swift */; };
+		F70CC48581B49EC71D111025 /* LoginItemService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E369C913921C11EF841E0ACE /* LoginItemService.swift */; };
+		FDDEC7307ED163D57F400D2A /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0226B4F31EFE4F4742183FFE /* RootView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		148D0B136395CE1B1EF89E1D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B0DA823F35A94E6E7DA370A7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 78C759C574E972BD8D459756;
+			remoteInfo = TillTomorrow;
+		};
+		55AEE0BB802C550E537B4D07 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B0DA823F35A94E6E7DA370A7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5BDBF54A6F63488D5E8281EC;
+			remoteInfo = TillTomorrowFixture;
+		};
+		5D42EB5E17C8C848941CAD2B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B0DA823F35A94E6E7DA370A7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 78C759C574E972BD8D459756;
+			remoteInfo = TillTomorrow;
+		};
+		8F8DAA1C0B9D2542FB13F217 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B0DA823F35A94E6E7DA370A7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5BDBF54A6F63488D5E8281EC;
+			remoteInfo = TillTomorrowFixture;
+		};
+		A1249F924A9DDBE9B70C6CF6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B0DA823F35A94E6E7DA370A7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5543A0D555EB5E826F85030D;
+			remoteInfo = TillTomorrowTestShell;
+		};
+		C83723C518D20780BFE3809E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B0DA823F35A94E6E7DA370A7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 78C759C574E972BD8D459756;
+			remoteInfo = TillTomorrow;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0226B4F31EFE4F4742183FFE /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		049D84AC345A91C938E09383 /* TillTomorrowLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TillTomorrowLog.swift; sourceTree = "<group>"; };
+		11575EC8DDCAD93DCCD03474 /* PlatformIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformIntegrationTests.swift; sourceTree = "<group>"; };
+		138F1B9BFB332D2D931D7BF1 /* AppModelTestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModelTestSupport.swift; sourceTree = "<group>"; };
+		1DF960757E2ACAC6ACC3FE4C /* GeneralSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralSettingsView.swift; sourceTree = "<group>"; };
+		283EF0B8AF6AFDE80623E637 /* configuration.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = configuration.json; sourceTree = "<group>"; };
+		2A361CED79927EAF6078AD12 /* TillTomorrowNotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TillTomorrowNotificationService.swift; sourceTree = "<group>"; };
+		2A60CAB3F48C52BB7A7DDEA4 /* TillTomorrowReleaseE2ETests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TillTomorrowReleaseE2ETests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2B23877C9952A0D5098EB6EF /* TillTomorrowUITestScenario.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TillTomorrowUITestScenario.swift; sourceTree = "<group>"; };
+		2E455CFB18CAEF748295AD93 /* CustomCutoffPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomCutoffPanel.swift; sourceTree = "<group>"; };
+		30DF8DD5D21A13261272F171 /* TillTomorrowComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TillTomorrowComponents.swift; sourceTree = "<group>"; };
+		359381B23FDCD1C53FD642E1 /* ClosingSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClosingSettingsView.swift; sourceTree = "<group>"; };
+		3DDE9717C75A540012EDE2F3 /* ElapsedClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElapsedClock.swift; sourceTree = "<group>"; };
+		43DD2BFA3B528E7EAF99C945 /* MenuBarViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarViews.swift; sourceTree = "<group>"; };
+		448FFE116BBB4BD01EEADB47 /* ApplicationListFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationListFormatter.swift; sourceTree = "<group>"; };
+		4760722043A4FE6418FED62E /* TillTomorrowVisualStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TillTomorrowVisualStyle.swift; sourceTree = "<group>"; };
+		4BCDE6FD2FEAC3FE13F0350E /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		4CDC6FC82E7806F2DEA171E7 /* ScheduleEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleEditorView.swift; sourceTree = "<group>"; };
+		4F3F8C61D3687BE28D445C79 /* ReleaseLifecycleE2ETests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReleaseLifecycleE2ETests.swift; sourceTree = "<group>"; };
+		4FA29370CDC2295158813760 /* RunningApplicationControlPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunningApplicationControlPolicy.swift; sourceTree = "<group>"; };
+		5105B4404CFC73A8E3F1A2C9 /* ApplicationCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationCatalog.swift; sourceTree = "<group>"; };
+		56B9F1349F69866C28D34ABF /* AppModelPresentationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModelPresentationTests.swift; sourceTree = "<group>"; };
+		5B2CBA6874AABD8CB7174D50 /* PresentationFormatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresentationFormatting.swift; sourceTree = "<group>"; };
+		60372304852E93B15B559DD3 /* PreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewView.swift; sourceTree = "<group>"; };
+		64A208D803CE9AA090DF918F /* TillTomorrowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TillTomorrowUITests.swift; sourceTree = "<group>"; };
+		68B46F7F779673A1355BD669 /* Till Tomorrow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Till Tomorrow.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		6F519F09A05C92709B75CB77 /* ScheduleEditorPresentationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleEditorPresentationTests.swift; sourceTree = "<group>"; };
+		73C3539C96E7E1EA78E23D7D /* ManagementView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagementView.swift; sourceTree = "<group>"; };
+		74DE485B0CD27A0C4F547616 /* AppPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPickerView.swift; sourceTree = "<group>"; };
+		768A01390FBF408368E4DB79 /* TillTomorrowFixtureApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TillTomorrowFixtureApp.swift; sourceTree = "<group>"; };
+		7BEAB2BA5A4BCC32548FFFC5 /* BuiltApplicationLocator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuiltApplicationLocator.swift; sourceTree = "<group>"; };
+		7DBA86D9E9F4E2162837566B /* TillTomorrowRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TillTomorrowRepositoryTests.swift; sourceTree = "<group>"; };
+		824895728B3EEAD8C3DE8EB8 /* PreferenceKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferenceKeys.swift; sourceTree = "<group>"; };
+		83FC4CB3F6E7ABCF5BC2DE68 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		86586DD2AC088234AE1EC615 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		87D11A67D39728F230166D0A /* ReleaseE2ETestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReleaseE2ETestSupport.swift; sourceTree = "<group>"; };
+		8A097EEDC659338878894208 /* AppModelNotificationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModelNotificationTests.swift; sourceTree = "<group>"; };
+		8A9E8A416EDA3E88FC7B4714 /* TillTomorrowFixture.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TillTomorrowFixture.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8FF19F3EF1291B9A2D89D939 /* corrupt.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = corrupt.json; sourceTree = "<group>"; };
+		913F3F465F41E757E62B4824 /* TillTomorrowTestShell.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TillTomorrowTestShell.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9A8EF7FEACCB3608B70B3A43 /* TillTomorrowApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TillTomorrowApp.swift; sourceTree = "<group>"; };
+		9B5B8B1BB9CA3CCA82820DDC /* TillTomorrowCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = TillTomorrowCore; path = TillTomorrowCore; sourceTree = SOURCE_ROOT; };
+		9D3CB0DA556A5A966F92AE6E /* TillTomorrowPanelFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TillTomorrowPanelFactory.swift; sourceTree = "<group>"; };
+		A36B06C854FDF4FE08659E32 /* TillTomorrowUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TillTomorrowUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A533A6673992FA92CC5C28ED /* RunningApplicationControlPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunningApplicationControlPolicyTests.swift; sourceTree = "<group>"; };
+		A99C4D01EAB539EDD9155DB6 /* TodayChangePanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayChangePanel.swift; sourceTree = "<group>"; };
+		AD69F4EB8A782A023BBA903F /* ApplicationListFormatterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationListFormatterTests.swift; sourceTree = "<group>"; };
+		AF4DCD3A740F0E14E9738C1F /* TillTomorrowJourneyUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TillTomorrowJourneyUITests.swift; sourceTree = "<group>"; };
+		AFD5D7490D082305E40FCA77 /* WorkspaceMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceMonitor.swift; sourceTree = "<group>"; };
+		B2891863AC5D8C0CF7257D8D /* AsyncMutationGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AsyncMutationGate.swift; sourceTree = "<group>"; };
+		B2ABC594D793F9CBCD5BE014 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		B8D1D05909560FB01BFC5108 /* TillTomorrowApplicationDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TillTomorrowApplicationDelegate.swift; sourceTree = "<group>"; };
+		BA00DB536DA6487D709F0C6C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C290C5BD5752771650BE879F /* TillTomorrowRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TillTomorrowRepository.swift; sourceTree = "<group>"; };
+		C409DEEC0093B9C83F4B62C6 /* BlockedLaunchPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockedLaunchPanel.swift; sourceTree = "<group>"; };
+		C6E58AEFA99FCA44B1A30998 /* AppModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModelTests.swift; sourceTree = "<group>"; };
+		CD1607B33A0241C97B4147C6 /* PresentationCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresentationCoordinator.swift; sourceTree = "<group>"; };
+		D6452F65B00879B83BCFC00D /* TillTomorrowJourneyUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TillTomorrowJourneyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E369C913921C11EF841E0ACE /* LoginItemService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItemService.swift; sourceTree = "<group>"; };
+		EAE0802CCC9E65CCC3757490 /* NotesViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesViews.swift; sourceTree = "<group>"; };
+		EC4574CE98C918782A867E62 /* ClosingPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClosingPanel.swift; sourceTree = "<group>"; };
+		EEC5C7194150AB836489D722 /* configuration-available.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "configuration-available.json"; sourceTree = "<group>"; };
+		F0001FB6EC65B0B44AF1C06B /* InlineErrorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InlineErrorView.swift; sourceTree = "<group>"; };
+		F25DF622D31D3C379D0257A6 /* TillTomorrowCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TillTomorrowCommands.swift; sourceTree = "<group>"; };
+		F4BA4C16BA2AB894C06A9AFB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		F4BD754025ECE2FBCA141FEB /* TillTomorrowAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TillTomorrowAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FBCB5B28FAB8BADF20476A6A /* RunningApplicationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunningApplicationController.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		11669F666F3F06E47FB80460 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A5EDB0CEDEEB0B3E15E139CD /* TillTomorrowCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		650D6C8F081B115DA90E208C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				435F324A9C6F990E7FBA87ED /* TillTomorrowCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7EA3B18E9CA19CEB3E88D581 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				325DAB6BBFCA82F7215EC85C /* TillTomorrowCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		972E2F1966347CF81BBB0547 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6A730CEC89BC3E29900DF08A /* TillTomorrowCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BEBF373E5AC04FF4A4752FFF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A2988FBFCE8D645A49B744E /* TillTomorrowCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0315DF7AE4EA96AA09304895 /* TestFixtures */ = {
+			isa = PBXGroup;
+			children = (
+				2284B1D3A34DD6DED3DC49F4 /* TillTomorrowCompletedSetup */,
+				158F0AF39698ED6E56DE48A5 /* TillTomorrowFixture */,
+			);
+			path = TestFixtures;
+			sourceTree = "<group>";
+		};
+		123D16AB8269C97CC6F20343 = {
+			isa = PBXGroup;
+			children = (
+				DD808820BDDDF9119FE98C50 /* Packages */,
+				0315DF7AE4EA96AA09304895 /* TestFixtures */,
+				FEA2A02E57AEE04A18F1A90D /* TestSupport */,
+				1DB401F608B47824DB729814 /* TillTomorrowApp */,
+				D6A44E450C5DE4D448AD1687 /* TillTomorrowAppTests */,
+				8E3BF17D41E6A1B3C1EE6222 /* TillTomorrowJourneyUITests */,
+				608D38BD6F34B9560386B39D /* TillTomorrowReleaseE2ETests */,
+				CAA45A7A6AA03A3A635AF22D /* TillTomorrowUITests */,
+				7AC8EAB2D6083677EA6C7508 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		158F0AF39698ED6E56DE48A5 /* TillTomorrowFixture */ = {
+			isa = PBXGroup;
+			children = (
+				768A01390FBF408368E4DB79 /* TillTomorrowFixtureApp.swift */,
+			);
+			path = TillTomorrowFixture;
+			sourceTree = "<group>";
+		};
+		1DB401F608B47824DB729814 /* TillTomorrowApp */ = {
+			isa = PBXGroup;
+			children = (
+				448FFE116BBB4BD01EEADB47 /* ApplicationListFormatter.swift */,
+				B2ABC594D793F9CBCD5BE014 /* AppModel.swift */,
+				BA00DB536DA6487D709F0C6C /* Assets.xcassets */,
+				B2891863AC5D8C0CF7257D8D /* AsyncMutationGate.swift */,
+				F4BA4C16BA2AB894C06A9AFB /* Info.plist */,
+				86586DD2AC088234AE1EC615 /* Localizable.xcstrings */,
+				43DD2BFA3B528E7EAF99C945 /* MenuBarViews.swift */,
+				824895728B3EEAD8C3DE8EB8 /* PreferenceKeys.swift */,
+				CD1607B33A0241C97B4147C6 /* PresentationCoordinator.swift */,
+				9A8EF7FEACCB3608B70B3A43 /* TillTomorrowApp.swift */,
+				B8D1D05909560FB01BFC5108 /* TillTomorrowApplicationDelegate.swift */,
+				F25DF622D31D3C379D0257A6 /* TillTomorrowCommands.swift */,
+				31DF46D645A7BAB8B2B55B09 /* Platform */,
+				A432C3A5706E0144EC18A3AF /* UI */,
+			);
+			path = TillTomorrowApp;
+			sourceTree = "<group>";
+		};
+		2284B1D3A34DD6DED3DC49F4 /* TillTomorrowCompletedSetup */ = {
+			isa = PBXGroup;
+			children = (
+				EEC5C7194150AB836489D722 /* configuration-available.json */,
+				283EF0B8AF6AFDE80623E637 /* configuration.json */,
+				8FF19F3EF1291B9A2D89D939 /* corrupt.json */,
+			);
+			path = TillTomorrowCompletedSetup;
+			sourceTree = "<group>";
+		};
+		31DF46D645A7BAB8B2B55B09 /* Platform */ = {
+			isa = PBXGroup;
+			children = (
+				5105B4404CFC73A8E3F1A2C9 /* ApplicationCatalog.swift */,
+				3DDE9717C75A540012EDE2F3 /* ElapsedClock.swift */,
+				E369C913921C11EF841E0ACE /* LoginItemService.swift */,
+				FBCB5B28FAB8BADF20476A6A /* RunningApplicationController.swift */,
+				4FA29370CDC2295158813760 /* RunningApplicationControlPolicy.swift */,
+				049D84AC345A91C938E09383 /* TillTomorrowLog.swift */,
+				2A361CED79927EAF6078AD12 /* TillTomorrowNotificationService.swift */,
+				C290C5BD5752771650BE879F /* TillTomorrowRepository.swift */,
+				2B23877C9952A0D5098EB6EF /* TillTomorrowUITestScenario.swift */,
+				AFD5D7490D082305E40FCA77 /* WorkspaceMonitor.swift */,
+			);
+			path = Platform;
+			sourceTree = "<group>";
+		};
+		608D38BD6F34B9560386B39D /* TillTomorrowReleaseE2ETests */ = {
+			isa = PBXGroup;
+			children = (
+				87D11A67D39728F230166D0A /* ReleaseE2ETestSupport.swift */,
+				4F3F8C61D3687BE28D445C79 /* ReleaseLifecycleE2ETests.swift */,
+			);
+			path = TillTomorrowReleaseE2ETests;
+			sourceTree = "<group>";
+		};
+		7AC8EAB2D6083677EA6C7508 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				68B46F7F779673A1355BD669 /* Till Tomorrow.app */,
+				F4BD754025ECE2FBCA141FEB /* TillTomorrowAppTests.xctest */,
+				8A9E8A416EDA3E88FC7B4714 /* TillTomorrowFixture.app */,
+				D6452F65B00879B83BCFC00D /* TillTomorrowJourneyUITests.xctest */,
+				2A60CAB3F48C52BB7A7DDEA4 /* TillTomorrowReleaseE2ETests.xctest */,
+				913F3F465F41E757E62B4824 /* TillTomorrowTestShell.app */,
+				A36B06C854FDF4FE08659E32 /* TillTomorrowUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8E3BF17D41E6A1B3C1EE6222 /* TillTomorrowJourneyUITests */ = {
+			isa = PBXGroup;
+			children = (
+				AF4DCD3A740F0E14E9738C1F /* TillTomorrowJourneyUITests.swift */,
+			);
+			path = TillTomorrowJourneyUITests;
+			sourceTree = "<group>";
+		};
+		A1E6C2C488D62A857EEF86AA /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				4760722043A4FE6418FED62E /* TillTomorrowVisualStyle.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		A432C3A5706E0144EC18A3AF /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				74DE485B0CD27A0C4F547616 /* AppPickerView.swift */,
+				C409DEEC0093B9C83F4B62C6 /* BlockedLaunchPanel.swift */,
+				EC4574CE98C918782A867E62 /* ClosingPanel.swift */,
+				359381B23FDCD1C53FD642E1 /* ClosingSettingsView.swift */,
+				2E455CFB18CAEF748295AD93 /* CustomCutoffPanel.swift */,
+				1DF960757E2ACAC6ACC3FE4C /* GeneralSettingsView.swift */,
+				F0001FB6EC65B0B44AF1C06B /* InlineErrorView.swift */,
+				73C3539C96E7E1EA78E23D7D /* ManagementView.swift */,
+				EAE0802CCC9E65CCC3757490 /* NotesViews.swift */,
+				83FC4CB3F6E7ABCF5BC2DE68 /* OnboardingView.swift */,
+				5B2CBA6874AABD8CB7174D50 /* PresentationFormatting.swift */,
+				60372304852E93B15B559DD3 /* PreviewView.swift */,
+				0226B4F31EFE4F4742183FFE /* RootView.swift */,
+				4CDC6FC82E7806F2DEA171E7 /* ScheduleEditorView.swift */,
+				9D3CB0DA556A5A966F92AE6E /* TillTomorrowPanelFactory.swift */,
+				A99C4D01EAB539EDD9155DB6 /* TodayChangePanel.swift */,
+				4BCDE6FD2FEAC3FE13F0350E /* TodayView.swift */,
+				ABAB0013A95A02BCBBCB728C /* Components */,
+				A1E6C2C488D62A857EEF86AA /* DesignSystem */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		ABAB0013A95A02BCBBCB728C /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				30DF8DD5D21A13261272F171 /* TillTomorrowComponents.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		CAA45A7A6AA03A3A635AF22D /* TillTomorrowUITests */ = {
+			isa = PBXGroup;
+			children = (
+				64A208D803CE9AA090DF918F /* TillTomorrowUITests.swift */,
+			);
+			path = TillTomorrowUITests;
+			sourceTree = "<group>";
+		};
+		D6A44E450C5DE4D448AD1687 /* TillTomorrowAppTests */ = {
+			isa = PBXGroup;
+			children = (
+				AD69F4EB8A782A023BBA903F /* ApplicationListFormatterTests.swift */,
+				8A097EEDC659338878894208 /* AppModelNotificationTests.swift */,
+				56B9F1349F69866C28D34ABF /* AppModelPresentationTests.swift */,
+				C6E58AEFA99FCA44B1A30998 /* AppModelTests.swift */,
+				138F1B9BFB332D2D931D7BF1 /* AppModelTestSupport.swift */,
+				11575EC8DDCAD93DCCD03474 /* PlatformIntegrationTests.swift */,
+				A533A6673992FA92CC5C28ED /* RunningApplicationControlPolicyTests.swift */,
+				6F519F09A05C92709B75CB77 /* ScheduleEditorPresentationTests.swift */,
+				7DBA86D9E9F4E2162837566B /* TillTomorrowRepositoryTests.swift */,
+			);
+			path = TillTomorrowAppTests;
+			sourceTree = "<group>";
+		};
+		DD808820BDDDF9119FE98C50 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				9B5B8B1BB9CA3CCA82820DDC /* TillTomorrowCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		FEA2A02E57AEE04A18F1A90D /* TestSupport */ = {
+			isa = PBXGroup;
+			children = (
+				7BEAB2BA5A4BCC32548FFFC5 /* BuiltApplicationLocator.swift */,
+			);
+			path = TestSupport;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1BB01325E1E67AEF02AA7DD4 /* TillTomorrowUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 82812629E876639B9BB71846 /* Build configuration list for PBXNativeTarget "TillTomorrowUITests" */;
+			buildPhases = (
+				D3000C2CDB5E6E3D4A8EAAE7 /* Sources */,
+				11C30316484155FE3DB27B30 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				63D1FC269DD52BC45954E9F1 /* PBXTargetDependency */,
+			);
+			name = TillTomorrowUITests;
+			packageProductDependencies = (
+			);
+			productName = TillTomorrowUITests;
+			productReference = A36B06C854FDF4FE08659E32 /* TillTomorrowUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		5543A0D555EB5E826F85030D /* TillTomorrowTestShell */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7E39C917B1747200E42D63B9 /* Build configuration list for PBXNativeTarget "TillTomorrowTestShell" */;
+			buildPhases = (
+				AFD1D3F68011BB358103E751 /* Sources */,
+				99C5D71660C9B3CC7A039E11 /* Resources */,
+				7EA3B18E9CA19CEB3E88D581 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TillTomorrowTestShell;
+			packageProductDependencies = (
+				2A0F5AF6F35A6BA1E1C10A7E /* TillTomorrowCore */,
+			);
+			productName = TillTomorrowTestShell;
+			productReference = 913F3F465F41E757E62B4824 /* TillTomorrowTestShell.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5BDBF54A6F63488D5E8281EC /* TillTomorrowFixture */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E353B19E3029F19EB669E96A /* Build configuration list for PBXNativeTarget "TillTomorrowFixture" */;
+			buildPhases = (
+				E9AB4CF8107E85850B13F96E /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TillTomorrowFixture;
+			packageProductDependencies = (
+			);
+			productName = TillTomorrowFixture;
+			productReference = 8A9E8A416EDA3E88FC7B4714 /* TillTomorrowFixture.app */;
+			productType = "com.apple.product-type.application";
+		};
+		69553297395FCE8D2324D964 /* TillTomorrowAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 77B866DEAF55143B26D3CD35 /* Build configuration list for PBXNativeTarget "TillTomorrowAppTests" */;
+			buildPhases = (
+				C2D837FF617773247F3ACD94 /* Sources */,
+				BEBF373E5AC04FF4A4752FFF /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EE03F0F777BF221CFCEB38D4 /* PBXTargetDependency */,
+				66C97A26933A779D060DFD37 /* PBXTargetDependency */,
+			);
+			name = TillTomorrowAppTests;
+			packageProductDependencies = (
+				95624519940E8C97514ECD91 /* TillTomorrowCore */,
+			);
+			productName = TillTomorrowAppTests;
+			productReference = F4BD754025ECE2FBCA141FEB /* TillTomorrowAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		78C759C574E972BD8D459756 /* TillTomorrow */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DAC6274B2C0EC17AD34BC7CC /* Build configuration list for PBXNativeTarget "TillTomorrow" */;
+			buildPhases = (
+				EEFA71FCDEB62525BA7781BE /* Sources */,
+				FF5CD188BC14102FDE9D92BA /* Resources */,
+				650D6C8F081B115DA90E208C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TillTomorrow;
+			packageProductDependencies = (
+				DF1A49DEFC45E9CDA267AC38 /* TillTomorrowCore */,
+			);
+			productName = TillTomorrow;
+			productReference = 68B46F7F779673A1355BD669 /* Till Tomorrow.app */;
+			productType = "com.apple.product-type.application";
+		};
+		91BB180A63657935CD622940 /* TillTomorrowReleaseE2ETests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 761F6D4EC3883F34276368CB /* Build configuration list for PBXNativeTarget "TillTomorrowReleaseE2ETests" */;
+			buildPhases = (
+				B7E6FACFB99F376678C43730 /* Sources */,
+				972E2F1966347CF81BBB0547 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2B9C14347937FD24C8227766 /* PBXTargetDependency */,
+				AF23F7EE4905C441D8AB0654 /* PBXTargetDependency */,
+			);
+			name = TillTomorrowReleaseE2ETests;
+			packageProductDependencies = (
+				6391E4A53129A3E7D4AC6C23 /* TillTomorrowCore */,
+			);
+			productName = TillTomorrowReleaseE2ETests;
+			productReference = 2A60CAB3F48C52BB7A7DDEA4 /* TillTomorrowReleaseE2ETests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		A6BA528B95F2F35E2F75E762 /* TillTomorrowJourneyUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8C3C200275C63B2DC4B4F6DE /* Build configuration list for PBXNativeTarget "TillTomorrowJourneyUITests" */;
+			buildPhases = (
+				C444B78EF5CF96C035F17A72 /* Sources */,
+				11669F666F3F06E47FB80460 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A5F61E6CDD355A8A57E42CD3 /* PBXTargetDependency */,
+			);
+			name = TillTomorrowJourneyUITests;
+			packageProductDependencies = (
+				B1FD73568FE350A18BD94AC1 /* TillTomorrowCore */,
+			);
+			productName = TillTomorrowJourneyUITests;
+			productReference = D6452F65B00879B83BCFC00D /* TillTomorrowJourneyUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B0DA823F35A94E6E7DA370A7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					1BB01325E1E67AEF02AA7DD4 = {
+						TestTargetID = 78C759C574E972BD8D459756;
+					};
+					5543A0D555EB5E826F85030D = {
+						ProvisioningStyle = Automatic;
+					};
+					5BDBF54A6F63488D5E8281EC = {
+						ProvisioningStyle = Automatic;
+					};
+					78C759C574E972BD8D459756 = {
+						ProvisioningStyle = Automatic;
+					};
+					91BB180A63657935CD622940 = {
+						TestTargetID = 78C759C574E972BD8D459756;
+					};
+					A6BA528B95F2F35E2F75E762 = {
+						TestTargetID = 5543A0D555EB5E826F85030D;
+					};
+				};
+			};
+			buildConfigurationList = F4D0BFBE8C4F73C832C542BB /* Build configuration list for PBXProject "TillTomorrow" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 123D16AB8269C97CC6F20343;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				80B71B3DBA5A566C90624BBF /* XCLocalSwiftPackageReference "TillTomorrowCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7AC8EAB2D6083677EA6C7508 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				78C759C574E972BD8D459756 /* TillTomorrow */,
+				69553297395FCE8D2324D964 /* TillTomorrowAppTests */,
+				1BB01325E1E67AEF02AA7DD4 /* TillTomorrowUITests */,
+				5543A0D555EB5E826F85030D /* TillTomorrowTestShell */,
+				A6BA528B95F2F35E2F75E762 /* TillTomorrowJourneyUITests */,
+				91BB180A63657935CD622940 /* TillTomorrowReleaseE2ETests */,
+				5BDBF54A6F63488D5E8281EC /* TillTomorrowFixture */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		11C30316484155FE3DB27B30 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6A685822D1C65F010AA9A508 /* configuration-available.json in Resources */,
+				F509CED3B504C5A75F9CE065 /* configuration.json in Resources */,
+				D7AD6C729127873F482864B1 /* corrupt.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		99C5D71660C9B3CC7A039E11 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0C2E0940177E059C4082D19 /* Assets.xcassets in Resources */,
+				D1734BBF7E74D92A312DF302 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FF5CD188BC14102FDE9D92BA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				15ADF89DEEB999C07113F152 /* Assets.xcassets in Resources */,
+				3FEEF5F71802F1BECA321BC9 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AFD1D3F68011BB358103E751 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7021D06FDC2AFACBB54D881A /* AppModel.swift in Sources */,
+				56B37D04E53DC93BA1853EC9 /* AppPickerView.swift in Sources */,
+				9735B861DE799C96AA0ED702 /* ApplicationCatalog.swift in Sources */,
+				AAD001D8A39DB2CD54D2B11F /* ApplicationListFormatter.swift in Sources */,
+				2BC1D39C289AE039F8C71A4D /* AsyncMutationGate.swift in Sources */,
+				142765AD348EFFB9FC49F6AD /* BlockedLaunchPanel.swift in Sources */,
+				14A1FF94E5E2F881E45D490B /* ClosingPanel.swift in Sources */,
+				8B7F79F54AFDFFE6645FF31F /* ClosingSettingsView.swift in Sources */,
+				E5151D1DA3C40A7B76BC9ABF /* CustomCutoffPanel.swift in Sources */,
+				4FDF6832DF6AE5353CD19317 /* ElapsedClock.swift in Sources */,
+				B61B3E87ACBFCA10384B0AE4 /* GeneralSettingsView.swift in Sources */,
+				E848B758DDAF95B7CB7CAD33 /* InlineErrorView.swift in Sources */,
+				F70CC48581B49EC71D111025 /* LoginItemService.swift in Sources */,
+				EC144B666331D6B5BD042098 /* ManagementView.swift in Sources */,
+				B02CB1D3432A133377A0F0AC /* MenuBarViews.swift in Sources */,
+				C5D16BAEEA36957A5C3FD780 /* NotesViews.swift in Sources */,
+				D1A091EFB85CA9A042B5E5A0 /* OnboardingView.swift in Sources */,
+				444A6AD195917136EAF37141 /* PreferenceKeys.swift in Sources */,
+				CF3E6994D88F4911ACF994C2 /* PresentationCoordinator.swift in Sources */,
+				C44B9ECECA641B836249AFA0 /* PresentationFormatting.swift in Sources */,
+				2AB50505B7A8A79FFAD9F499 /* PreviewView.swift in Sources */,
+				FDDEC7307ED163D57F400D2A /* RootView.swift in Sources */,
+				B18271C1E16EC19F5E4D20BC /* RunningApplicationControlPolicy.swift in Sources */,
+				60703F954DD597C58BF27CD6 /* RunningApplicationController.swift in Sources */,
+				01091DD35115378C7F5C0383 /* ScheduleEditorView.swift in Sources */,
+				E761BFD8D81BE97A6FA7ED13 /* TillTomorrowApp.swift in Sources */,
+				B67BADEB9648206F5D3FA2B7 /* TillTomorrowApplicationDelegate.swift in Sources */,
+				C375C5406AFDEA38834CE660 /* TillTomorrowCommands.swift in Sources */,
+				0D687F8DE70C5E0E8249858D /* TillTomorrowComponents.swift in Sources */,
+				876F6C35C436021DBFEB3FE1 /* TillTomorrowLog.swift in Sources */,
+				5292E6A49D09BEED40F778B2 /* TillTomorrowNotificationService.swift in Sources */,
+				14831840B47E05D7FBDEEF1F /* TillTomorrowPanelFactory.swift in Sources */,
+				439E0121A6B29C341805A6FC /* TillTomorrowRepository.swift in Sources */,
+				65FB22112B5F438571096B52 /* TillTomorrowUITestScenario.swift in Sources */,
+				4EF5D5D92317741EC92197BB /* TillTomorrowVisualStyle.swift in Sources */,
+				330841EF7F3CB1BAB1A51A2D /* TodayChangePanel.swift in Sources */,
+				51FF289AC083AFA7F219252D /* TodayView.swift in Sources */,
+				D976F58F0443CAC32AFE7D6A /* WorkspaceMonitor.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B7E6FACFB99F376678C43730 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CE2115F43EED1405A065563D /* BuiltApplicationLocator.swift in Sources */,
+				93C30F16C5101065074394F8 /* ReleaseE2ETestSupport.swift in Sources */,
+				B65ED6DAE322648628D1DF02 /* ReleaseLifecycleE2ETests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C2D837FF617773247F3ACD94 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4574021374230C6095DCF7FA /* AppModelNotificationTests.swift in Sources */,
+				1C8BE372F7C046C96A64A459 /* AppModelPresentationTests.swift in Sources */,
+				B6F96B7C3AC2B1276C29834A /* AppModelTestSupport.swift in Sources */,
+				32F0526558A1D5CF3EA3C60D /* AppModelTests.swift in Sources */,
+				E498A6DA620FAC4FD47EB5EB /* ApplicationListFormatterTests.swift in Sources */,
+				A2EACE00764F7ED32B20DDBE /* PlatformIntegrationTests.swift in Sources */,
+				C790744341530AF2E8368E96 /* RunningApplicationControlPolicyTests.swift in Sources */,
+				680FFD5708C5F71268A2555D /* ScheduleEditorPresentationTests.swift in Sources */,
+				C587E1F6200F208B3B216409 /* TillTomorrowRepositoryTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C444B78EF5CF96C035F17A72 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				438711FC303A6EF3FEF68CCC /* BuiltApplicationLocator.swift in Sources */,
+				8FEBAB765847D7F4FA7E5832 /* TillTomorrowJourneyUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D3000C2CDB5E6E3D4A8EAAE7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8FBBF45450061DC9E54395A9 /* BuiltApplicationLocator.swift in Sources */,
+				7D8052E9569B6B233C59744B /* TillTomorrowUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E9AB4CF8107E85850B13F96E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1CD72F13722DF2F901906961 /* TillTomorrowFixtureApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EEFA71FCDEB62525BA7781BE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7C2B076981397E150BBBDBEB /* AppModel.swift in Sources */,
+				4F3566C91024CBB39B5A15DE /* AppPickerView.swift in Sources */,
+				8EB54E32802BFC3F6F9821CC /* ApplicationCatalog.swift in Sources */,
+				A1D1BABEEDC050A29DEE72CA /* ApplicationListFormatter.swift in Sources */,
+				DF9877AA893FF4F616FB24D3 /* AsyncMutationGate.swift in Sources */,
+				222FB32A52DCF122AEB474E0 /* BlockedLaunchPanel.swift in Sources */,
+				A48C858952D41435F2B73B5E /* ClosingPanel.swift in Sources */,
+				82FF67D61020D073CED8022B /* ClosingSettingsView.swift in Sources */,
+				9903CC0A7BCB3856D0CEFCCF /* CustomCutoffPanel.swift in Sources */,
+				BF04320F679899075BC0EDCF /* ElapsedClock.swift in Sources */,
+				A72818316E6A3B95D8BED651 /* GeneralSettingsView.swift in Sources */,
+				D94E05B27826EF7DE3EF65E0 /* InlineErrorView.swift in Sources */,
+				F4079819FDEC1CCC3BB2ABA5 /* LoginItemService.swift in Sources */,
+				760050DB2BF35812F6EDDAF1 /* ManagementView.swift in Sources */,
+				B6F62C9D43CD2E707B96D266 /* MenuBarViews.swift in Sources */,
+				99D300C41AB4371B1175E753 /* NotesViews.swift in Sources */,
+				3AB6C2CD0D822986927E319D /* OnboardingView.swift in Sources */,
+				01379C5F28D1972ECC888D34 /* PreferenceKeys.swift in Sources */,
+				84CACB173A3402AA10F80DAF /* PresentationCoordinator.swift in Sources */,
+				97F0DB503C6ED67C97354B22 /* PresentationFormatting.swift in Sources */,
+				5D306CF6F82F6C4076C3E7C5 /* PreviewView.swift in Sources */,
+				2EE80DA63DCEF0CD091DF928 /* RootView.swift in Sources */,
+				A3059D7649EA45EAEA687021 /* RunningApplicationControlPolicy.swift in Sources */,
+				03A86C79D28AFE9C36029517 /* RunningApplicationController.swift in Sources */,
+				059F0000D20D3438E77C7A78 /* ScheduleEditorView.swift in Sources */,
+				3017D2FDAE6FB9508CE391D2 /* TillTomorrowApp.swift in Sources */,
+				F64234956DFBFC3A6760B0B5 /* TillTomorrowApplicationDelegate.swift in Sources */,
+				056B17767FD965FCBC581E87 /* TillTomorrowCommands.swift in Sources */,
+				D2EF7494D314ED39E93BA95B /* TillTomorrowComponents.swift in Sources */,
+				A656234DAC2F04BF5E28C1A6 /* TillTomorrowLog.swift in Sources */,
+				EA692E2AC12818DCEB65DF50 /* TillTomorrowNotificationService.swift in Sources */,
+				DB142BB762461B425D959E5F /* TillTomorrowPanelFactory.swift in Sources */,
+				80929EFB46A137F673E15CB8 /* TillTomorrowRepository.swift in Sources */,
+				DC3FE0847E4AAF254A14E4A2 /* TillTomorrowUITestScenario.swift in Sources */,
+				4206BF3B149F265FAA466B05 /* TillTomorrowVisualStyle.swift in Sources */,
+				10A6865802B13969D4D8FA09 /* TodayChangePanel.swift in Sources */,
+				537447A1C6F96E54E821DFE9 /* TodayView.swift in Sources */,
+				D7FAC65713271D00F94F0426 /* WorkspaceMonitor.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2B9C14347937FD24C8227766 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 78C759C574E972BD8D459756 /* TillTomorrow */;
+			targetProxy = C83723C518D20780BFE3809E /* PBXContainerItemProxy */;
+		};
+		63D1FC269DD52BC45954E9F1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 78C759C574E972BD8D459756 /* TillTomorrow */;
+			targetProxy = 5D42EB5E17C8C848941CAD2B /* PBXContainerItemProxy */;
+		};
+		66C97A26933A779D060DFD37 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5BDBF54A6F63488D5E8281EC /* TillTomorrowFixture */;
+			targetProxy = 8F8DAA1C0B9D2542FB13F217 /* PBXContainerItemProxy */;
+		};
+		A5F61E6CDD355A8A57E42CD3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5543A0D555EB5E826F85030D /* TillTomorrowTestShell */;
+			targetProxy = A1249F924A9DDBE9B70C6CF6 /* PBXContainerItemProxy */;
+		};
+		AF23F7EE4905C441D8AB0654 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5BDBF54A6F63488D5E8281EC /* TillTomorrowFixture */;
+			targetProxy = 55AEE0BB802C550E537B4D07 /* PBXContainerItemProxy */;
+		};
+		EE03F0F777BF221CFCEB38D4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 78C759C574E972BD8D459756 /* TillTomorrow */;
+			targetProxy = 148D0B136395CE1B1EF89E1D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		233FBBCC5A8B926E462BCA51 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.firaskafri.tilltomorrow.releasee2etests;
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = TillTomorrow;
+			};
+			name = Release;
+		};
+		252E085D49018CDD31F48A03 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		49E3085EB949A5C388D70B6F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 6;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = TillTomorrowApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.firaskafri.tilltomorrow;
+				PRODUCT_MODULE_NAME = TillTomorrow;
+				PRODUCT_NAME = "Till Tomorrow";
+				SDKROOT = macosx;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+			};
+			name = Release;
+		};
+		7EE695F5228FCE065DD06108 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 6;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = TillTomorrowApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.firaskafri.tilltomorrow;
+				PRODUCT_MODULE_NAME = TillTomorrow;
+				PRODUCT_NAME = "Till Tomorrow";
+				SDKROOT = macosx;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+			};
+			name = Debug;
+		};
+		806DD43E300AF2FE929F3D9D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.firaskafri.tilltomorrow.releasee2etests;
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = TillTomorrow;
+			};
+			name = Debug;
+		};
+		AC1251CBEF3563148B40AE90 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.firaskafri.tilltomorrow.uitests;
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = TillTomorrow;
+			};
+			name = Debug;
+		};
+		AC87B600CF90AB77D0F00992 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.firaskafri.tilltomorrow.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Till Tomorrow.app/Contents/MacOS/Till Tomorrow";
+			};
+			name = Debug;
+		};
+		B50F76499F8707DFD38178E2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = TestFixtures/TillTomorrowTestShell/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.firaskafri.tilltomorrow.testshell;
+				PRODUCT_NAME = TillTomorrowTestShell;
+				SDKROOT = macosx;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+			};
+			name = Release;
+		};
+		B85EC8A6EF02E3519720CF8A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.firaskafri.tilltomorrow.journeytests;
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = TillTomorrowTestShell;
+			};
+			name = Release;
+		};
+		B9EA98BE1DA72F9BEF17EC85 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Till Tomorrow Fixture";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.firaskafri.tilltomorrow.fixture;
+				PRODUCT_NAME = TillTomorrowFixture;
+				SDKROOT = macosx;
+				SUPPORTS_MACCATALYST = NO;
+			};
+			name = Release;
+		};
+		BD7DDB5ED8AF81F02DAD27E2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.firaskafri.tilltomorrow.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Till Tomorrow.app/Contents/MacOS/Till Tomorrow";
+			};
+			name = Release;
+		};
+		C95424B3A290F1477621CEE1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		D4C74393CDE7C10C65DBB97E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Till Tomorrow Fixture";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.firaskafri.tilltomorrow.fixture;
+				PRODUCT_NAME = TillTomorrowFixture;
+				SDKROOT = macosx;
+				SUPPORTS_MACCATALYST = NO;
+			};
+			name = Debug;
+		};
+		FB433B3D056B766E41CB7006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.firaskafri.tilltomorrow.uitests;
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = TillTomorrow;
+			};
+			name = Release;
+		};
+		FD3810ADF503493AC2FF6687 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = TestFixtures/TillTomorrowTestShell/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.firaskafri.tilltomorrow.testshell;
+				PRODUCT_NAME = TillTomorrowTestShell;
+				SDKROOT = macosx;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+			};
+			name = Debug;
+		};
+		FEBAEE430D87A23D5353B6AB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.firaskafri.tilltomorrow.journeytests;
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = TillTomorrowTestShell;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		761F6D4EC3883F34276368CB /* Build configuration list for PBXNativeTarget "TillTomorrowReleaseE2ETests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				806DD43E300AF2FE929F3D9D /* Debug */,
+				233FBBCC5A8B926E462BCA51 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		77B866DEAF55143B26D3CD35 /* Build configuration list for PBXNativeTarget "TillTomorrowAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AC87B600CF90AB77D0F00992 /* Debug */,
+				BD7DDB5ED8AF81F02DAD27E2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7E39C917B1747200E42D63B9 /* Build configuration list for PBXNativeTarget "TillTomorrowTestShell" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FD3810ADF503493AC2FF6687 /* Debug */,
+				B50F76499F8707DFD38178E2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		82812629E876639B9BB71846 /* Build configuration list for PBXNativeTarget "TillTomorrowUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AC1251CBEF3563148B40AE90 /* Debug */,
+				FB433B3D056B766E41CB7006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8C3C200275C63B2DC4B4F6DE /* Build configuration list for PBXNativeTarget "TillTomorrowJourneyUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FEBAEE430D87A23D5353B6AB /* Debug */,
+				B85EC8A6EF02E3519720CF8A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DAC6274B2C0EC17AD34BC7CC /* Build configuration list for PBXNativeTarget "TillTomorrow" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7EE695F5228FCE065DD06108 /* Debug */,
+				49E3085EB949A5C388D70B6F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E353B19E3029F19EB669E96A /* Build configuration list for PBXNativeTarget "TillTomorrowFixture" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D4C74393CDE7C10C65DBB97E /* Debug */,
+				B9EA98BE1DA72F9BEF17EC85 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F4D0BFBE8C4F73C832C542BB /* Build configuration list for PBXProject "TillTomorrow" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C95424B3A290F1477621CEE1 /* Debug */,
+				252E085D49018CDD31F48A03 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		80B71B3DBA5A566C90624BBF /* XCLocalSwiftPackageReference "TillTomorrowCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = TillTomorrowCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2A0F5AF6F35A6BA1E1C10A7E /* TillTomorrowCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TillTomorrowCore;
+		};
+		6391E4A53129A3E7D4AC6C23 /* TillTomorrowCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TillTomorrowCore;
+		};
+		95624519940E8C97514ECD91 /* TillTomorrowCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TillTomorrowCore;
+		};
+		B1FD73568FE350A18BD94AC1 /* TillTomorrowCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TillTomorrowCore;
+		};
+		DF1A49DEFC45E9CDA267AC38 /* TillTomorrowCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TillTomorrowCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = B0DA823F35A94E6E7DA370A7 /* Project object */;
+}

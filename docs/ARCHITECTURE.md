@@ -1,10 +1,10 @@
-# Homeward Architecture
+# Till Tomorrow Architecture
 
-Homeward separates deterministic policy from macOS side effects.
+Till Tomorrow separates deterministic policy from macOS side effects.
 
-## HomewardCore
+## TillTomorrowCore
 
-`HomewardCore` imports Foundation only. It owns:
+`TillTomorrowCore` imports Foundation only. It owns:
 
 - Weekly schedules and explicit same-day/overnight rules.
 - Derived availability, wind-down, and next-transition calculations.
@@ -16,7 +16,7 @@ Homeward separates deterministic policy from macOS side effects.
 Current state is derived from policy, overrides, the supplied calendar/time
 zone, and the current instant. Timers are never authoritative.
 
-## Homeward application
+## Till Tomorrow application
 
 The app target owns:
 
@@ -28,7 +28,7 @@ The app target owns:
 - Menu-bar, onboarding, management, closing, and note interfaces.
 
 AppKit objects remain on the main actor. Only immutable, Sendable snapshots
-enter `HomewardCore`.
+enter `TillTomorrowCore`.
 
 ## Enforcement invariants
 
@@ -47,7 +47,14 @@ enter `HomewardCore`.
 ## Persistence
 
 Configuration and notes are separate versioned Codable files in
-`~/Library/Application Support/Homeward`. Writes use atomic replacement and
+`~/Library/Application Support/TillTomorrow`. Writes use atomic replacement and
 owner-only permissions. A previous validated file is retained only as an
 explicit recovery candidate; corrupt active configuration never silently
 falls back into enforcement.
+
+Before the first production store access, the repository copies recognized
+development documents into a private staging directory and publishes it only
+when complete. The original is never moved; the existence of the new domain,
+even if empty, prevents a replay. An unreadable import is a recovery condition,
+not a reason to create a fresh active configuration. The startup window check
+does not perform the import. See [upgrade instructions](DECISIONS.md#development-install-migration).

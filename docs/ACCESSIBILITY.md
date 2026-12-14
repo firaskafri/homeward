@@ -1,6 +1,6 @@
-# Homeward Threshold Accessibility Contract
+# Till Tomorrow Accessibility Contract
 
-Homeward targets native macOS accessibility conventions and WCAG 2.2 Level A
+Till Tomorrow targets native macOS accessibility conventions and WCAG 2.2 Level A
 and AA where a web success criterion meaningfully maps to a macOS app. WCAG is
 not itself a native-app certification standard. Passing automated checks or
 meeting this written contract does not establish conformance.
@@ -64,12 +64,12 @@ Applicable WCAG references: 2.1.1, 2.1.2, 2.1.4, 2.5.3, 2.5.8, and 4.1.2.
 The focus modes in `UI-STATE-MATRIX.md` are required:
 
 - **Passive:** warning transitions, blocked-launch feedback, and automatic
-  Saved Thoughts availability do not activate Homeward or take focus from the
+  Saved Thoughts availability do not activate Till Tomorrow or take focus from the
   current app, including an open save dialog.
 - **Invoked:** a user-opened window or panel becomes key and focuses its
   heading, first invalid control, or first meaningful action. Closing it
   restores the invoking control or prior application where AppKit permits.
-- **Safety:** a Firm countdown may activate Homeward so Stop Force Quit remains
+- **Safety:** a Firm countdown may activate Till Tomorrow so Stop Force Quit remains
   visible. Initial focus goes to Stop Force Quit, not the countdown. The timer
   never moves focus. Dismissal restores the prior app/control.
 
@@ -125,7 +125,7 @@ Applicable WCAG references: 3.3.1, 3.3.2, 3.3.3, and 3.3.4.
 - Automatic thought availability announces only a generic title and count.
   Thought text enters the accessibility tree only after the user deliberately
   opens Saved Thoughts.
-- While the user session is locked or inactive, Homeward does not present or
+- While the user session is locked or inactive, Till Tomorrow does not present or
   announce thought content.
 - Sensitive content is not duplicated in accessibility labels, help text,
   window titles, notification actions, or unified logging.

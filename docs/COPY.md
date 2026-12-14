@@ -1,4 +1,4 @@
-# Homeward Threshold Copy
+# Till Tomorrow Copy
 
 This is the approved language contract. Strings under **Required copy** are
 target requirements, not a claim that they are implemented. Current
@@ -9,7 +9,12 @@ still use locale-aware system formatting.
 
 ## Voice
 
-Use calm, literal, nonjudgmental language. Say what Homeward did, what happens
+Brand: **Till Tomorrow**. Descriptor: **A workday shutdown app for Mac**.
+Headline: **Keep the thought. Close the workday.** Use the promise at first
+introduction, not in alerts or confirmation dialogs. “One more prompt” is a
+campaign hook, not an integration or a promise to suspend an agent.
+
+Use calm, literal, nonjudgmental language. Say what Till Tomorrow did, what happens
 next, and what the user can do. Prefer **available**, **closed**, **paused**,
 and **needs attention** over access-control or punishment metaphors.
 
@@ -17,7 +22,7 @@ Do not use:
 
 - access denied, blocked by policy, forbidden, violation, failed discipline
 - distraction, productivity score, streak, compliance, or shame language
-- claims that Homeward prevents an app from starting or protects access
+- claims that Till Tomorrow prevents an app from starting or protects access
 - unnecessary exclamation marks
 - selected-app names or thought text in default notifications
 
@@ -32,9 +37,14 @@ Placeholders in braces are descriptive and must not appear literally.
 
 ### State titles and transitions
 
+First setup introduces **Keep the thought. Close the workday.** Ask **When do
+you want to be done?** before the schedule, then **Which apps pull you back
+into work?** before app selection. Settings and safety dialogs should describe
+the operation rather than repeat the headline.
+
 | Purpose | Copy |
 | --- | --- |
-| Startup | **Starting Homeward…** |
+| Startup | **Starting Till Tomorrow…** |
 | Delayed startup | **This is taking longer than expected. App closing has not started.** |
 | Available | **Work available** |
 | Wind-down | **Winding down** |
@@ -67,10 +77,10 @@ must never be combined with **Work available** or other schedule-derived copy.
 - **Return to Weekly Schedule**
 - **Save a Thought…**
 - **Review Saved Thoughts ({count})…**
-- **Open Homeward**
+- **Open Till Tomorrow**
 - **Settings…**
-- **Homeward Needs Attention…**
-- **Start Homeward**
+- **Till Tomorrow Needs Attention…**
+- **Start Till Tomorrow**
 - **Start & Close Work Apps…**
 - **Choose Application…**
 - **Reselect…**
@@ -82,30 +92,30 @@ must never be combined with **Work available** or other schedule-derived copy.
 
 **End work now?**
 
-> Homeward will begin {Gentle Close/Firm Close} for selected work apps.
+> Till Tomorrow will begin {Gentle Close/Firm Close} for selected work apps.
 
 **Save and close work apps now?**
 
-> This change makes the current time unavailable. Homeward will begin
+> This change makes the current time unavailable. Till Tomorrow will begin
 > {Gentle Close/Firm Close} after the change is saved.
 
 **Enable Firm Close?**
 
 > Firm Close can discard unsaved changes or interrupt active processes.
-> Homeward first requests a normal quit and gives each app a full 30-second
+> Till Tomorrow first requests a normal quit and gives each app a full 30-second
 > grace period.
 
 **Resume Firm Closing?**
 
-> Homeward will ask selected apps to quit normally and begin a new 30-second
+> Till Tomorrow will ask selected apps to quit normally and begin a new 30-second
 > grace period.
 
-**Quit Homeward?**
+**Quit Till Tomorrow?**
 
 > Pending force quits will be cancelled. Apps already asked to quit may still
-> close. Selected apps will not be monitored until Homeward is reopened.
+> close. Selected apps will not be monitored until Till Tomorrow is reopened.
 
-**Reset Homeward setup?**
+**Reset Till Tomorrow setup?**
 
 > This clears the schedule, selected apps, closing preferences, and today-only
 > changes. Saved thoughts and Start at Login remain.
@@ -126,12 +136,12 @@ must never be combined with **Work available** or other schedule-derived copy.
 | Gentle attention | **{app} needs your attention before it can quit.** |
 | Firm countdown | **{app} will be force quit in {count} seconds. Unsaved changes can be lost.** |
 | Force pause detail | **Work apps are still unavailable. Resume starts a new 30-second grace period.** |
-| Force failure detail | **{app} remains open. Homeward will not retry force quit in the background.** |
+| Force failure detail | **{app} remains open. Till Tomorrow will not retry force quit in the background.** |
 | Unresolved selection | **Needs reselection** |
-| Unresolved explanation | **Homeward will leave this app open until you reselect or remove it.** |
-| Zero apps | **Choose at least one work app. Homeward has nothing to close.** |
-| Browser scope | **Homeward manages the whole browser, including every profile and window. Use a separate browser for personal browsing.** |
-| System application | **Homeward cannot manage that system application. Choose another application.** |
+| Unresolved explanation | **Till Tomorrow will leave this app open until you reselect or remove it.** |
+| Zero apps | **Choose at least one work app. Till Tomorrow has nothing to close.** |
+| Browser scope | **Till Tomorrow manages the whole browser, including every profile and window. Use a separate browser for personal browsing.** |
+| System application | **Till Tomorrow cannot manage that system application. Choose another application.** |
 | Unsupported item | **The selected item is not a supported application.** |
 
 ### Preview
@@ -139,24 +149,24 @@ must never be combined with **Work available** or other schedule-derived copy.
 **Preview is optional**
 
 > Preview requests normal quits only. If the app accepts the request, unsaved
-> work may close. Homeward never launches the app.
+> work may close. Till Tomorrow never launches the app.
 
 | Preview state | Copy |
 | --- | --- |
 | Idle | **Choose a harmless selected app, open it, then run the preview.** |
 | First exit | **Waiting for {app} to close normally.** |
-| Relaunch | **Reopen {app}. Homeward will detect and close it automatically.** |
-| Second exit | **Homeward detected the relaunch and is waiting for {app} to close.** |
+| Relaunch | **Reopen {app}. Till Tomorrow will detect and close it automatically.** |
+| Second exit | **Till Tomorrow detected the relaunch and is waiting for {app} to close.** |
 | Needs attention | **{app} needs your attention before the preview can continue.** |
 | Timeout | **Preview timed out. Check {app}, try again, or skip preview.** |
-| Complete | **Preview complete. Homeward closed both launches normally.** |
+| Complete | **Preview complete. Till Tomorrow closed both launches normally.** |
 | Cancel consequence | **Ending preview prevents later preview steps. A normal quit the app already accepted cannot be undone.** |
 
 ### Saved Thoughts
 
 | Condition | Copy |
 | --- | --- |
-| Capture title | **Save a thought for later** |
+| Capture title | **Save a thought for your next work window** |
 | Closed privacy | **Existing thoughts stay hidden while work is closed.** |
 | Empty editor reason | **Enter a thought to save.** |
 | Saving | **Saving…** |
@@ -178,14 +188,14 @@ Saved Thoughts while the session is active.
 
 | Condition | Copy |
 | --- | --- |
-| Configuration recovery | **Homeward could not verify its saved settings, so it will not close any applications.** |
+| Configuration recovery | **Till Tomorrow could not verify its saved settings, so it will not close any applications.** |
 | Restore unavailable | **No previous settings are available.** |
 | Configuration load retry failed | **App closing is paused because settings could not be verified.** |
 | Save in progress | **Saving…** |
 | Save succeeded | **Changes saved** |
 | Policy save failed | **Changes could not be saved. No new app-closing policy was applied.** |
 | Notifications off | **Wind-down notifications are off. App closing still works.** |
-| Start at Login off | **Start at Login is off. Homeward works only while it is open.** |
+| Start at Login off | **Start at Login is off. Till Tomorrow works only while it is open.** |
 | Login approval | **Start at Login needs approval in System Settings.** |
 
 Errors must name the failed operation, preserve the valid state, and avoid
@@ -198,13 +208,13 @@ Default notification content is intentionally generic.
 ### Fifteen-minute warning
 
 - Title: **Workday ends in 15 minutes**
-- Body: **Finish your current thought. Work apps will close at {localized
-  time}.**
+- Body: **Find a stopping point. Selected work apps will start closing at
+  {localized time}.**
 
 ### Five-minute warning
 
 - Title: **5 minutes remaining**
-- Body: **Work apps will close at {localized time}.**
+- Body: **Selected work apps will start closing at {localized time}.**
 
 ### Blocked launch
 

@@ -3,18 +3,18 @@
 set -euo pipefail
 
 repository_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-derived_data="${HOMEWARD_DERIVED_DATA_PATH:-$repository_root/.build/xcode}"
-project="$repository_root/Homeward.xcodeproj"
+derived_data="${TILL_TOMORROW_DERIVED_DATA_PATH:-$repository_root/.build/xcode}"
+project="$repository_root/TillTomorrow.xcodeproj"
 destination="platform=macOS,arch=arm64"
-verification_marker="${HOMEWARD_VERIFICATION_MARKER:-$derived_data/verified-release.json}"
+verification_marker="${TILL_TOMORROW_VERIFICATION_MARKER:-$derived_data/verified-release.json}"
 native_test_storage="$derived_data/native-test-storage"
 run_ui_tests="${RUN_UI_TESTS:-1}"
 run_journey_e2e="${RUN_JOURNEY_E2E:-$run_ui_tests}"
 run_release_e2e="${RUN_RELEASE_E2E:-$run_ui_tests}"
 result_directory="$derived_data/TestResults"
-ui_result="$result_directory/HomewardUI.xcresult"
-journey_result="$result_directory/HomewardJourneyE2E.xcresult"
-release_e2e_result="$result_directory/HomewardReleaseE2E.xcresult"
+ui_result="$result_directory/TillTomorrowUI.xcresult"
+journey_result="$result_directory/TillTomorrowJourneyE2E.xcresult"
+release_e2e_result="$result_directory/TillTomorrowReleaseE2E.xcresult"
 
 cd "$repository_root"
 rm -f "$verification_marker"
@@ -23,6 +23,8 @@ rm -rf "$result_directory"
 mkdir -p "$result_directory"
 # shellcheck source=scripts/release-evidence.sh
 source "$repository_root/scripts/release-evidence.sh"
+repository_physical_path="$(pwd -P)"
+derived_physical_path="$(cd "$derived_data" && pwd -P)"
 
 [[ "$run_ui_tests" == "0" || "$run_ui_tests" == "1" ]] || {
   printf 'RUN_UI_TESTS must be 0 or 1.\n' >&2
@@ -47,19 +49,25 @@ source "$repository_root/scripts/release-evidence.sh"
 }
 
 [[ "$(uname -m)" == "arm64" ]] || {
-  printf 'Homeward verification requires an Apple Silicon host.\n' >&2
+  printf 'Till Tomorrow verification requires an Apple Silicon host.\n' >&2
   exit 1
 }
 
 stop_repository_processes() {
   local test_name="$1"
-  local pattern="$repository_root/.*/${test_name}.app/Contents/MacOS/${test_name}"
-  local process_ids
-  process_ids="$(pgrep -f "$pattern" || true)"
+  local process_ids process_id executable
+  # Never stop an installed copy, even if a path in its arguments looks like
+  # our product. Only the exact executable from this in-repository build may stop.
+  [[ "$derived_physical_path" == "$repository_physical_path/"* ]] || return 0
+  local products="$derived_physical_path/Build/Products"
+  local binary_path="$test_name.app/Contents/MacOS/$test_name"
+  process_ids="$(pgrep -x "$test_name" || true)"
   if [[ -n "$process_ids" ]]; then
-    printf 'Stopping stale %s test instance(s): %s\n' \
-      "$test_name" "$process_ids"
     while IFS= read -r process_id; do
+      executable="$(ps -ww -p "$process_id" -o comm= 2>/dev/null)" || continue
+      [[ "$executable" == "$products/Debug/$binary_path" ||
+         "$executable" == "$products/Release/$binary_path" ]] || continue
+      printf 'Stopping stale %s test instance: %s\n' "$test_name" "$process_id"
       if ! kill "$process_id" 2>/dev/null; then
         continue
       fi
@@ -77,17 +85,18 @@ stop_repository_processes() {
 }
 
 stop_repository_test_instances() {
-  stop_repository_processes "Homeward"
+  # Exclude old development instances; the later branded builds already used
+  # the current process name and are caught by the path check below.
   if pgrep -x Homeward >/dev/null; then
-    printf 'Quit any installed Homeward app before running native tests.\n' >&2
+    printf 'Quit the legacy Homeward app before running native tests.\n' >&2
     exit 1
   fi
 
   local test_name
-  for test_name in HomewardTestShell HomewardFixture; do
+  for test_name in "$release_product_name" TillTomorrowTestShell TillTomorrowFixture; do
     stop_repository_processes "$test_name"
     if pgrep -x "$test_name" >/dev/null; then
-      printf 'Unexpected %s instance is running outside this repository.\n' \
+      printf 'Quit the unexpected %s instance before running native tests.\n' \
         "$test_name" >&2
       exit 1
     fi
@@ -97,9 +106,9 @@ stop_repository_test_instances() {
 cleanup_verification() {
   local status=$?
   rm -rf "$native_test_storage"
-  stop_repository_processes "Homeward" || true
-  stop_repository_processes "HomewardTestShell" || true
-  stop_repository_processes "HomewardFixture" || true
+  stop_repository_processes "$release_product_name" || true
+  stop_repository_processes "TillTomorrowTestShell" || true
+  stop_repository_processes "TillTomorrowFixture" || true
   return "$status"
 }
 
@@ -132,7 +141,7 @@ generated_hash() {
       ! -path '*/xcuserdata/*' \
       ! -name '*.xcuserstate' \
       -print
-    printf '%s\n' "$repository_root/HomewardApp/Info.plist"
+    printf '%s\n' "$repository_root/TillTomorrowApp/Info.plist"
   } |
     LC_ALL=C /usr/bin/sort |
     while IFS= read -r generated_file; do
@@ -146,14 +155,14 @@ before_generation="$(generated_hash)"
 xcodegen generate
 after_generation="$(generated_hash)"
 [[ "$before_generation" == "$after_generation" ]] || {
-  printf 'Homeward.xcodeproj was stale. Regenerate and review it before verification.\n' >&2
+  printf 'TillTomorrow.xcodeproj was stale. Regenerate and review it before verification.\n' >&2
   exit 1
 }
 swift scripts/render-app-icon.swift --check
 stop_repository_test_instances
 xcodebuild \
   -project "$project" \
-  -scheme Homeward \
+  -scheme TillTomorrow \
   -destination "$destination" \
   -derivedDataPath "$derived_data" \
   clean
@@ -166,13 +175,13 @@ PYTHONDONTWRITEBYTECODE=1 \
     scripts/test_validate_xctestrun.py
 /usr/bin/python3 scripts/validate_release_coverage.py
 ./scripts/test-public-release-gates.sh
-swift test
+swift test --package-path TillTomorrowCore --scratch-path "$derived_data/SwiftPM"
 
-HOMEWARD_TESTING=1 \
-HOMEWARD_STORAGE_DIRECTORY="$native_test_storage" \
+TILL_TOMORROW_TESTING=1 \
+TILL_TOMORROW_STORAGE_DIRECTORY="$native_test_storage" \
 xcodebuild \
   -project "$project" \
-  -scheme Homeward \
+  -scheme TillTomorrow \
   -destination "$destination" \
   -derivedDataPath "$derived_data" \
   CODE_SIGN_STYLE=Manual \
@@ -185,7 +194,7 @@ if [[ "$run_ui_tests" == "1" ]]; then
   stop_repository_test_instances
   xcodebuild \
     -project "$project" \
-    -scheme HomewardUI \
+    -scheme TillTomorrowUI \
     -destination "$destination" \
     -derivedDataPath "$derived_data" \
     CODE_SIGN_STYLE=Manual \
@@ -208,7 +217,7 @@ if [[ "$run_journey_e2e" == "1" ]]; then
   stop_repository_test_instances
   xcodebuild \
     -project "$project" \
-    -scheme HomewardJourneyE2E \
+    -scheme TillTomorrowJourneyE2E \
     -configuration Release \
     -destination "$destination" \
     -derivedDataPath "$derived_data" \
@@ -228,7 +237,7 @@ else
     "$run_journey_e2e"
   xcodebuild \
     -project "$project" \
-    -scheme HomewardJourneyE2E \
+    -scheme TillTomorrowJourneyE2E \
     -configuration Release \
     -destination "$destination" \
     -derivedDataPath "$derived_data" \
@@ -240,7 +249,7 @@ fi
 
 xcodebuild \
   -project "$project" \
-  -scheme Homeward \
+  -scheme TillTomorrow \
   -destination "$destination" \
   -derivedDataPath "$derived_data" \
   CODE_SIGNING_ALLOWED=NO \
@@ -248,7 +257,7 @@ xcodebuild \
 
 xcodebuild \
   -project "$project" \
-  -scheme HomewardReleaseE2E \
+  -scheme TillTomorrowReleaseE2E \
   -configuration Release \
   -destination "$destination" \
   -derivedDataPath "$derived_data" \
@@ -260,11 +269,11 @@ xcodebuild \
 
 shopt -s nullglob
 release_xctestrun_candidates=(
-  "$derived_data"/Build/Products/HomewardReleaseE2E_*.xctestrun
+  "$derived_data"/Build/Products/TillTomorrowReleaseE2E_*.xctestrun
 )
 shopt -u nullglob
 [[ "${#release_xctestrun_candidates[@]}" == "1" ]] || {
-  printf 'Expected exactly one HomewardReleaseE2E xctestrun; found %s.\n' \
+  printf 'Expected exactly one TillTomorrowReleaseE2E xctestrun; found %s.\n' \
     "${#release_xctestrun_candidates[@]}" >&2
   exit 1
 }
@@ -292,11 +301,11 @@ else
 fi
 stop_repository_test_instances
 
-app="$derived_data/Build/Products/Release/Homeward.app"
-binary="$app/Contents/MacOS/Homeward"
+app="$derived_data/Build/Products/Release/$release_product_name.app"
+binary="$app/Contents/MacOS/$release_product_name"
 plist="$app/Contents/Info.plist"
 app_icon="$app/Contents/Resources/AppIcon.icns"
-dsym="$derived_data/Build/Products/Release/Homeward.app.dSYM"
+dsym="$app.dSYM"
 
 [[ -d "$app" ]] || {
   printf 'Release app was not produced: %s\n' "$app" >&2
@@ -306,6 +315,7 @@ dsym="$derived_data/Build/Products/Release/Homeward.app.dSYM"
   printf 'Release app icon was not produced: %s\n' "$app_icon" >&2
   exit 1
 }
+tilltomorrow_verify_product_identity "$plist"
 [[ "$(/usr/bin/lipo -archs "$binary")" == "arm64" ]] || {
   printf 'Release binary is not arm64-only.\n' >&2
   exit 1
@@ -340,7 +350,7 @@ if [[ "$entitlements" == *"com.apple.security.app-sandbox"* ||
   printf 'Release app contains a forbidden entitlement.\n' >&2
   exit 1
 fi
-homeward_verify_dsym "$binary" "$dsym"
+tilltomorrow_verify_dsym "$binary" "$dsym"
 
 coverage_contract_sha=""
 ui_result_sha=""
@@ -354,30 +364,30 @@ if [[ "$run_ui_tests" == "1" ]]; then
     shasum -a 256 "$repository_root/scripts/release_coverage_contract.json" |
       awk '{print $1}'
   )"
-  ui_result_sha="$(homeward_tree_sha256 "$ui_result")"
+  ui_result_sha="$(tilltomorrow_tree_sha256 "$ui_result")"
 fi
 if [[ "$run_journey_e2e" == "1" ]]; then
-  journey_result_sha="$(homeward_tree_sha256 "$journey_result")"
+  journey_result_sha="$(tilltomorrow_tree_sha256 "$journey_result")"
 fi
 if [[ "$run_release_e2e" == "1" ]]; then
-  release_result_sha="$(homeward_tree_sha256 "$release_e2e_result")"
+  release_result_sha="$(tilltomorrow_tree_sha256 "$release_e2e_result")"
   release_xctestrun_sha="$(
     shasum -a 256 "$release_xctestrun" | awk '{print $1}'
   )"
   release_e2e_configuration="Release"
-  release_e2e_scheme="HomewardReleaseE2E"
+  release_e2e_scheme="TillTomorrowReleaseE2E"
 fi
 
 if [[ -n "$(git status --porcelain --untracked-files=all)" ]]; then
   printf '%s\n' \
-    'Homeward verification passed; release evidence omitted because the source tree is dirty.'
+    'Till Tomorrow verification passed; release evidence omitted because the source tree is dirty.'
   exit 0
 fi
 
 SOURCE_SHA="$(git rev-parse HEAD)" \
-APP_TREE_SHA="$(homeward_tree_sha256 "$app")" \
-DSYM_TREE_SHA="$(homeward_tree_sha256 "$dsym")" \
-BINARY_UUID="$(homeward_macho_uuid "$binary")" \
+APP_TREE_SHA="$(tilltomorrow_tree_sha256 "$app")" \
+DSYM_TREE_SHA="$(tilltomorrow_tree_sha256 "$dsym")" \
+BINARY_UUID="$(tilltomorrow_macho_uuid "$binary")" \
 VERSION="$version" \
 BUILD="$build" \
 UI_TESTS_ENABLED="$run_ui_tests" \
@@ -424,4 +434,4 @@ with open(temporary, "w", encoding="utf-8") as output:
 os.replace(temporary, sys.argv[1])
 PY
 
-printf 'Homeward verification passed.\n'
+printf 'Till Tomorrow verification passed.\n'
